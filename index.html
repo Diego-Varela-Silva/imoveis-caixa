@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imóveis Caixa - Londrina</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .card:hover { transform: translateY(-2px); transition: all 0.2s; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen p-4 md:p-8">
+    <div class="max-w-7xl mx-auto">
+        <header class="mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-3xl font-bold text-blue-900">Imóveis Caixa Londrina</h1>
+                <p class="text-gray-600">Venda Online e Compra Direta até R$ 100 mil</p>
+            </div>
+            <div class="flex flex-col md:flex-row gap-4 items-end">
+                <div class="w-full md:w-48">
+                    <label for="filter-modality" class="block text-xs font-bold text-gray-700 uppercase mb-1">Filtrar por Tipo</label>
+                    <select id="filter-modality" class="w-full bg-white border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="all">Todos os tipos</option>
+                        <option value="Venda Online">Venda Online</option>
+                        <option value="Venda Direta Online">Venda Direta Online</option>
+                    </select>
+                </div>
+                <div id="stats" class="text-right text-sm text-gray-500 pb-2">
+                    Carregando...
+                </div>
+            </div>
+        </header>
+
+        <div id="loading" class="text-center py-20">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-900 mx-auto"></div>
+            <p class="mt-4 text-gray-600">Carregando imóveis do output.json...</p>
+        </div>
+
+        <div id="error" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-8 text-center">
+            Erro ao carregar os dados. Certifique-se de que o script `index.js` foi executado e gerou o `output.json`.
+        </div>
+
+        <div id="container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
+            <!-- Cards will be injected here -->
+        </div>
+    </div>
+
+    <script>
+        let allImoveis = [];
+
+        async function loadImoveis() {
+            try {
+                const response = await fetch('output.json');
+                if (!response.ok) throw new Error('Falha ao carregar JSON');
+                
+                allImoveis = await response.json();
+                renderImoveis(allImoveis);
+
+                document.getElementById('filter-modality').addEventListener('change', (e) => {
+                    const val = e.target.value;
+                    const filtered = val === 'all' 
+                        ? allImoveis 
+                        : allImoveis.filter(i => i.modalidade.includes(val));
+                    renderImoveis(filtered);
+                });
+
+            } catch (err) {
+                console.error(err);
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('error').classList.remove('hidden');
+            }
+        }
+
+        function renderImoveis(imoveis) {
+            const container = document.getElementById('container');
+            const loading = document.getElementById('loading');
+            const stats = document.getElementById('stats');
+            
+            container.innerHTML = '';
+            loading.classList.add('hidden');
+            container.classList.remove('hidden');
+
+            if (imoveis.length === 0) {
+                container.innerHTML = '<div class="col-span-full text-center py-10 text-gray-500 italic">Nenhum imóvel encontrado com este filtro.</div>';
+                stats.innerText = '0 imóveis';
+                return;
+            }
+
+            stats.innerText = `${imoveis.length} imóveis encontrados`;
+
+            imoveis.forEach(imovel => {
+                const card = document.createElement('div');
+                card.className = 'card bg-white rounded-lg shadow-md overflow-hidden flex flex-col border border-gray-200';
+                
+                const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
+
+                card.innerHTML = `
+                    <div class="p-4 bg-blue-900 text-white">
+                        <div class="flex justify-between items-start">
+                            <h2 class="font-bold text-lg">ID: ${imovel.id}</h2>
+                            <span class="bg-blue-700 text-xs px-2 py-1 rounded uppercase font-bold">${imovel.tipo}</span>
+                        </div>
+                        <p class="text-xs opacity-90 mt-1">${imovel.modalidade}</p>
+                    </div>
+                    <div class="p-4 flex-1">
+                        <div class="mb-4">
+                            <p class="text-xs text-gray-500 uppercase font-bold">Endereço</p>
+                            <p class="text-sm text-gray-800 leading-tight">${imovel.endereco}, ${imovel.bairro}</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-x-4 gap-y-2 mb-4 bg-gray-50 p-3 rounded-lg border border-gray-100">
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase font-bold">Área Total</p>
+                                <p class="text-sm font-semibold">${imovel.areaTotal} m²</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase font-bold">Privativa</p>
+                                <p class="text-sm font-semibold">${imovel.areaPrivativa} m²</p>
+                            </div>
+                            ${parseFloat(imovel.areaTerreno || 0) > 0 ? `
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase font-bold">Terreno</p>
+                                <p class="text-sm font-semibold">${imovel.areaTerreno} m²</p>
+                            </div>
+                            ` : ''}
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase font-bold">Quartos</p>
+                                <p class="text-sm font-semibold">${imovel.quartos}</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase font-bold">Vagas</p>
+                                <p class="text-sm font-semibold">${imovel.garagem}</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <p class="text-xs text-gray-500 uppercase font-bold">Avaliação</p>
+                                <p class="text-sm font-semibold">${formatCurrency(imovel.valorAvaliacao)}</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 uppercase font-bold text-green-600">Preço Venda</p>
+                                <p class="text-lg font-bold text-green-600">${formatCurrency(imovel.preco)}</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-green-50 p-2 rounded mb-4 flex justify-between items-center border border-green-100">
+                            <span class="text-xs font-bold text-green-700">DESCONTO: ${formatCurrency(imovel.valorDesconto)}</span>
+                            <span class="bg-green-600 text-white text-xs px-2 py-0.5 rounded-full font-bold">${imovel.taxaDesconto}% OFF</span>
+                        </div>
+
+                        <div class="text-[11px] text-gray-700 space-y-2 border-t pt-4">
+                            <div class="flex justify-between">
+                                <strong>Data Final:</strong>
+                                <span class="text-red-600 font-bold">${imovel.dataFinal}</span>
+                            </div>
+                            <p><strong>Averbação Leilões:</strong> <span class="text-blue-700">${imovel.averbacaoLeiloes}</span></p>
+                            <p><strong>Processo:</strong> ${imovel.processo}</p>
+                            <p class="line-clamp-3 text-gray-500 italic"><strong>Avisos:</strong> ${imovel.iptuDivida}</p>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-gray-50 border-t space-y-2">
+                        <a href="${imovel.link}" target="_blank" class="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition">
+                            Ver Página na Caixa
+                        </a>
+                        ${imovel.edital && imovel.edital !== 'N/A' ? `
+                        <a href="${imovel.edital}" target="_blank" class="block w-full text-center bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded transition">
+                            Baixar Edital (PDF)
+                        </a>
+                        ` : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        loadImoveis();
+    </script>
+</body>
+</html>

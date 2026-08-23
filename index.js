@@ -1,0 +1,194 @@
+const axios = require('axios');
+const csv = require('csv-parser');
+const iconv = require('iconv-lite');
+const puppeteer = require('puppeteer');
+const fs = require('fs');
+const path = require('path');
+
+const CSV_URL = 'https://venda-imoveis.caixa.gov.br/listaweb/Lista_imoveis_PR.csv';
+const TARGET_CITY = 'LONDRINA';
+const MAX_PRICE = 100000;
+const OUTPUT_FILE = 'output.json';
+
+async function downloadAndFilterCSV() {
+    console.log('Downloading and filtering CSV...');
+    const response = await axios.get(CSV_URL, { responseType: 'arraybuffer' });
+    const content = iconv.decode(Buffer.from(response.data), 'iso-8859-1');
+    
+    const lines = content.split('\n');
+    const csvContent = lines.slice(2).join('\n');
+
+    const results = [];
+    return new Promise((resolve, reject) => {
+        const stream = require('stream');
+        const bufferStream = new stream.PassThrough();
+        bufferStream.end(csvContent);
+
+        bufferStream
+            .pipe(csv({ separator: ';' }))
+            .on('data', (data) => {
+                const getVal = (search) => {
+                    const key = Object.keys(data).find(k => 
+                        k.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(search.toLowerCase())
+                    );
+                    return data[key] || '';
+                };
+
+                const city = getVal('Cidade').trim().toUpperCase();
+                const modality = getVal('Modalidade').trim();
+                const priceStr = getVal('Preco').replace(/\./g, '').replace(',', '.');
+                const price = parseFloat(priceStr);
+
+                if (city === TARGET_CITY && price <= MAX_PRICE && 
+                    (modality.includes('Venda Online') || modality.includes('Compra Direta') || modality.includes('Venda Direta Online'))) {
+                    
+                    const valAvalStr = getVal('avaliacao').replace(/\./g, '').replace(',', '.');
+                    const valAval = parseFloat(valAvalStr);
+                    const discountValue = valAval - price;
+                    const discountTax = getVal('Desconto').replace(',', '.');
+
+                    const desc = getVal('Descri').trim();
+                    const typeMatch = desc.match(/^([^,]+)/);
+                    const type = typeMatch ? typeMatch[1].trim() : 'N/A';
+                    
+                    const areaTotalMatch = desc.match(/(\d+[.,]\d+)\s*de\s*área\s*total/i);
+                    const areaPrivMatch = desc.match(/(\d+[.,]\d+)\s*de\s*área\s*privativa/i);
+                    const areaTerrenoMatch = desc.match(/(\d+[.,]\d+)\s*de\s*área\s*do\s*terreno/i);
+                    const quartosMatch = desc.match(/(\d+)\s*qto\(s\)/i);
+                    const garagemMatch = desc.match(/(\d+)\s*vaga\(s\)/i);
+
+                    results.push({
+                        id: getVal('imovel').trim(),
+                        uf: getVal('UF').trim(),
+                        cidade: city,
+                        bairro: getVal('Bairro').trim(),
+                        endereco: getVal('Endere').trim(),
+                        tipo: type,
+                        areaTotal: areaTotalMatch ? areaTotalMatch[1] : '0.00',
+                        areaPrivativa: areaPrivMatch ? areaPrivMatch[1] : '0.00',
+                        areaTerreno: areaTerrenoMatch ? areaTerrenoMatch[1] : '0.00',
+                        quartos: quartosMatch ? quartosMatch[1] : '0',
+                        garagem: garagemMatch ? garagemMatch[1] : '0',
+                        preco: price,
+                        valorAvaliacao: valAval,
+                        valorDesconto: discountValue,
+                        taxaDesconto: discountTax,
+                        descricao: desc,
+                        modalidade: modality,
+                        link: getVal('Link').trim(),
+                        dataFinal: 'N/A',
+                        processo: 'N/A',
+                        iptuDivida: 'N/A',
+                        edital: 'N/A',
+                        averbacaoLeiloes: 'N/A'
+                    });
+                }
+            })
+            .on('end', () => resolve(results))
+            .on('error', (err) => reject(err));
+    });
+}
+
+async function scrapeDetails(imoveis) {
+    console.log(`Scraping details for ${imoveis.length} imoveis...`);
+    const browser = await puppeteer.launch({ 
+        headless: true,
+        args: ['--no-sandbox', '--disable-setuid-sandbox']
+    });
+    
+    for (let i = 0; i < imoveis.length; i++) {
+        const imovel = imoveis[i];
+        console.log(`[${i + 1}/${imoveis.length}] Scraping ID: ${imovel.id}`);
+        const page = await browser.newPage();
+        await page.setUserAgent('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36');
+        
+        try {
+            await page.goto(imovel.link, { waitUntil: 'networkidle2', timeout: 60000 });
+            await new Promise(r => setTimeout(r, 6000));
+
+            const fullHTML = await page.content();
+            const pageText = await page.evaluate(() => document.body.innerText);
+            const searchIn = pageText + ' ' + fullHTML;
+
+            // Extract Edital
+            imovel.edital = await page.evaluate(() => {
+                const anchors = Array.from(document.querySelectorAll('a'));
+                const edital = anchors.find(a => a.innerText.toLowerCase().includes('edital') || (a.href && a.href.toLowerCase().includes('edital')));
+                return edital ? edital.href : 'N/A';
+            });
+
+            // Extract Dates
+            const dateRegexes = [
+                /Fim da [Dd]isputa:\s*(\d{2}\/\d{2}\/\d{4}\s*\d{2}:\d{2})/i,
+                /Encerramento:\s*(\d{2}\/\d{2}\/\d{4}\s*\d{2}:\d{2})/i,
+                /Data final do leilão:\s*(\d{2}\/\d{2}\/\d{4}\s*\d{2}:\d{2})/i,
+                /Data final:\s*(\d{2}\/\d{2}\/\d{4})/i,
+                /Fim da etapa:\s*(\d{2}\/\d{2}\/\d{4})/i,
+                /(\d{2}\/\d{2}\/\d{4}\s*\d{2}:\d{2}:\d{2})/i,
+                /(\d{2}\/\d{2}\/\d{4}\s*\d{2}:\d{2})/i
+            ];
+            for (const reg of dateRegexes) {
+                const match = searchIn.match(reg);
+                if (match) {
+                    imovel.dataFinal = match[1] || match[0];
+                    break;
+                }
+            }
+
+            // Extract Processo
+            const processoRegexes = [
+                /Processo:\s*(\d+[\d.-]+)/i,
+                /nº\s*(\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4})/i,
+                /nº\s*(\d{15,})/i,
+                /Nº do Processo:\s*(\d+[\d.-]+)/i
+            ];
+            for (const reg of processoRegexes) {
+                const match = searchIn.match(reg);
+                if (match) {
+                    imovel.processo = match[1] || match[0];
+                    break;
+                }
+            }
+
+            // Extract Debt info
+            imovel.iptuDivida = await page.evaluate(() => {
+                const selectors = ['.dados-imovel', '#informacoes', '.col-md-12'];
+                let combined = '';
+                selectors.forEach(s => {
+                    const el = document.querySelector(s);
+                    if (el) combined += el.innerText + ' ';
+                });
+                const keywords = ['IPTU', 'dívida', 'débito', 'condomínio', 'ocupado', 'foreiro'];
+                const sentences = combined.split('\n').filter(s => keywords.some(k => s.toLowerCase().includes(k.toLowerCase())));
+                return sentences.map(s => s.trim()).join(' | ').slice(0, 800) || 'Nenhuma observação direta encontrada. Verifique o edital.';
+            });
+
+            // Extract Averbação dos leilões negativos
+            const averbacaoMatch = searchIn.match(/Averbação dos leilões negativos:\s*([^|.\n]+)/i);
+            if (averbacaoMatch) {
+                imovel.averbacaoLeiloes = averbacaoMatch[1].trim();
+            } else if (searchIn.toLowerCase().includes('averbação dos leilões negativos')) {
+                imovel.averbacaoLeiloes = 'Consultar página';
+            }
+
+        } catch (error) {
+            console.error(`Error scraping ${imovel.id}: ${error.message}`);
+        } finally {
+            await page.close();
+        }
+    }
+    await browser.close();
+}
+
+async function main() {
+    try {
+        const imoveis = await downloadAndFilterCSV();
+        console.log(`Found ${imoveis.length} imoveis matching criteria.`);
+        if (imoveis.length > 0) await scrapeDetails(imoveis);
+        fs.writeFileSync(OUTPUT_FILE, JSON.stringify(imoveis, null, 2));
+        console.log(`Done! Results saved to ${OUTPUT_FILE}`);
+    } catch (error) {
+        console.error('Execution failed:', error);
+    }
+}
+main();
