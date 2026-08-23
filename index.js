@@ -102,6 +102,9 @@ async function downloadAndFilterCSV() {
                         edital: 'N/A',
                         averbacaoLeiloes: 'N/A',
                         imagemUrl: '',
+                        matriculaUrl: 'N/A',
+                        numeroMatricula: 'N/A',
+                        inscricaoImobiliaria: 'N/A',
                         dataDescoberta: existing ? existing.dataDescoberta : today,
                         isNew: !existing
                     });
@@ -202,6 +205,27 @@ async function scrapeDetails(imoveis) {
                             Array.from(document.querySelectorAll('img')).find(i => i.src.includes('foto') || i.src.includes('img'));
                 return img ? img.src : '';
             });
+
+            // Extract Matricula URL
+            imovel.matriculaUrl = await page.evaluate(() => {
+                const anchors = Array.from(document.querySelectorAll('a'));
+                const matricula = anchors.find(a => a.innerText.toLowerCase().includes('matrícula'));
+                return matricula ? matricula.href : 'N/A';
+            });
+
+            // Extract Numero da Matricula
+            const matriculaMatch = searchIn.match(/Matrícula\(s\):\s*(\d+)/i) || 
+                                   searchIn.match(/Matrícula:\s*(\d+)/i);
+            if (matriculaMatch) {
+                imovel.numeroMatricula = matriculaMatch[1];
+            }
+
+            // Extract Inscrição Imobiliária
+            const inscricaoMatch = searchIn.match(/Inscrição imobiliária:\s*([\d.]+)/i) || 
+                                   searchIn.match(/Inscrição:\s*([\d.]+)/i);
+            if (inscricaoMatch) {
+                imovel.inscricaoImobiliaria = inscricaoMatch[1];
+            }
 
         } catch (error) {
             console.error(`Error scraping ${imovel.id}: ${error.message}`);
