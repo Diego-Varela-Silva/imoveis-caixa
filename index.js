@@ -80,7 +80,8 @@ async function downloadAndFilterCSV() {
                         processo: 'N/A',
                         iptuDivida: 'N/A',
                         edital: 'N/A',
-                        averbacaoLeiloes: 'N/A'
+                        averbacaoLeiloes: 'N/A',
+                        imagemUrl: ''
                     });
                 }
             })
@@ -170,6 +171,15 @@ async function scrapeDetails(imoveis) {
             } else if (searchIn.toLowerCase().includes('averbação dos leilões negativos')) {
                 imovel.averbacaoLeiloes = 'Consultar página';
             }
+
+            // Extract Property Image
+            imovel.imagemUrl = await page.evaluate(() => {
+                const img = document.querySelector('.carousel-inner img') || 
+                            document.querySelector('#nav-img-0') || 
+                            document.querySelector('.dados-imovel img') ||
+                            Array.from(document.querySelectorAll('img')).find(i => i.src.includes('foto') || i.src.includes('img'));
+                return img ? img.src : '';
+            });
 
         } catch (error) {
             console.error(`Error scraping ${imovel.id}: ${error.message}`);
