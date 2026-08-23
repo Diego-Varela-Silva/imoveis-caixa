@@ -9,9 +9,25 @@ const CSV_URL = 'https://venda-imoveis.caixa.gov.br/listaweb/Lista_imoveis_PR.cs
 const TARGET_CITY = 'LONDRINA';
 const MAX_PRICE = 100000;
 const OUTPUT_FILE = 'output.json';
+const DB_FILE = 'database.json';
+
+function loadDatabase() {
+    if (fs.existsSync(DB_FILE)) {
+        try {
+            return JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
+        } catch (e) {
+            console.error('Erro ao ler database.json, iniciando novo banco.');
+            return [];
+        }
+    }
+    return [];
+}
 
 async function downloadAndFilterCSV() {
     console.log('Downloading and filtering CSV...');
+    const db = loadDatabase();
+    const today = new Date().toLocaleDateString('pt-BR');
+
     const response = await axios.get(CSV_URL, { responseType: 'arraybuffer' });
     const content = iconv.decode(Buffer.from(response.data), 'iso-8859-1');
     
@@ -42,6 +58,7 @@ async function downloadAndFilterCSV() {
                 if (city === TARGET_CITY && price <= MAX_PRICE && 
                     (modality.includes('Venda Online') || modality.includes('Compra Direta') || modality.includes('Venda Direta Online'))) {
                     
+                    const id = getVal('imovel').trim();
                     const valAvalStr = getVal('avaliacao').replace(/\./g, '').replace(',', '.');
                     const valAval = parseFloat(valAvalStr);
                     const discountValue = valAval - price;
@@ -57,8 +74,11 @@ async function downloadAndFilterCSV() {
                     const quartosMatch = desc.match(/(\d+)\s*qto\(s\)/i);
                     const garagemMatch = desc.match(/(\d+)\s*vaga\(s\)/i);
 
+                    // Verifica se o imóvel já existe no banco
+                    const existing = db.find(item => item.id === id);
+
                     results.push({
-                        id: getVal('imovel').trim(),
+                        id: id,
                         uf: getVal('UF').trim(),
                         cidade: city,
                         bairro: getVal('Bairro').trim(),
@@ -81,7 +101,9 @@ async function downloadAndFilterCSV() {
                         iptuDivida: 'N/A',
                         edital: 'N/A',
                         averbacaoLeiloes: 'N/A',
-                        imagemUrl: ''
+                        imagemUrl: '',
+                        dataDescoberta: existing ? existing.dataDescoberta : today,
+                        isNew: !existing
                     });
                 }
             })
@@ -99,7 +121,7 @@ async function scrapeDetails(imoveis) {
     
     for (let i = 0; i < imoveis.length; i++) {
         const imovel = imoveis[i];
-        console.log(`[${i + 1}/${imoveis.length}] Scraping ID: ${imovel.id}`);
+        console.log(`[${i + 1}/${imoveis.length}] Scraping ID: ${imovel.id} ${imovel.isNew ? '(NOVO!)' : ''}`);
         const page = await browser.newPage();
         await page.setUserAgent('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36');
         
@@ -194,11 +216,21 @@ async function main() {
     try {
         const imoveis = await downloadAndFilterCSV();
         console.log(`Found ${imoveis.length} imoveis matching criteria.`);
-        if (imoveis.length > 0) await scrapeDetails(imoveis);
+        
+        if (imoveis.length > 0) {
+            await scrapeDetails(imoveis);
+        }
+
+        // Salva o banco de dados completo (histórico)
+        fs.writeFileSync(DB_FILE, JSON.stringify(imoveis, null, 2));
+        
+        // Salva o arquivo de saída para a UI
         fs.writeFileSync(OUTPUT_FILE, JSON.stringify(imoveis, null, 2));
-        console.log(`Done! Results saved to ${OUTPUT_FILE}`);
+        
+        console.log(`Done! Database and Results updated.`);
     } catch (error) {
         console.error('Execution failed:', error);
     }
 }
+
 main();
