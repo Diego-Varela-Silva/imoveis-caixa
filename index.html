@@ -7,6 +7,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .card:hover { transform: translateY(-2px); transition: all 0.2s; }
+        .modal { transition: opacity 0.25s ease; }
+        body.modal-active { overflow: hidden; }
     </style>
 </head>
 <body class="bg-gray-100 min-h-screen p-4 md:p-8">
@@ -33,7 +35,7 @@
 
         <div id="loading" class="text-center py-20">
             <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-900 mx-auto"></div>
-            <p class="mt-4 text-gray-600">Carregando imóveis do output.json...</p>
+            <p class="mt-4 text-gray-600">Carregando imóveis e lendo PDFs...</p>
         </div>
 
         <div id="error" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-8 text-center">
@@ -42,6 +44,29 @@
 
         <div id="container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
             <!-- Cards will be injected here -->
+        </div>
+    </div>
+
+    <!-- Modal para Proprietários -->
+    <div id="modal" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-50">
+        <div class="modal-overlay absolute w-full h-full bg-black opacity-50"></div>
+        <div class="modal-container bg-white w-11/12 md:max-w-md mx-auto rounded shadow-lg z-50 overflow-y-auto">
+            <div class="modal-content py-4 text-left px-6">
+                <div class="flex justify-between items-center pb-3 border-b">
+                    <p class="text-xl font-bold text-blue-900">Proprietários Detectados</p>
+                    <button onclick="toggleModal()" class="modal-close cursor-pointer z-50">
+                        <svg class="fill-current text-black" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
+                            <path d="M14.53 4.53l-1.06-1.06L9 7.94 4.53 3.47 3.47 4.53 7.94 9l-4.47 4.47 1.06 1.06L9 10.06l4.47 4.47 1.06-1.06L10.06 9z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="modal-body" class="my-5 text-sm space-y-4">
+                    <!-- Owner info will be injected here -->
+                </div>
+                <div class="flex justify-end pt-2">
+                    <button onclick="toggleModal()" class="px-4 bg-blue-600 p-3 rounded-lg text-white hover:bg-blue-700 font-bold text-xs">Fechar</button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -94,8 +119,6 @@
                 
                 const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
                 
-                // Limpa o endereço para o Google Maps de forma inteligente:
-                // Remove apenas termos específicos de apartamentos/vagas, mantendo Quadras e Lotes importantes para casas
                 const cleanAddress = imovel.endereco
                     .split(',')
                     .filter(part => !/(Apto|PV|BL|VG|Pav|Vaga|Tipo)/i.test(part))
@@ -177,13 +200,16 @@
                                 <span class="text-red-600 font-bold">${imovel.dataFinal}</span>
                             </div>
                             <p><strong>Averbação Leilões:</strong> <span class="text-blue-700">${imovel.averbacaoLeiloes}</span></p>
-                            <p><strong>Matrícula:</strong> <a href="${imovel.matriculaUrl}" target="_blank" class="text-purple-600 hover:underline font-semibold">${imovel.numeroMatricula} (PDF)</a></p>
+                            <p><strong>Matrícula:</strong> 
+                                <button onclick="showOwners('${imovel.id}')" class="text-purple-600 hover:underline font-semibold cursor-pointer">${imovel.numeroMatricula}</button>
+                                <a href="${imovel.matriculaUrl}" target="_blank" class="text-[9px] text-gray-400 ml-1">(PDF)</a>
+                            </p>
                             <p><strong>Inscrição Imob.:</strong> ${imovel.inscricaoImobiliaria}</p>
                             <p><strong>Processo:</strong> ${imovel.processo}</p>
                             <p class="line-clamp-3 text-gray-500 italic"><strong>Avisos:</strong> ${imovel.iptuDivida}</p>
                         </div>
                     </div>
-                        <div class="p-4 bg-gray-50 border-t space-y-2">
+                    <div class="p-4 bg-gray-50 border-t space-y-2">
                         <a href="${imovel.link}" target="_blank" class="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition">
                             Ver Página na Caixa
                         </a>
@@ -200,6 +226,37 @@
                 `;
                 container.appendChild(card);
             });
+        }
+
+        function toggleModal() {
+            const body = document.querySelector('body');
+            const modal = document.getElementById('modal');
+            modal.classList.toggle('opacity-0');
+            modal.classList.toggle('pointer-events-none');
+            body.classList.toggle('modal-active');
+        }
+
+        function showOwners(imovelId) {
+            const imovel = allImoveis.find(i => i.id === imovelId);
+            const body = document.getElementById('modal-body');
+            
+            if (!imovel.proprietarios || imovel.proprietarios.length === 0) {
+                body.innerHTML = '<p class="text-gray-500 italic">Nenhum proprietário detectado automaticamente no PDF. Verifique o documento manualmente clicando em (PDF).</p>';
+            } else {
+                let html = '<div class="space-y-4">';
+                imovel.proprietarios.forEach((p, idx) => {
+                    html += `
+                        <div class="p-3 bg-blue-50 rounded border border-blue-100">
+                            <p class="font-bold text-blue-900">Proprietário ${idx + 1}</p>
+                            <p class="mt-1"><strong>CPF:</strong> ${p.cpf}</p>
+                            <p class="mt-2 text-xs text-gray-600 bg-white p-2 rounded border italic">"...${p.contexto}..."</p>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                body.innerHTML = html;
+            }
+            toggleModal();
         }
 
         loadImoveis();
