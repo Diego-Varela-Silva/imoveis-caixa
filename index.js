@@ -77,6 +77,9 @@ async function downloadAndFilterCSV() {
                     // Verifica se o imóvel já existe no banco
                     const existing = db.find(item => item.id === id);
 
+                    // Gera o link da matrícula baseado no padrão fornecido
+                    const matriculaUrl = `https://venda-imoveis.caixa.gov.br/editais/matricula/${getVal('UF').trim()}/${id}.pdf`;
+
                     results.push({
                         id: id,
                         uf: getVal('UF').trim(),
@@ -102,7 +105,7 @@ async function downloadAndFilterCSV() {
                         edital: 'N/A',
                         averbacaoLeiloes: 'N/A',
                         imagemUrl: '',
-                        matriculaUrl: 'N/A',
+                        matriculaUrl: matriculaUrl,
                         numeroMatricula: 'N/A',
                         inscricaoImobiliaria: 'N/A',
                         dataDescoberta: existing ? existing.dataDescoberta : today,
@@ -204,13 +207,6 @@ async function scrapeDetails(imoveis) {
                             document.querySelector('.dados-imovel img') ||
                             Array.from(document.querySelectorAll('img')).find(i => i.src.includes('foto') || i.src.includes('img'));
                 return img ? img.src : '';
-            });
-
-            // Extract Matricula URL
-            imovel.matriculaUrl = await page.evaluate(() => {
-                const anchors = Array.from(document.querySelectorAll('a'));
-                const matricula = anchors.find(a => a.innerText.toLowerCase().includes('matrícula'));
-                return matricula ? matricula.href : 'N/A';
             });
 
             // Extract Numero da Matricula
