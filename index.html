@@ -93,7 +93,15 @@
                 card.className = 'card bg-white rounded-lg shadow-md overflow-hidden flex flex-col border border-gray-200';
                 
                 const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
-                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(imovel.endereco + ', ' + imovel.bairro + ', ' + imovel.cidade + ' - PR')}`;
+                
+                // Limpa o endereço para o Google Maps de forma inteligente:
+                // Remove apenas termos específicos de apartamentos/vagas, mantendo Quadras e Lotes importantes para casas
+                const cleanAddress = imovel.endereco
+                    .split(',')
+                    .filter(part => !/(Apto|PV|BL|VG|Pav|Vaga|Tipo)/i.test(part))
+                    .join(',')
+                    .trim();
+                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cleanAddress + ', ' + imovel.bairro + ', ' + imovel.cidade + ' - PR')}`;
 
                 card.innerHTML = `
                     <div class="relative h-48 bg-gray-200 overflow-hidden">
