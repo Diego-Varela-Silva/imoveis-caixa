@@ -4,7 +4,9 @@ const iconv = require('iconv-lite');
 const puppeteer = require('puppeteer');
 const fs = require('fs');
 const path = require('path');
-const pdf = require('pdf-parse');
+const pdfParse = require('pdf-parse');
+const tesseract = require('node-tesseract-ocr');
+const { execSync } = require('child_process');
 
 const CSV_URL = 'https://venda-imoveis.caixa.gov.br/listaweb/Lista_imoveis_PR.csv';
 const TARGET_CITY = 'LONDRINA';
@@ -24,27 +26,87 @@ function loadDatabase() {
     return [];
 }
 
-async function extractOwnerInfoFromPDF(url) {
+async function extractOwnerInfoFromPDF(url, id) {
     try {
-        console.log(`   Lendo PDF: ${url.split('/').pop()}`);
-        const response = await axios.get(url, { responseType: 'arraybuffer', timeout: 15000 });
-        const data = await pdf(response.data);
-        const text = data.text;
-        const owners = [];
-        const cpfRegex = /(\d{3}\.\d{3}\.\d{3}-\d{2})/g;
-        let match;
-        const seenCpfs = new Set();
-        while ((match = cpfRegex.exec(text)) !== null) {
-            const cpf = match[1];
-            if (seenCpfs.has(cpf)) continue;
-            seenCpfs.add(cpf);
-            const startIndex = Math.max(0, match.index - 150);
-            const context = text.substring(startIndex, match.index);
-            const cleanContext = context.replace(/\n/g, ' ').trim();
-            owners.push({ cpf: cpf, contexto: cleanContext.slice(-100) });
+        console.log(`   Processando Matrícula: ${id}.pdf`);
+        const response = await axios.get(url, { responseType: 'arraybuffer', timeout: 30000 });
+        const buffer = Buffer.from(response.data);
+        
+        let extractedText = '';
+        
+        // 1. Tenta extração de texto direto (PDF pesquisável)
+        const pdfData = await pdfParse(buffer).catch(() => null);
+        if (pdfData && pdfData.text && pdfData.text.trim().length > 500) {
+            extractedText = pdfData.text;
+            console.log('      Texto direto extraído.');
+        } 
+        
+        // 2. OCR via Tesseract (Binary)
+        if (extractedText.length < 2000) {
+            console.log('      Iniciando OCR via Tesseract...');
+            const tmpPdf = path.join(__dirname, `tmp_${id}.pdf`);
+            const tmpImgBase = path.join(__dirname, `tmp_${id}_img`);
+            fs.writeFileSync(tmpPdf, buffer);
+            
+            try {
+                // Usa 'pdftoppm' (do poppler) para converter PDF para imagem de alta qualidade
+                // -png: formato png, -r 300: 300 DPI, -singlefile (opcional, mas aqui queremos as primeiras páginas)
+                // Vamos pegar as primeiras 2 páginas.
+                execSync(`pdftoppm -png -r 300 -f 1 -l 2 "${tmpPdf}" "${tmpImgBase}"`);
+                
+                const files = fs.readdirSync(__dirname).filter(f => f.startsWith(`tmp_${id}_img`) && f.endsWith('.png'));
+                
+                for (const file of files) {
+                    const filePath = path.join(__dirname, file);
+                    const text = await tesseract.recognize(filePath, {
+                        lang: 'por',
+                        oem: 1,
+                        psm: 3,
+                    });
+                    extractedText += '\n' + text;
+                    fs.unlinkSync(filePath);
+                }
+                console.log(`      OCR concluído (${files.length} páginas).`);
+            } catch (e) {
+                console.log(`      Erro no OCR/Conversão: ${e.message}`);
+            } finally {
+                if (fs.existsSync(tmpPdf)) fs.unlinkSync(tmpPdf);
+            }
         }
+
+        if (!extractedText) return null;
+
+        const owners = [];
+        // Normaliza o texto removendo quebras de linha e excesso de espaços para o regex
+        const normalizedText = extractedText.replace(/\s+/g, ' ');
+
+        // Regex mais agressivo: permite espaços, pontos opcionais e traços entre os números
+        const docRegex = /(\d{3}[\s.]?\d{3}[\s.]?\d{3}[\s.-]?\d{2}|\d{2}[\s.]?\d{3}[\s.]?\d{3}[\s./]?\d{4}[\s.-]?\d{2})/g;
+        let match;
+        const seenDocs = new Set();
+
+        while ((match = docRegex.exec(normalizedText)) !== null) {
+            let doc = match[1].trim();
+            const cleanDoc = doc.replace(/[\s.-]/g, '');
+            
+            if (seenDocs.has(cleanDoc) || cleanDoc === '00000000000' || cleanDoc.length < 11) continue;
+            seenDocs.add(cleanDoc);
+
+            const startIndex = Math.max(0, match.index - 350);
+            const context = normalizedText.substring(startIndex, match.index);
+            const cleanContext = context.trim();
+            
+            owners.push({
+                documento: doc,
+                contexto: cleanContext.slice(-300)
+            });
+        }
+        
         return owners.length > 0 ? owners : null;
-    } catch (error) { return null; }
+    } catch (error) {
+        console.log(`      Erro na matrícula: ${error.message}`);
+        return null;
+    }
 }
 
 async function downloadAndFilterCSV() {
@@ -109,10 +171,8 @@ async function scrapeDetails(imoveis) {
     const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox', '--disable-setuid-sandbox'] });
     for (let i = 0; i < imoveis.length; i++) {
         const imovel = imoveis[i];
-        
-        // Re-scrape se faltar imagem, se a data for N/A ou se a data for um cronômetro relativo (ex: '01d 22h')
         const isRelativeTimer = imovel.dataFinal.includes('d ') || imovel.dataFinal.includes('h ') || imovel.dataFinal.includes('\n') || imovel.dataFinal.includes('DIAS');
-        const needsScrape = imovel.isNew || imovel.dataFinal === 'N/A' || imovel.imagemUrl === '' || imovel.numeroMatricula === 'N/A' || isRelativeTimer;
+        const needsScrape = imovel.isNew || imovel.dataFinal === 'N/A' || imovel.imagemUrl === '' || imovel.numeroMatricula === 'N/A' || isRelativeTimer || !imovel.proprietarios;
         
         if (!needsScrape) { console.log(`[${i + 1}/${imoveis.length}] Pulando ID: ${imovel.id}`); continue; }
         console.log(`[${i + 1}/${imoveis.length}] Scraping ID: ${imovel.id} ${imovel.isNew ? '(NOVO!)' : '(ATUALIZANDO)'}`);
@@ -129,12 +189,11 @@ async function scrapeDetails(imoveis) {
 
             const editalUrl = await page.evaluate(() => {
                 const anchors = Array.from(document.querySelectorAll('a'));
-                const edital = anchors.find(a => a.innerText.toLowerCase().includes('edital') || (a.href && a.href.toLowerCase().includes('edital')));
+                const edital = anchors.find(a => a.innerText.toLowerCase().includes('edital'));
                 return edital ? edital.href : 'N/A';
             });
             imovel.edital = editalUrl;
 
-            // Prioridade total para data absoluta (DD/MM/YYYY HH:MM:SS)
             const absoluteRegexes = [
                 /(\d{2}\/\d{2}\/\d{4}\s*\d{2}:\d{2}:\d{2})/,
                 /Fim da [Dd]isputa:\s*(\d{2}\/\d{2}\/\d{4}\s*\d{2}:\d{2}:\d{2})/i,
@@ -148,7 +207,6 @@ async function scrapeDetails(imoveis) {
                 const match = searchIn.match(reg);
                 if (match) { imovel.dataFinal = (match[1] || match[0]).trim(); foundDate = true; break; }
             }
-            // Se não achar absoluta, tenta capturar o cronômetro como última opção
             if (!foundDate) {
                 const timerMatch = searchIn.match(/Tempo restante:\s*([\s\S]+?)(?=Endereço|Endere|Página|$)/i);
                 if (timerMatch) {
@@ -194,8 +252,9 @@ async function scrapeDetails(imoveis) {
             const iMatch = searchIn.match(/Inscrição imobiliária:\s*([\d.]+)/i) || searchIn.match(/Inscrição:\s*([\d.]+)/i);
             if (iMatch) imovel.inscricaoImobiliaria = iMatch[1];
 
-            if (imovel.matriculaUrl && imovel.matriculaUrl !== 'N/A' && (!imovel.proprietarios || imovel.proprietarios.length === 0)) {
-                imovel.proprietarios = await extractOwnerInfoFromPDF(imovel.matriculaUrl);
+            // OCR via Tesseract Binary e Matrícula
+            if (imovel.matriculaUrl && imovel.matriculaUrl !== 'N/A') {
+                imovel.proprietarios = await extractOwnerInfoFromPDF(imovel.matriculaUrl, imovel.id);
             }
         } catch (error) { console.error(`Error ${imovel.id}: ${error.message}`); }
         finally { await page.close(); }

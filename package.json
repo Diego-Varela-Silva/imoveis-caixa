@@ -11,10 +11,23 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@cherrystudio/mac-system-ocr": "^0.2.7",
     "axios": "^1.19.0",
+    "canvas": "^3.2.3",
     "csv-parser": "^3.2.1",
+    "fs": "^0.0.1-security",
     "iconv-lite": "^0.7.3",
-    "pdf-parse": "^2.4.5",
-    "puppeteer": "^25.8.0"
+    "mac-system-ocr": "^0.0.3",
+    "node-tesseract-ocr": "^2.2.1",
+    "path": "^0.12.7",
+    "pdf-img-convert": "^2.0.0",
+    "pdf-lib": "^1.17.1",
+    "pdf-parse": "^1.1.1",
+    "pdf-to-img": "^6.2.0",
+    "pdf2pic": "^3.2.0",
+    "pdfjs-dist": "^3.11.174",
+    "puppeteer": "^25.8.0",
+    "sharp": "^0.35.3",
+    "tesseract.js": "^5.0.0"
   }
 }
