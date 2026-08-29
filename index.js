@@ -11,8 +11,8 @@ const { execSync } = require('child_process');
 const CSV_URL = 'https://venda-imoveis.caixa.gov.br/listaweb/Lista_imoveis_PR.csv';
 const TARGET_CITY = 'LONDRINA';
 const MAX_PRICE = 100000;
-const OUTPUT_FILE = 'output.json';
 const DB_FILE = 'database.json';
+const SKIP_OCR = process.argv.includes('--skip-ocr');
 
 function loadDatabase() {
     if (fs.existsSync(DB_FILE)) {
@@ -133,7 +133,8 @@ async function downloadAndFilterCSV() {
                 const modality = getVal('Modalidade').trim();
                 const priceStr = getVal('Preco').replace(/\./g, '').replace(',', '.');
                 const price = parseFloat(priceStr);
-                if (city === TARGET_CITY && price <= MAX_PRICE && (modality.includes('Venda Online') || modality.includes('Compra Direta') || modality.includes('Venda Direta Online'))) {
+                if (city === TARGET_CITY && price <= MAX_PRICE && 
+                    (modality.includes('Venda Online') || modality.includes('Compra Direta') || modality.includes('Venda Direta Online') || modality.includes('Licitação Aberta'))) {
                     const id = getVal('imovel').trim();
                     const valAvalStr = getVal('avaliacao').replace(/\./g, '').replace(',', '.');
                     const valAval = parseFloat(valAvalStr);
@@ -246,17 +247,17 @@ async function scrapeDetails(imoveis) {
                 return photo ? photo.src : '';
             });
             if (imgUrl) imovel.imagemUrl = imgUrl;
+// Matrícula/Inscrição
+    const mMatch = searchIn.match(/Matrícula\(s\):\s*(\d+)/i) || searchIn.match(/Matrícula:\s*(\d+)/i);
+    if (mMatch) imovel.numeroMatricula = mMatch[1];
+    const iMatch = searchIn.match(/Inscrição imobiliária:\s*([\d.]+)/i) || searchIn.match(/Inscrição:\s*([\d.]+)/i);
+    if (iMatch) imovel.inscricaoImobiliaria = iMatch[1];
 
-            const mMatch = searchIn.match(/Matrícula\(s\):\s*(\d+)/i) || searchIn.match(/Matrícula:\s*(\d+)/i);
-            if (mMatch) imovel.numeroMatricula = mMatch[1];
-            const iMatch = searchIn.match(/Inscrição imobiliária:\s*([\d.]+)/i) || searchIn.match(/Inscrição:\s*([\d.]+)/i);
-            if (iMatch) imovel.inscricaoImobiliaria = iMatch[1];
-
-            // OCR via Tesseract Binary e Matrícula
-            if (imovel.matriculaUrl && imovel.matriculaUrl !== 'N/A') {
-                imovel.proprietarios = await extractOwnerInfoFromPDF(imovel.matriculaUrl, imovel.id);
-            }
-        } catch (error) { console.error(`Error ${imovel.id}: ${error.message}`); }
+    // OCR e Matrícula - Só executa se NÃO houver o flag --skip-ocr
+    if (!SKIP_OCR && imovel.matriculaUrl && imovel.matriculaUrl !== 'N/A') {
+        imovel.proprietarios = await extractOwnerInfoFromPDF(imovel.matriculaUrl, imovel.id);
+    }
+} catch (error) { console.error(`Error ${imovel.id}: ${error.message}`); }
         finally { await page.close(); }
     }
     await browser.close();
@@ -267,8 +268,7 @@ async function main() {
         const imoveis = await downloadAndFilterCSV();
         if (imoveis.length > 0) await scrapeDetails(imoveis);
         fs.writeFileSync(DB_FILE, JSON.stringify(imoveis, null, 2));
-        fs.writeFileSync(OUTPUT_FILE, JSON.stringify(imoveis, null, 2));
-        console.log(`Done! Database and Results updated.`);
+        console.log(`Done! Database updated.`);
     } catch (error) { console.error('Execution failed:', error); }
 }
 main();

@@ -19,15 +19,24 @@
                 <p class="text-gray-600">Venda Online e Compra Direta até R$ 100 mil</p>
             </div>
             <div class="flex flex-col md:flex-row gap-4 items-end">
-                <div class="w-full md:w-48">
-                    <label for="filter-modality" class="block text-xs font-bold text-gray-700 uppercase mb-1">Filtrar por Tipo</label>
-                    <select id="filter-modality" class="w-full bg-white border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="all">Todos os tipos</option>
-                        <option value="Venda Online">Venda Online</option>
-                        <option value="Venda Direta Online">Venda Direta Online</option>
-                    </select>
+                <div class="w-full">
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-2">Filtrar por Tipo</label>
+                    <div id="filter-modality-container" class="flex flex-wrap gap-2">
+                        <label class="inline-flex items-center bg-white border border-gray-300 rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer hover:bg-gray-50 transition shadow-sm">
+                            <input type="checkbox" value="Venda Online" class="modality-checkbox w-3 h-3 rounded text-blue-600 focus:ring-blue-500 mr-2" checked>
+                            Venda Online
+                        </label>
+                        <label class="inline-flex items-center bg-white border border-gray-300 rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer hover:bg-gray-50 transition shadow-sm">
+                            <input type="checkbox" value="Venda Direta Online" class="modality-checkbox w-3 h-3 rounded text-blue-600 focus:ring-blue-500 mr-2" checked>
+                            Venda Direta Online
+                        </label>
+                        <label class="inline-flex items-center bg-white border border-gray-300 rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer hover:bg-gray-50 transition shadow-sm">
+                            <input type="checkbox" value="Licitação Aberta" class="modality-checkbox w-3 h-3 rounded text-blue-600 focus:ring-blue-500 mr-2" checked>
+                            Licitação Aberta
+                        </label>
+                    </div>
                 </div>
-                <div id="stats" class="text-right text-sm text-gray-500 pb-2">
+                <div id="stats" class="text-right text-sm text-gray-500 pb-2 whitespace-nowrap">
                     Carregando...
                 </div>
             </div>
@@ -35,11 +44,11 @@
 
         <div id="loading" class="text-center py-20">
             <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-900 mx-auto"></div>
-            <p class="mt-4 text-gray-600">Carregando imóveis e lendo PDFs...</p>
+            <p class="mt-4 text-gray-600">Carregando imóveis do database.json...</p>
         </div>
 
         <div id="error" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-8 text-center">
-            Erro ao carregar os dados. Certifique-se de que o script `index.js` foi executado e gerou o `output.json`.
+            Erro ao carregar os dados. Certifique-se de que o script `index.js` foi executado e gerou o `database.json`.
         </div>
 
         <div id="container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
@@ -75,25 +84,31 @@
 
         async function loadImoveis() {
             try {
-                const response = await fetch('output.json');
+                const response = await fetch('database.json');
                 if (!response.ok) throw new Error('Falha ao carregar JSON');
                 
                 allImoveis = await response.json();
-                renderImoveis(allImoveis);
-
-                document.getElementById('filter-modality').addEventListener('change', (e) => {
-                    const val = e.target.value;
-                    const filtered = val === 'all' 
-                        ? allImoveis 
-                        : allImoveis.filter(i => i.modalidade.includes(val));
-                    renderImoveis(filtered);
+                
+                // Add event listeners to all checkboxes
+                document.querySelectorAll('.modality-checkbox').forEach(cb => {
+                    cb.addEventListener('change', updateFilters);
                 });
+
+                renderImoveis(allImoveis);
 
             } catch (err) {
                 console.error(err);
                 document.getElementById('loading').classList.add('hidden');
                 document.getElementById('error').classList.remove('hidden');
             }
+        }
+
+        function updateFilters() {
+            const checkedValues = Array.from(document.querySelectorAll('.modality-checkbox:checked')).map(cb => cb.value);
+            const filtered = allImoveis.filter(i => {
+                return checkedValues.some(val => i.modalidade.includes(val));
+            });
+            renderImoveis(filtered);
         }
 
         function renderImoveis(imoveis) {

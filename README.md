@@ -41,6 +41,11 @@ Para buscar novos imóveis no site da Caixa e processar as matrículas:
 ```bash
 node index.js
 ```
+
+Para uma atualização mais rápida, pulando a leitura dos PDFs (OCR):
+```bash
+node index.js --skip-ocr
+```
 *O processo pode levar alguns minutos pois o robô visita a página de cada imóvel e lê os PDFs.*
 
 ### 2. Visualizar no Navegador
@@ -55,8 +60,7 @@ Depois, acesse: **[http://localhost:8080](http://localhost:8080)**
 - `index.js`: Script principal de busca e extração (Scraper + OCR).
 - `server.js`: Servidor local simples para servir o painel.
 - `index.html`: Interface visual do projeto.
-- `database.json`: Histórico permanente de todos os imóveis encontrados.
-- `output.json`: Dados atuais formatados para exibição na interface.
+- `database.json`: Banco de dados local e histórico de todos os imóveis encontrados.
 
 ## ⚠️ Observações Técnicas
 - A extração de lances e proprietários depende da estabilidade do portal da Caixa e da qualidade do PDF da matrícula.
