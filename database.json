@@ -29,7 +29,8 @@
     "inscricaoImobiliaria": "0",
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
-    "isNew": false
+    "isNew": false,
+    "status": "active"
   },
   {
     "id": "8444435739558",
@@ -53,7 +54,7 @@
     "dataFinal": "25/08/2026 14:33:07",
     "processo": "N/A",
     "iptuDivida": "",
-    "edital": "N/A",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8444435739558#",
     "averbacaoLeiloes": "Em tratamento",
     "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F844443573955821.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8444435739558.pdf",
@@ -61,7 +62,8 @@
     "inscricaoImobiliaria": "5030652105580110",
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
-    "isNew": false
+    "isNew": false,
+    "status": "active"
   },
   {
     "id": "8787704071383",
@@ -85,7 +87,7 @@
     "dataFinal": "28/08/2026 14:06:20",
     "processo": "N/A",
     "iptuDivida": "",
-    "edital": "N/A",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787704071383#",
     "averbacaoLeiloes": "Em tratamento",
     "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878770407138321.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787704071383.pdf",
@@ -93,7 +95,8 @@
     "inscricaoImobiliaria": "06010536306480314",
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
-    "isNew": false
+    "isNew": false,
+    "status": "active"
   },
   {
     "id": "8787716789039",
@@ -114,10 +117,10 @@
     "descricao": "Apartamento, 45.88 de área total, 44.22 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
     "modalidade": "Licitação Aberta",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716789039",
-    "dataFinal": "26/08/2026 10:38:11",
+    "dataFinal": "01/09/2026 12:21:39",
     "processo": "N/A",
     "iptuDivida": "",
-    "edital": "N/A",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716789039#",
     "averbacaoLeiloes": "Em tratamento",
     "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771678903921.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716789039.pdf",
@@ -125,7 +128,8 @@
     "inscricaoImobiliaria": "7030040100580002",
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
-    "isNew": false
+    "isNew": false,
+    "status": "active"
   },
   {
     "id": "8787712624060",
@@ -146,10 +150,10 @@
     "descricao": "Apartamento, 48.61 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), 1 vaga(s) de garagem.",
     "modalidade": "Licitação Aberta",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712624060",
-    "dataFinal": "26/08/2026 10:38:11",
+    "dataFinal": "01/09/2026 12:21:39",
     "processo": "N/A",
     "iptuDivida": "",
-    "edital": "N/A",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712624060#",
     "averbacaoLeiloes": "Em tratamento",
     "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771262406021.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787712624060.pdf",
@@ -157,7 +161,8 @@
     "inscricaoImobiliaria": "702087210460202",
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
-    "isNew": false
+    "isNew": false,
+    "status": "active"
   },
   {
     "id": "8787716449297",
@@ -189,39 +194,8 @@
     "inscricaoImobiliaria": "07020871104730059",
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
-    "isNew": false
-  },
-  {
-    "id": "8787713732494",
-    "uf": "PR",
-    "cidade": "LONDRINA",
-    "bairro": "CONJUNTO HABITACIONAL VIOLIM",
-    "endereco": "RUA ELZIRA BITTENCOURT GUIDES, N. 55, Apto 304, QD 5 BL 10 VG 162",
-    "tipo": "Apartamento",
-    "areaTotal": "63.30",
-    "areaPrivativa": "43.31",
-    "areaTerreno": "0.00",
-    "quartos": "2",
-    "garagem": "1",
-    "preco": 85945.97,
-    "valorAvaliacao": 146800,
-    "valorDesconto": 60854.03,
-    "taxaDesconto": "41.46",
-    "descricao": "Apartamento, 63.30 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
-    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713732494",
-    "dataFinal": "28/08/2026 18:00:00",
-    "processo": "N/A",
-    "iptuDivida": "",
-    "edital": "N/A",
-    "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771373249421.jpg",
-    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713732494.pdf",
-    "numeroMatricula": "113899",
-    "inscricaoImobiliaria": "07020872104600156",
-    "proprietarios": null,
-    "dataDescoberta": "27/08/2026",
-    "isNew": false
+    "isNew": false,
+    "status": "active"
   },
   {
     "id": "8787714664549",
@@ -245,7 +219,7 @@
     "dataFinal": "25/08/2026 14:33:07",
     "processo": "N/A",
     "iptuDivida": "",
-    "edital": "N/A",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787714664549#",
     "averbacaoLeiloes": "Em tratamento",
     "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771466454921.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787714664549.pdf",
@@ -253,7 +227,8 @@
     "inscricaoImobiliaria": "7020872104600022",
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
-    "isNew": false
+    "isNew": false,
+    "status": "active"
   },
   {
     "id": "8787709616450",
@@ -285,7 +260,8 @@
     "inscricaoImobiliaria": "5030737400080233",
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
-    "isNew": false
+    "isNew": false,
+    "status": "active"
   },
   {
     "id": "8787713152501",
@@ -317,7 +293,8 @@
     "inscricaoImobiliaria": "05030674408610256",
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
-    "isNew": false
+    "isNew": false,
+    "status": "active"
   },
   {
     "id": "8787714412540",
@@ -341,7 +318,7 @@
     "dataFinal": "26/08/2026 10:21:22",
     "processo": "N/A",
     "iptuDivida": "",
-    "edital": "N/A",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787714412540#",
     "averbacaoLeiloes": "Em tratamento",
     "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771441254021.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787714412540.pdf",
@@ -349,7 +326,8 @@
     "inscricaoImobiliaria": "5030672103980361",
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
-    "isNew": false
+    "isNew": false,
+    "status": "active"
   },
   {
     "id": "8787711082840",
@@ -373,7 +351,7 @@
     "dataFinal": "28/08/2026 14:21:32",
     "processo": "N/A",
     "iptuDivida": "",
-    "edital": "N/A",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787711082840#",
     "averbacaoLeiloes": "Em tratamento",
     "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771108284021.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787711082840.pdf",
@@ -381,7 +359,8 @@
     "inscricaoImobiliaria": "4050210102370143",
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
-    "isNew": false
+    "isNew": false,
+    "status": "active"
   },
   {
     "id": "8787714625772",
@@ -413,7 +392,8 @@
     "inscricaoImobiliaria": "07020872104600076",
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
-    "isNew": false
+    "isNew": false,
+    "status": "active"
   },
   {
     "id": "8787708426801",
@@ -445,7 +425,8 @@
     "inscricaoImobiliaria": "7020873104460195",
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
-    "isNew": false
+    "isNew": false,
+    "status": "active"
   },
   {
     "id": "8787715675722",
@@ -477,7 +458,8 @@
     "inscricaoImobiliaria": "7020871104730085",
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
-    "isNew": false
+    "isNew": false,
+    "status": "active"
   },
   {
     "id": "8787715762030",
@@ -509,7 +491,8 @@
     "inscricaoImobiliaria": "7020872104600033",
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
-    "isNew": false
+    "isNew": false,
+    "status": "active"
   },
   {
     "id": "8555521292444",
@@ -541,39 +524,8 @@
     "inscricaoImobiliaria": "05030681303130082",
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
-    "isNew": false
-  },
-  {
-    "id": "8787709498261",
-    "uf": "PR",
-    "cidade": "LONDRINA",
-    "bairro": "JARDIM MARIA CELINA",
-    "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1055, Apto 204, BL 07 LT 01 QD 06 VG 25",
-    "tipo": "Apartamento",
-    "areaTotal": "90.09",
-    "areaPrivativa": "47.44",
-    "areaTerreno": "0.00",
-    "quartos": "2",
-    "garagem": "1",
-    "preco": 92444.76,
-    "valorAvaliacao": 156000,
-    "valorDesconto": 63555.240000000005,
-    "taxaDesconto": "40.75",
-    "descricao": "Apartamento, 90.09 de área total, 47.44 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
-    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709498261",
-    "dataFinal": "28/08/2026 18:00:00",
-    "processo": "N/A",
-    "iptuDivida": "",
-    "edital": "N/A",
-    "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878770949826121.jpg",
-    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787709498261.pdf",
-    "numeroMatricula": "111719",
-    "inscricaoImobiliaria": "05030674307610176",
-    "proprietarios": null,
-    "dataDescoberta": "27/08/2026",
-    "isNew": false
+    "isNew": false,
+    "status": "active"
   },
   {
     "id": "8787713717339",
@@ -597,7 +549,7 @@
     "dataFinal": "26/08/2026 10:21:22",
     "processo": "N/A",
     "iptuDivida": "",
-    "edital": "N/A",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713717339#",
     "averbacaoLeiloes": "Em tratamento",
     "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771371733921.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713717339.pdf",
@@ -605,7 +557,8 @@
     "inscricaoImobiliaria": "5030737500100042",
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
-    "isNew": false
+    "isNew": false,
+    "status": "active"
   },
   {
     "id": "8787715893487",
@@ -637,7 +590,8 @@
     "inscricaoImobiliaria": "5030737500100267",
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
-    "isNew": false
+    "isNew": false,
+    "status": "active"
   },
   {
     "id": "8787704398692",
@@ -669,6 +623,73 @@
     "inscricaoImobiliaria": "5030713303390087",
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
-    "isNew": false
+    "isNew": false,
+    "status": "active"
+  },
+  {
+    "id": "8787713732494",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "CONJUNTO HABITACIONAL VIOLIM",
+    "endereco": "RUA ELZIRA BITTENCOURT GUIDES, N. 55, Apto 304, QD 5 BL 10 VG 162",
+    "tipo": "Apartamento",
+    "areaTotal": "63.30",
+    "areaPrivativa": "43.31",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 85945.97,
+    "valorAvaliacao": 146800,
+    "valorDesconto": 60854.03,
+    "taxaDesconto": "41.46",
+    "descricao": "Apartamento, 63.30 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Venda Online",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713732494",
+    "dataFinal": "28/08/2026 18:00:00",
+    "processo": "N/A",
+    "iptuDivida": "",
+    "edital": "N/A",
+    "averbacaoLeiloes": "Averbado",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771373249421.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713732494.pdf",
+    "numeroMatricula": "113899",
+    "inscricaoImobiliaria": "07020872104600156",
+    "proprietarios": null,
+    "dataDescoberta": "27/08/2026",
+    "isNew": false,
+    "status": "unavailable"
+  },
+  {
+    "id": "8787709498261",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "JARDIM MARIA CELINA",
+    "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1055, Apto 204, BL 07 LT 01 QD 06 VG 25",
+    "tipo": "Apartamento",
+    "areaTotal": "90.09",
+    "areaPrivativa": "47.44",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 92444.76,
+    "valorAvaliacao": 156000,
+    "valorDesconto": 63555.240000000005,
+    "taxaDesconto": "40.75",
+    "descricao": "Apartamento, 90.09 de área total, 47.44 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Venda Online",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709498261",
+    "dataFinal": "28/08/2026 18:00:00",
+    "processo": "N/A",
+    "iptuDivida": "",
+    "edital": "N/A",
+    "averbacaoLeiloes": "Averbado",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878770949826121.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787709498261.pdf",
+    "numeroMatricula": "111719",
+    "inscricaoImobiliaria": "05030674307610176",
+    "proprietarios": null,
+    "dataDescoberta": "27/08/2026",
+    "isNew": false,
+    "status": "unavailable"
   }
 ]

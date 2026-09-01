@@ -159,7 +159,8 @@ async function downloadAndFilterCSV() {
                         edital: existing ? existing.edital : 'N/A', averbacaoLeiloes: existing ? existing.averbacaoLeiloes : 'N/A',
                         imagemUrl: existing ? existing.imagemUrl : '', matriculaUrl: matriculaUrl, numeroMatricula: existing ? existing.numeroMatricula : 'N/A',
                         inscricaoImobiliaria: existing ? existing.inscricaoImobiliaria : 'N/A', proprietarios: existing ? existing.proprietarios : null,
-                        dataDescoberta: existing ? existing.dataDescoberta : today, isNew: !existing
+                        dataDescoberta: existing ? existing.dataDescoberta : today, isNew: !existing,
+                        status: 'active'
                     });
                 }
             })
@@ -265,10 +266,25 @@ async function scrapeDetails(imoveis) {
 
 async function main() {
     try {
-        const imoveis = await downloadAndFilterCSV();
-        if (imoveis.length > 0) await scrapeDetails(imoveis);
-        fs.writeFileSync(DB_FILE, JSON.stringify(imoveis, null, 2));
-        console.log(`Done! Database updated.`);
+        const db = loadDatabase();
+        const imoveisAtuais = await downloadAndFilterCSV();
+        
+        if (imoveisAtuais.length > 0) {
+            await scrapeDetails(imoveisAtuais);
+        }
+
+        const idsAtuais = new Set(imoveisAtuais.map(i => i.id));
+        
+        // Atualiza status de quem não está no CSV atual
+        const imoveisIndisponiveis = db
+            .filter(item => !idsAtuais.has(item.id))
+            .map(item => ({ ...item, status: 'unavailable', isNew: false }));
+
+        // Junta tudo
+        const bancoFinal = [...imoveisAtuais, ...imoveisIndisponiveis];
+
+        fs.writeFileSync(DB_FILE, JSON.stringify(bancoFinal, null, 2));
+        console.log(`Done! Database updated. Total: ${bancoFinal.length} (Ativos: ${imoveisAtuais.length}, Indisponíveis: ${imoveisIndisponiveis.length})`);
     } catch (error) { console.error('Execution failed:', error); }
 }
 main();
