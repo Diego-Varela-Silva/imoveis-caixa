@@ -280,8 +280,9 @@ async function main() {
             .filter(item => !idsAtuais.has(item.id))
             .map(item => ({ ...item, status: 'unavailable', isNew: false }));
 
-        // Junta tudo
-        const bancoFinal = [...imoveisAtuais, ...imoveisIndisponiveis];
+        // Junta tudo e ordena por ID ascendente (facilita comparação via git diff)
+        const bancoFinal = [...imoveisAtuais, ...imoveisIndisponiveis]
+            .sort((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : BigInt(a.id) > BigInt(b.id) ? 1 : 0));
 
         fs.writeFileSync(DB_FILE, JSON.stringify(bancoFinal, null, 2));
         console.log(`Done! Database updated. Total: ${bancoFinal.length} (Ativos: ${imoveisAtuais.length}, Indisponíveis: ${imoveisIndisponiveis.length})`);
