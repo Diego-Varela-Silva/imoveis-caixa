@@ -23,6 +23,7 @@
                     <nav class="flex space-x-4 mb-4 border-b border-gray-200">
                         <button id="btn-active" onclick="setView('active')" class="py-2 px-4 text-sm font-medium border-b-2 border-blue-600 text-blue-600">Disponíveis</button>
                         <button id="btn-unavailable" onclick="setView('unavailable')" class="py-2 px-4 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">Indisponíveis</button>
+                        <button id="btn-favorites" onclick="setView('favorites')" class="py-2 px-4 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">★ Favoritos (<span id="favorites-count">0</span>)</button>
                     </nav>
                     <label class="block text-xs font-bold text-gray-700 uppercase mb-2">Filtrar por Modalidade</label>
                     <div id="filter-modality-container" class="flex flex-wrap gap-2">
@@ -87,6 +88,35 @@
         let allImoveis = [];
         let currentView = 'active';
 
+        const FAVORITES_KEY = 'imoveis-caixa:favoritos';
+        let favorites = loadFavorites();
+
+        function loadFavorites() {
+            try {
+                return new Set(JSON.parse(localStorage.getItem(FAVORITES_KEY)) || []);
+            } catch (err) {
+                return new Set();
+            }
+        }
+
+        function saveFavorites() {
+            try {
+                localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites]));
+            } catch (err) {
+                console.error('Erro ao salvar favoritos:', err);
+            }
+        }
+
+        function toggleFavorite(imovelId) {
+            if (favorites.has(imovelId)) {
+                favorites.delete(imovelId);
+            } else {
+                favorites.add(imovelId);
+            }
+            saveFavorites();
+            updateFilters();
+        }
+
         async function loadImoveis() {
             try {
                 const response = await fetch('database.json');
@@ -112,16 +142,12 @@
             currentView = view;
             
             // Update UI tabs
-            const btnActive = document.getElementById('btn-active');
-            const btnUnavailable = document.getElementById('btn-unavailable');
-            
-            if (view === 'active') {
-                btnActive.className = 'py-2 px-4 text-sm font-medium border-b-2 border-blue-600 text-blue-600';
-                btnUnavailable.className = 'py-2 px-4 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300';
-            } else {
-                btnActive.className = 'py-2 px-4 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300';
-                btnUnavailable.className = 'py-2 px-4 text-sm font-medium border-b-2 border-blue-600 text-blue-600';
-            }
+            const tabs = { active: 'btn-active', unavailable: 'btn-unavailable', favorites: 'btn-favorites' };
+            Object.entries(tabs).forEach(([tabView, btnId]) => {
+                document.getElementById(btnId).className = tabView === view
+                    ? 'py-2 px-4 text-sm font-medium border-b-2 border-blue-600 text-blue-600'
+                    : 'py-2 px-4 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300';
+            });
             
             updateFilters();
         }
@@ -129,10 +155,13 @@
         function updateFilters() {
             const checkedValues = Array.from(document.querySelectorAll('.modality-checkbox:checked')).map(cb => cb.value);
             const filtered = allImoveis.filter(i => {
-                const matchesStatus = (i.status || 'active') === currentView;
+                const matchesStatus = currentView === 'favorites'
+                    ? favorites.has(i.id)
+                    : (i.status || 'active') === currentView;
                 const matchesModality = checkedValues.length === 0 || checkedValues.some(val => i.modalidade.includes(val));
                 return matchesStatus && matchesModality;
             });
+            filtered.sort((a, b) => (parseFloat(b.taxaDesconto) || 0) - (parseFloat(a.taxaDesconto) || 0));
             renderImoveis(filtered);
         }
 
@@ -141,21 +170,26 @@
             const loading = document.getElementById('loading');
             const stats = document.getElementById('stats');
             
+            const viewLabels = { active: 'ativos', unavailable: 'indisponíveis', favorites: 'favoritos' };
+            document.getElementById('favorites-count').innerText = allImoveis.filter(i => favorites.has(i.id)).length;
+
             container.innerHTML = '';
             loading.classList.add('hidden');
             container.classList.remove('hidden');
 
             if (imoveis.length === 0) {
-                container.innerHTML = `<div class="col-span-full text-center py-10 text-gray-500 italic">Nenhum imóvel ${currentView === 'active' ? 'disponível' : 'indisponível'} encontrado com este filtro.</div>`;
+                container.innerHTML = `<div class="col-span-full text-center py-10 text-gray-500 italic">${currentView === 'favorites' ? 'Nenhum imóvel favorito. Clique na estrela ☆ de um imóvel para favoritá-lo.' : `Nenhum imóvel ${currentView === 'active' ? 'disponível' : 'indisponível'} encontrado com este filtro.`}</div>`;
                 stats.innerText = '0 imóveis';
                 return;
             }
 
-            stats.innerText = `${imoveis.length} imóveis ${currentView === 'active' ? 'ativos' : 'indisponíveis'}`;
+            stats.innerText = `${imoveis.length} imóveis ${viewLabels[currentView]}`;
 
             imoveis.forEach(imovel => {
                 const card = document.createElement('div');
-                card.className = `card bg-white rounded-lg shadow-md overflow-hidden flex flex-col border ${currentView === 'active' ? 'border-gray-200' : 'border-red-200 opacity-80'}`;
+                const isActive = (imovel.status || 'active') === 'active';
+                const isFavorite = favorites.has(imovel.id);
+                card.className = `card bg-white rounded-lg shadow-md overflow-hidden flex flex-col border ${isFavorite ? 'ring-2 ring-yellow-400' : ''} ${isActive ? 'border-gray-200' : 'border-red-200 opacity-80'}`;
                 
                 const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
                 
@@ -177,7 +211,10 @@
                         `}
                         <div class="absolute top-0 left-0 right-0 p-4 bg-gradient-to-b from-black/60 to-transparent text-white">
                             <div class="flex justify-between items-start">
-                                <h2 class="font-bold text-lg drop-shadow-md">ID: ${imovel.id}</h2>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="toggleFavorite('${imovel.id}')" title="${isFavorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}" class="text-2xl leading-none drop-shadow-md hover:scale-110 transition ${isFavorite ? 'text-yellow-400' : 'text-white'}">${isFavorite ? '★' : '☆'}</button>
+                                    <h2 class="font-bold text-lg drop-shadow-md">ID: ${imovel.id}</h2>
+                                </div>
                                 <span class="bg-blue-600 text-[10px] px-2 py-1 rounded uppercase font-bold shadow-sm">${imovel.tipo}</span>
                             </div>
                             <p class="text-[10px] opacity-90 mt-1 drop-shadow-md">${imovel.modalidade}</p>
