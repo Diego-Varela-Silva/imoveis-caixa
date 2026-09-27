@@ -49,9 +49,9 @@
     "valorDesconto": 67221.89,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 76.73 de área total, 45.43 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8555521292444",
-    "dataFinal": "26/08/2026 18:00:00",
+    "dataFinal": "29/09/2026 18:00:00",
     "processo": "N/A",
     "iptuDivida": "",
     "edital": "N/A",
@@ -63,7 +63,7 @@
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "active"
   },
   {
     "id": "8787703955733",
@@ -148,9 +148,9 @@
     "valorDesconto": 67731.98000000001,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 50.72 de área total, 41.14 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787704398692",
-    "dataFinal": "N/A",
+    "dataFinal": "25/09/2026 18:00:00",
     "processo": "N/A",
     "iptuDivida": "",
     "edital": "N/A",
@@ -162,7 +162,7 @@
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "active"
   },
   {
     "id": "8787704965554",
@@ -228,7 +228,7 @@
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "active"
   },
   {
     "id": "8787709498261",
@@ -360,7 +360,7 @@
     "proprietarios": null,
     "dataDescoberta": "03/09/2026",
     "isNew": false,
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787712624060",
@@ -379,12 +379,12 @@
     "valorDesconto": 63199.880000000005,
     "taxaDesconto": "41.46",
     "descricao": "Apartamento, 48.61 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), 1 vaga(s) de garagem.",
-    "modalidade": "Licitação Aberta",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712624060",
-    "dataFinal": "01/09/2026 12:21:39",
+    "dataFinal": "03/10/2026 18:00:00",
     "processo": "N/A",
     "iptuDivida": "",
-    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712624060#",
+    "edital": "N/A",
     "averbacaoLeiloes": "Em tratamento",
     "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771262406021.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787712624060.pdf",
@@ -393,7 +393,7 @@
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "active"
   },
   {
     "id": "8787713152501",
@@ -412,9 +412,9 @@
     "valorDesconto": 63838.7,
     "taxaDesconto": "41.46",
     "descricao": "Apartamento, 74.93 de área total, 37.64 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713152501",
-    "dataFinal": "N/A",
+    "dataFinal": "26/09/2026 18:00:00",
     "processo": "N/A",
     "iptuDivida": "",
     "edital": "N/A",
@@ -426,7 +426,7 @@
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "active"
   },
   {
     "id": "8787713188344",
@@ -459,7 +459,7 @@
     "proprietarios": null,
     "dataDescoberta": "03/09/2026",
     "isNew": false,
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787713717339",
@@ -480,7 +480,7 @@
     "descricao": "Apartamento, 94.83 de área total, 48.96 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713717339",
-    "dataFinal": "10/09/2026 18:00:00",
+    "dataFinal": "03/10/2026 18:00:00",
     "processo": "N/A",
     "iptuDivida": "",
     "edital": "N/A",
@@ -492,7 +492,7 @@
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "active"
   },
   {
     "id": "8787713732494",
@@ -577,7 +577,7 @@
     "valorDesconto": 64838.15000000001,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 48.61 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787714625772",
     "dataFinal": "25/08/2026 18:00:00",
     "processo": "N/A",
@@ -591,7 +591,7 @@
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "active"
   },
   {
     "id": "8787714664549",
@@ -643,7 +643,7 @@
     "valorDesconto": 64370.05,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 63.43 de área total, 43.32 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715675722",
     "dataFinal": "27/08/2026 18:00:00",
     "processo": "N/A",
@@ -657,7 +657,7 @@
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "active"
   },
   {
     "id": "8787715762030",
@@ -676,9 +676,9 @@
     "valorDesconto": 68444.11,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 52.81 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715762030",
-    "dataFinal": "N/A",
+    "dataFinal": "29/09/2026 18:00:00",
     "processo": "N/A",
     "iptuDivida": "",
     "edital": "N/A",
@@ -690,7 +690,7 @@
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "active"
   },
   {
     "id": "8787715893487",
@@ -709,9 +709,9 @@
     "valorDesconto": 63555.240000000005,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 55.63 de área total, 48.96 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715893487",
-    "dataFinal": "N/A",
+    "dataFinal": "29/09/2026 18:00:00",
     "processo": "N/A",
     "iptuDivida": "",
     "edital": "N/A",
@@ -723,7 +723,7 @@
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "active"
   },
   {
     "id": "8787716449297",
@@ -742,9 +742,9 @@
     "valorDesconto": 64253.229999999996,
     "taxaDesconto": "41.46",
     "descricao": "Apartamento, 52.83 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716449297",
-    "dataFinal": "N/A",
+    "dataFinal": "29/09/2026 18:00:00",
     "processo": "N/A",
     "iptuDivida": "",
     "edital": "N/A",
@@ -756,7 +756,7 @@
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "active"
   },
   {
     "id": "8787716789039",
@@ -775,12 +775,12 @@
     "valorDesconto": 58060.31,
     "taxaDesconto": "42.08",
     "descricao": "Apartamento, 45.88 de área total, 44.22 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
-    "modalidade": "Licitação Aberta",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716789039",
-    "dataFinal": "01/09/2026 12:21:39",
+    "dataFinal": "03/10/2026 18:00:00",
     "processo": "N/A",
     "iptuDivida": "",
-    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716789039#",
+    "edital": "N/A",
     "averbacaoLeiloes": "Em tratamento",
     "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771678903921.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716789039.pdf",
@@ -789,6 +789,6 @@
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "active"
   }
 ]
