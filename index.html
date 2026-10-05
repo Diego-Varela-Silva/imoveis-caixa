@@ -193,6 +193,13 @@
                 
                 const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
                 
+                const dataFinalMatch = /^(\d{2})\/(\d{2})\/(\d{4})(?: (\d{2}):(\d{2}):(\d{2}))?/.exec(imovel.dataFinal || '');
+                const dataFinalClass = !dataFinalMatch
+                    ? 'text-gray-500'
+                    : new Date(dataFinalMatch[3], dataFinalMatch[2] - 1, dataFinalMatch[1], dataFinalMatch[4] || 23, dataFinalMatch[5] || 59, dataFinalMatch[6] || 59) < new Date()
+                        ? 'text-red-600 font-bold'
+                        : 'text-green-600 font-bold';
+
                 const cleanAddress = imovel.endereco
                     .split(',')
                     .filter(part => !/(Apto|PV|BL|VG|Pav|Vaga|Tipo)/i.test(part))
@@ -274,7 +281,7 @@
                             </div>
                             <div class="flex justify-between">
                                 <strong>Data Final:</strong>
-                                <span class="text-red-600 font-bold">${imovel.dataFinal}</span>
+                                <span class="${dataFinalClass}">${imovel.dataFinal}</span>
                             </div>
                             <p><strong>Averbação Leilões:</strong> <span class="text-blue-700">${imovel.averbacaoLeiloes}</span></p>
                             <p><strong>Matrícula:</strong> 

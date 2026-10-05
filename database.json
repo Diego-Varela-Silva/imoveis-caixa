@@ -30,7 +30,7 @@
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8555521292444",
@@ -49,7 +49,7 @@
     "valorDesconto": 67221.89,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 76.73 de área total, 45.43 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8555521292444",
     "dataFinal": "29/09/2026 18:00:00",
     "processo": "N/A",
@@ -96,7 +96,7 @@
     "proprietarios": null,
     "dataDescoberta": "03/09/2026",
     "isNew": false,
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787704071383",
@@ -624,7 +624,7 @@
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787715675722",
@@ -676,7 +676,7 @@
     "valorDesconto": 68444.11,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 52.81 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715762030",
     "dataFinal": "29/09/2026 18:00:00",
     "processo": "N/A",
@@ -723,7 +723,7 @@
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787716449297",
@@ -756,7 +756,7 @@
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787716789039",
