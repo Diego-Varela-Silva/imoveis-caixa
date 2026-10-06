@@ -393,7 +393,7 @@
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787713152501",
@@ -478,7 +478,7 @@
     "valorDesconto": 68036.7,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 94.83 de área total, 48.96 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713717339",
     "dataFinal": "03/10/2026 18:00:00",
     "processo": "N/A",
@@ -775,7 +775,7 @@
     "valorDesconto": 58060.31,
     "taxaDesconto": "42.08",
     "descricao": "Apartamento, 45.88 de área total, 44.22 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716789039",
     "dataFinal": "03/10/2026 18:00:00",
     "processo": "N/A",
