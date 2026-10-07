@@ -346,12 +346,12 @@
     "valorDesconto": 60107.86,
     "taxaDesconto": "41.46",
     "descricao": "Apartamento, 66.25 de área total, 48.96 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Licitação Aberta",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787711232621",
-    "dataFinal": "01/09/2026 14:18:43",
+    "dataFinal": "08/10/2026 18:00:00",
     "processo": "N/A",
     "iptuDivida": "",
-    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787711232621#",
+    "edital": "N/A",
     "averbacaoLeiloes": "Em tratamento",
     "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771123262121.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787711232621.pdf",
@@ -360,7 +360,7 @@
     "proprietarios": null,
     "dataDescoberta": "03/09/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "active"
   },
   {
     "id": "8787712624060",
