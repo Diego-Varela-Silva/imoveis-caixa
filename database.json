@@ -95,7 +95,7 @@
     "inscricaoImobiliaria": "7020890505180267",
     "proprietarios": null,
     "dataDescoberta": "08/10/2026",
-    "isNew": true,
+    "isNew": false,
     "status": "active"
   },
   {
@@ -128,7 +128,7 @@
     "inscricaoImobiliaria": "07030034604540021",
     "proprietarios": null,
     "dataDescoberta": "08/10/2026",
-    "isNew": true,
+    "isNew": false,
     "status": "active"
   },
   {
@@ -326,7 +326,7 @@
     "inscricaoImobiliaria": "5030737400080100",
     "proprietarios": null,
     "dataDescoberta": "08/10/2026",
-    "isNew": true,
+    "isNew": false,
     "status": "active"
   },
   {
@@ -459,7 +459,7 @@
     "proprietarios": null,
     "dataDescoberta": "03/09/2026",
     "isNew": false,
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787712624060",
@@ -525,7 +525,7 @@
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "active"
   },
   {
     "id": "8787713188344",
@@ -689,7 +689,7 @@
     "inscricaoImobiliaria": "5030674408610360",
     "proprietarios": null,
     "dataDescoberta": "08/10/2026",
-    "isNew": true,
+    "isNew": false,
     "status": "active"
   },
   {
