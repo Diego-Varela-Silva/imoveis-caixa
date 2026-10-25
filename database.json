@@ -524,7 +524,7 @@
     "inscricaoImobiliaria": "N/A",
     "proprietarios": null,
     "dataDescoberta": "24/10/2026",
-    "isNew": true,
+    "isNew": false,
     "status": "active"
   },
   {
@@ -821,7 +821,7 @@
     "inscricaoImobiliaria": "N/A",
     "proprietarios": null,
     "dataDescoberta": "24/10/2026",
-    "isNew": true,
+    "isNew": false,
     "status": "active"
   },
   {
