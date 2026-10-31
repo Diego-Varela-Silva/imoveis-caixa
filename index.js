@@ -10,7 +10,6 @@ const { execSync } = require('child_process');
 
 const CSV_URL = 'https://venda-imoveis.caixa.gov.br/listaweb/Lista_imoveis_PR.csv';
 const TARGET_CITY = 'LONDRINA';
-const MAX_PRICE = 100000;
 const DB_FILE = 'database.json';
 const SKIP_OCR = process.argv.includes('--skip-ocr');
 
@@ -133,7 +132,7 @@ async function downloadAndFilterCSV() {
                 const modality = getVal('Modalidade').trim();
                 const priceStr = getVal('Preco').replace(/\./g, '').replace(',', '.');
                 const price = parseFloat(priceStr);
-                if (city === TARGET_CITY && price <= MAX_PRICE && 
+                if (city === TARGET_CITY && 
                     (modality.includes('Venda Online') || modality.includes('Compra Direta') || modality.includes('Venda Direta Online') || modality.includes('Licitação Aberta'))) {
                     const id = getVal('imovel').trim();
                     const valAvalStr = getVal('avaliacao').replace(/\./g, '').replace(',', '.');

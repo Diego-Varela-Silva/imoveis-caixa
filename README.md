@@ -4,7 +4,7 @@ Este projeto é uma ferramenta de automação para busca, filtragem e análise d
 
 ## 🚀 Funcionalidades
 
-- **Busca Automática:** Baixa o CSV oficial da Caixa e filtra por Londrina, valor até R$ 100 mil e modalidades específicas (Venda Online / Venda Direta Online).
+- **Busca Automática:** Baixa o CSV oficial da Caixa e filtra por Londrina e modalidades específicas (Venda Online / Venda Direta Online), sem limite de valor. O filtro de valor máximo fica na página.
 - **Extração de Dados Técnicos:** Captura número de processo, matrícula, inscrição imobiliária e status de averbação.
 - **OCR Integrado:** Lê automaticamente os PDFs das matrículas (mesmo os digitalizados) para extrair nomes e CPFs/CNPJs dos proprietários e devedores.
 - **Interface Visual:** Painel moderno em HTML/CSS para visualização dos imóveis em cards, com fotos e links diretos.

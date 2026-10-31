@@ -16,7 +16,7 @@
         <header class="mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
             <div>
                 <h1 class="text-3xl font-bold text-blue-900">Imóveis Caixa Londrina</h1>
-                <p class="text-gray-600">Venda Online e Compra Direta até R$ 100 mil</p>
+                <p class="text-gray-600">Venda Online e Compra Direta</p>
             </div>
             <div class="flex flex-col md:flex-row gap-4 items-end">
                 <div class="w-full">
@@ -44,6 +44,15 @@
                             Licitação Aberta
                         </label>
                     </div>
+                    <label for="filter-max-price" class="block text-xs font-bold text-gray-700 uppercase mt-4 mb-2">Valor máximo</label>
+                    <select id="filter-max-price" class="bg-white border border-gray-300 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm">
+                        <option value="100000">Até R$ 100 mil</option>
+                        <option value="150000">Até R$ 150 mil</option>
+                        <option value="200000">Até R$ 200 mil</option>
+                        <option value="300000">Até R$ 300 mil</option>
+                        <option value="500000">Até R$ 500 mil</option>
+                        <option value="">Sem limite</option>
+                    </select>
                 </div>
                 <div id="stats" class="text-right text-sm text-gray-500 pb-2 whitespace-nowrap">
                     Carregando...
@@ -92,6 +101,7 @@
         let allImoveis = [];
         let currentView = 'active';
 
+        const MAX_PRICE_KEY = 'imoveis-caixa:valor-maximo';
         const FAVORITES_KEY = 'imoveis-caixa:favoritos';
         let favorites = loadFavorites();
 
@@ -133,6 +143,16 @@
                     cb.addEventListener('change', updateFilters);
                 });
 
+                const maxPriceSelect = document.getElementById('filter-max-price');
+                try {
+                    const saved = localStorage.getItem(MAX_PRICE_KEY);
+                    if (saved !== null) maxPriceSelect.value = saved;
+                } catch (err) {}
+                maxPriceSelect.addEventListener('change', () => {
+                    try { localStorage.setItem(MAX_PRICE_KEY, maxPriceSelect.value); } catch (err) {}
+                    updateFilters();
+                });
+
                 updateFilters();
 
             } catch (err) {
@@ -158,12 +178,14 @@
 
         function updateFilters() {
             const checkedValues = Array.from(document.querySelectorAll('.modality-checkbox:checked')).map(cb => cb.value);
+            const maxPrice = parseFloat(document.getElementById('filter-max-price').value);
             const filtered = allImoveis.filter(i => {
                 const matchesStatus = currentView === 'favorites'
                     ? favorites.has(i.id)
                     : (i.status || 'active') === currentView;
                 const matchesModality = checkedValues.length === 0 || checkedValues.some(val => i.modalidade.includes(val));
-                return matchesStatus && matchesModality;
+                const matchesPrice = isNaN(maxPrice) || i.preco <= maxPrice;
+                return matchesStatus && matchesModality && matchesPrice;
             });
             filtered.sort((a, b) => (parseFloat(b.taxaDesconto) || 0) - (parseFloat(a.taxaDesconto) || 0));
             renderImoveis(filtered);
