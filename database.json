@@ -30,7 +30,23 @@
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "unavailable",
+    "historicoValores": [
+      {
+        "data": "29/08/2026",
+        "preco": 62856.87,
+        "valorAvaliacao": 110000,
+        "taxaDesconto": "42.86",
+        "modalidade": "Licitação Aberta"
+      },
+      {
+        "data": "08/10/2026",
+        "preco": 62856.87,
+        "valorAvaliacao": 110000,
+        "taxaDesconto": "42.86",
+        "modalidade": "Venda Online"
+      }
+    ]
   },
   {
     "id": "8555521292444",
@@ -49,20 +65,71 @@
     "valorDesconto": 67221.89,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 76.73 de área total, 45.43 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8555521292444",
-    "dataFinal": "29/09/2026 18:00:00",
+    "dataFinal": "28/10/2026 18:00:00",
     "processo": "N/A",
-    "iptuDivida": "",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F855552129244421.jpg",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/sistema/venda-online/images/icon-condicoes.jpg?v1.0",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8555521292444.pdf",
     "numeroMatricula": "85429",
     "inscricaoImobiliaria": "05030681303130082",
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
+    "historicoValores": [
+      {
+        "data": "23/08/2026",
+        "preco": 97778.11,
+        "valorAvaliacao": 165000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "25/08/2026",
+        "preco": 97778.11,
+        "valorAvaliacao": 165000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "28/08/2026",
+        "preco": 97778.11,
+        "valorAvaliacao": 165000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "26/09/2026",
+        "preco": 97778.11,
+        "valorAvaliacao": 165000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "05/10/2026",
+        "preco": 97778.11,
+        "valorAvaliacao": 165000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "27/10/2026",
+        "preco": 97778.11,
+        "valorAvaliacao": 165000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "30/10/2026",
+        "preco": 97778.11,
+        "valorAvaliacao": 165000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
+      }
+    ],
     "status": "active"
   },
   {
@@ -84,7 +151,7 @@
     "descricao": "Apartamento, 52.82 de área total, 43.13 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Licitação Aberta",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787701089346",
-    "dataFinal": "07/10/2026 13:33:07",
+    "dataFinal": "26/10/2026 10:00:00",
     "processo": "N/A",
     "iptuDivida": "",
     "edital": "N/A",
@@ -96,7 +163,16 @@
     "proprietarios": null,
     "dataDescoberta": "08/10/2026",
     "isNew": false,
-    "status": "active"
+    "status": "unavailable",
+    "historicoValores": [
+      {
+        "data": "08/10/2026",
+        "preco": 94815.14,
+        "valorAvaliacao": 160000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Licitação Aberta"
+      }
+    ]
   },
   {
     "id": "8787701887528",
@@ -110,26 +186,49 @@
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
-    "preco": 81716.89,
+    "preco": 79621.59,
     "valorAvaliacao": 176000,
-    "valorDesconto": 94283.11,
-    "taxaDesconto": "53.57",
+    "valorDesconto": 96378.41,
+    "taxaDesconto": "54.77",
     "descricao": "Apartamento, 0.00 de área total, 60.02 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787701887528",
-    "dataFinal": "09/10/2026 18:00:00",
+    "dataFinal": "04/11/2026 18:00:00",
     "processo": "N/A",
-    "iptuDivida": "",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878770188752821.jpg",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/sistema/venda-online/images/icon-condicoes.jpg?v1.0",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787701887528.pdf",
     "numeroMatricula": "97249",
     "inscricaoImobiliaria": "07030034604540021",
     "proprietarios": null,
     "dataDescoberta": "08/10/2026",
     "isNew": false,
-    "status": "unavailable"
+    "historicoValores": [
+      {
+        "data": "08/10/2026",
+        "preco": 83812.2,
+        "valorAvaliacao": 176000,
+        "taxaDesconto": "52.38",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "24/10/2026",
+        "preco": 81716.89,
+        "valorAvaliacao": 176000,
+        "taxaDesconto": "53.57",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "30/10/2026",
+        "preco": 79621.59,
+        "valorAvaliacao": 176000,
+        "taxaDesconto": "54.77",
+        "modalidade": "Venda Online"
+      }
+    ],
+    "status": "active"
   },
   {
     "id": "8787703955733",
@@ -162,7 +261,16 @@
     "proprietarios": null,
     "dataDescoberta": "03/09/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "unavailable",
+    "historicoValores": [
+      {
+        "data": "03/09/2026",
+        "preco": 99259.6,
+        "valorAvaliacao": 167500,
+        "taxaDesconto": "40.75",
+        "modalidade": "Licitação Aberta"
+      }
+    ]
   },
   {
     "id": "8787704071383",
@@ -195,7 +303,16 @@
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "unavailable",
+    "historicoValores": [
+      {
+        "data": "29/08/2026",
+        "preco": 74146.96,
+        "valorAvaliacao": 128000,
+        "taxaDesconto": "42.08",
+        "modalidade": "Licitação Aberta"
+      }
+    ]
   },
   {
     "id": "8787704398692",
@@ -228,7 +345,30 @@
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "unavailable",
+    "historicoValores": [
+      {
+        "data": "23/08/2026",
+        "preco": 98520.06,
+        "valorAvaliacao": 166252.04,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "26/09/2026",
+        "preco": 98520.06,
+        "valorAvaliacao": 166252.04,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "29/09/2026",
+        "preco": 98520.06,
+        "valorAvaliacao": 166252.04,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
+      }
+    ]
   },
   {
     "id": "8787704965554",
@@ -261,7 +401,16 @@
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "unavailable",
+    "historicoValores": [
+      {
+        "data": "29/08/2026",
+        "preco": 92238.37,
+        "valorAvaliacao": 163000,
+        "taxaDesconto": "43.42",
+        "modalidade": "Licitação Aberta"
+      }
+    ]
   },
   {
     "id": "8787708426801",
@@ -275,12 +424,12 @@
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
-    "preco": 92444.76,
+    "preco": 90074.38,
     "valorAvaliacao": 160000,
-    "valorDesconto": 67555.24,
-    "taxaDesconto": "42.23",
+    "valorDesconto": 69925.62,
+    "taxaDesconto": "43.71",
     "descricao": "Apartamento, 63.33 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787708426801",
     "dataFinal": "10/09/2026 18:00:00",
     "processo": "N/A",
@@ -294,6 +443,50 @@
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
+    "historicoValores": [
+      {
+        "data": "23/08/2026",
+        "preco": 94815.14,
+        "valorAvaliacao": 160000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "09/09/2026",
+        "preco": 94815.14,
+        "valorAvaliacao": 160000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "29/09/2026",
+        "preco": 94815.14,
+        "valorAvaliacao": 160000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "24/10/2026",
+        "preco": 92444.76,
+        "valorAvaliacao": 160000,
+        "taxaDesconto": "42.23",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "27/10/2026",
+        "preco": 92444.76,
+        "valorAvaliacao": 160000,
+        "taxaDesconto": "42.23",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "29/10/2026",
+        "preco": 90074.38,
+        "valorAvaliacao": 160000,
+        "taxaDesconto": "43.71",
+        "modalidade": "Venda Online"
+      }
+    ],
     "status": "active"
   },
   {
@@ -315,7 +508,7 @@
     "descricao": "Apartamento, 81.70 de área total, 46.97 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Licitação Aberta",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787708821557",
-    "dataFinal": "07/10/2026 13:33:07",
+    "dataFinal": "26/10/2026 10:00:00",
     "processo": "N/A",
     "iptuDivida": "",
     "edital": "N/A",
@@ -327,7 +520,16 @@
     "proprietarios": null,
     "dataDescoberta": "08/10/2026",
     "isNew": false,
-    "status": "active"
+    "status": "unavailable",
+    "historicoValores": [
+      {
+        "data": "08/10/2026",
+        "preco": 65921.81,
+        "valorAvaliacao": 115000,
+        "taxaDesconto": "42.68",
+        "modalidade": "Licitação Aberta"
+      }
+    ]
   },
   {
     "id": "8787709498261",
@@ -360,7 +562,16 @@
     "proprietarios": null,
     "dataDescoberta": "27/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "unavailable",
+    "historicoValores": [
+      {
+        "data": "28/08/2026",
+        "preco": 92444.76,
+        "valorAvaliacao": 156000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Online"
+      }
+    ]
   },
   {
     "id": "8787709616450",
@@ -393,7 +604,23 @@
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "unavailable",
+    "historicoValores": [
+      {
+        "data": "23/08/2026",
+        "preco": 83135.75,
+        "valorAvaliacao": 142000,
+        "taxaDesconto": "41.46",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "13/09/2026",
+        "preco": 83135.75,
+        "valorAvaliacao": 142000,
+        "taxaDesconto": "41.46",
+        "modalidade": "Venda Online"
+      }
+    ]
   },
   {
     "id": "8787711082840",
@@ -426,7 +653,16 @@
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "unavailable",
+    "historicoValores": [
+      {
+        "data": "29/08/2026",
+        "preco": 95866.71,
+        "valorAvaliacao": 161774.52,
+        "taxaDesconto": "40.75",
+        "modalidade": "Licitação Aberta"
+      }
+    ]
   },
   {
     "id": "8787711232621",
@@ -459,7 +695,23 @@
     "proprietarios": null,
     "dataDescoberta": "03/09/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "unavailable",
+    "historicoValores": [
+      {
+        "data": "03/09/2026",
+        "preco": 84892.14,
+        "valorAvaliacao": 145000,
+        "taxaDesconto": "41.46",
+        "modalidade": "Licitação Aberta"
+      },
+      {
+        "data": "07/10/2026",
+        "preco": 84892.14,
+        "valorAvaliacao": 145000,
+        "taxaDesconto": "41.46",
+        "modalidade": "Venda Online"
+      }
+    ]
   },
   {
     "id": "8787712624060",
@@ -492,7 +744,23 @@
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "unavailable",
+    "historicoValores": [
+      {
+        "data": "29/08/2026",
+        "preco": 89259.07,
+        "valorAvaliacao": 152458.95,
+        "taxaDesconto": "41.46",
+        "modalidade": "Licitação Aberta"
+      },
+      {
+        "data": "26/09/2026",
+        "preco": 89259.07,
+        "valorAvaliacao": 152458.95,
+        "taxaDesconto": "41.46",
+        "modalidade": "Venda Online"
+      }
+    ]
   },
   {
     "id": "8787712985518",
@@ -513,18 +781,27 @@
     "descricao": "Apartamento, 47.21 de área total, 40.82 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Licitação Aberta",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712985518",
-    "dataFinal": "N/A",
+    "dataFinal": "04/11/2026 10:00:00",
     "processo": "N/A",
-    "iptuDivida": "",
-    "edital": "N/A",
-    "averbacaoLeiloes": "N/A",
-    "imagemUrl": "",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712985518#",
+    "averbacaoLeiloes": "Em tratamento",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771298551821.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787712985518.pdf",
-    "numeroMatricula": "N/A",
-    "inscricaoImobiliaria": "N/A",
+    "numeroMatricula": "108427",
+    "inscricaoImobiliaria": "07011045402270075",
     "proprietarios": null,
     "dataDescoberta": "24/10/2026",
     "isNew": false,
+    "historicoValores": [
+      {
+        "data": "24/10/2026",
+        "preco": 97778.11,
+        "valorAvaliacao": 165000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Licitação Aberta"
+      }
+    ],
     "status": "active"
   },
   {
@@ -539,14 +816,14 @@
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
-    "preco": 90161.3,
+    "preco": 87907.26,
     "valorAvaliacao": 154000,
-    "valorDesconto": 63838.7,
-    "taxaDesconto": "41.46",
+    "valorDesconto": 66092.74,
+    "taxaDesconto": "42.92",
     "descricao": "Apartamento, 74.93 de área total, 37.64 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713152501",
-    "dataFinal": "26/09/2026 18:00:00",
+    "dataFinal": "30/10/2026 18:00:00",
     "processo": "N/A",
     "iptuDivida": "",
     "edital": "N/A",
@@ -558,7 +835,30 @@
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "historicoValores": [
+      {
+        "data": "23/08/2026",
+        "preco": 90161.3,
+        "valorAvaliacao": 154000,
+        "taxaDesconto": "41.46",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "26/09/2026",
+        "preco": 90161.3,
+        "valorAvaliacao": 154000,
+        "taxaDesconto": "41.46",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "29/10/2026",
+        "preco": 87907.26,
+        "valorAvaliacao": 154000,
+        "taxaDesconto": "42.92",
+        "modalidade": "Venda Online"
+      }
+    ],
+    "status": "active"
   },
   {
     "id": "8787713188344",
@@ -591,7 +891,16 @@
     "proprietarios": null,
     "dataDescoberta": "03/09/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "unavailable",
+    "historicoValores": [
+      {
+        "data": "03/09/2026",
+        "preco": 97778.11,
+        "valorAvaliacao": 165000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Licitação Aberta"
+      }
+    ]
   },
   {
     "id": "8787713717339",
@@ -610,20 +919,50 @@
     "valorDesconto": 68036.7,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 94.83 de área total, 48.96 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713717339",
-    "dataFinal": "03/10/2026 18:00:00",
+    "dataFinal": "30/10/2026 18:00:00",
     "processo": "N/A",
-    "iptuDivida": "",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "N/A",
     "averbacaoLeiloes": "Em tratamento",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771371733921.jpg",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/sistema/venda-online/images/icon-condicoes.jpg?v1.0",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713717339.pdf",
     "numeroMatricula": "115805",
     "inscricaoImobiliaria": "5030737500100042",
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
+    "historicoValores": [
+      {
+        "data": "29/08/2026",
+        "preco": 98963.3,
+        "valorAvaliacao": 167000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Licitação Aberta"
+      },
+      {
+        "data": "09/09/2026",
+        "preco": 98963.3,
+        "valorAvaliacao": 167000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "05/10/2026",
+        "preco": 98963.3,
+        "valorAvaliacao": 167000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "29/10/2026",
+        "preco": 98963.3,
+        "valorAvaliacao": 167000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Online"
+      }
+    ],
     "status": "active"
   },
   {
@@ -657,7 +996,16 @@
     "proprietarios": null,
     "dataDescoberta": "27/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "unavailable",
+    "historicoValores": [
+      {
+        "data": "28/08/2026",
+        "preco": 85945.97,
+        "valorAvaliacao": 146800,
+        "taxaDesconto": "41.46",
+        "modalidade": "Venda Online"
+      }
+    ]
   },
   {
     "id": "8787714412540",
@@ -690,7 +1038,16 @@
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "unavailable",
+    "historicoValores": [
+      {
+        "data": "29/08/2026",
+        "preco": 86472.89,
+        "valorAvaliacao": 147700,
+        "taxaDesconto": "41.46",
+        "modalidade": "Licitação Aberta"
+      }
+    ]
   },
   {
     "id": "8787714437020",
@@ -711,7 +1068,7 @@
     "descricao": "Apartamento, 90.13 de área total, 47.44 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Licitação Aberta",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787714437020",
-    "dataFinal": "07/10/2026 13:33:07",
+    "dataFinal": "26/10/2026 10:00:00",
     "processo": "N/A",
     "iptuDivida": "",
     "edital": "N/A",
@@ -723,7 +1080,16 @@
     "proprietarios": null,
     "dataDescoberta": "08/10/2026",
     "isNew": false,
-    "status": "active"
+    "status": "unavailable",
+    "historicoValores": [
+      {
+        "data": "08/10/2026",
+        "preco": 87233.99,
+        "valorAvaliacao": 149000,
+        "taxaDesconto": "41.46",
+        "modalidade": "Licitação Aberta"
+      }
+    ]
   },
   {
     "id": "8787714625772",
@@ -756,6 +1122,50 @@
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
+    "historicoValores": [
+      {
+        "data": "23/08/2026",
+        "preco": 94310.83,
+        "valorAvaliacao": 159148.98,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "28/08/2026",
+        "preco": 94310.83,
+        "valorAvaliacao": 159148.98,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "26/09/2026",
+        "preco": 94310.83,
+        "valorAvaliacao": 159148.98,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "29/09/2026",
+        "preco": 94310.83,
+        "valorAvaliacao": 159148.98,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "24/10/2026",
+        "preco": 94310.83,
+        "valorAvaliacao": 159148.98,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "27/10/2026",
+        "preco": 94310.83,
+        "valorAvaliacao": 159148.98,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
+      }
+    ],
     "status": "active"
   },
   {
@@ -775,21 +1185,51 @@
     "valorDesconto": 61351.479999999996,
     "taxaDesconto": "41.46",
     "descricao": "Apartamento, 63.30 de área total, 43.31 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787714664549",
-    "dataFinal": "09/10/2026 18:00:00",
+    "dataFinal": "03/11/2026 18:00:00",
     "processo": "N/A",
-    "iptuDivida": "",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "N/A",
-    "averbacaoLeiloes": "Em tratamento",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771466454921.jpg",
+    "averbacaoLeiloes": "Averbado",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/sistema/venda-online/images/icon-condicoes.jpg?v1.0",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787714664549.pdf",
     "numeroMatricula": "113765",
     "inscricaoImobiliaria": "7020872104600022",
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "historicoValores": [
+      {
+        "data": "29/08/2026",
+        "preco": 86648.52,
+        "valorAvaliacao": 148000,
+        "taxaDesconto": "41.46",
+        "modalidade": "Licitação Aberta"
+      },
+      {
+        "data": "08/10/2026",
+        "preco": 86648.52,
+        "valorAvaliacao": 148000,
+        "taxaDesconto": "41.46",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "24/10/2026",
+        "preco": 86648.52,
+        "valorAvaliacao": 148000,
+        "taxaDesconto": "41.46",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "29/10/2026",
+        "preco": 86648.52,
+        "valorAvaliacao": 148000,
+        "taxaDesconto": "41.45",
+        "modalidade": "Venda Online"
+      }
+    ],
+    "status": "active"
   },
   {
     "id": "8787714664620",
@@ -803,25 +1243,48 @@
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
-    "preco": 99378.11,
+    "preco": 96829.95,
     "valorAvaliacao": 172000,
-    "valorDesconto": 72621.89,
-    "taxaDesconto": "42.23",
+    "valorDesconto": 75170.05,
+    "taxaDesconto": "43.71",
     "descricao": "Apartamento, 63.30 de área total, 43.32 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787714664620",
-    "dataFinal": "N/A",
+    "dataFinal": "03/11/2026 18:00:00",
     "processo": "N/A",
-    "iptuDivida": "",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "N/A",
-    "averbacaoLeiloes": "N/A",
-    "imagemUrl": "",
+    "averbacaoLeiloes": "Averbado",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/sistema/venda-online/images/icon-condicoes.jpg?v1.0",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787714664620.pdf",
-    "numeroMatricula": "N/A",
-    "inscricaoImobiliaria": "N/A",
+    "numeroMatricula": "113759",
+    "inscricaoImobiliaria": "07020872104600016",
     "proprietarios": null,
     "dataDescoberta": "24/10/2026",
     "isNew": false,
+    "historicoValores": [
+      {
+        "data": "24/10/2026",
+        "preco": 99378.11,
+        "valorAvaliacao": 172000,
+        "taxaDesconto": "42.23",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "27/10/2026",
+        "preco": 99378.11,
+        "valorAvaliacao": 172000,
+        "taxaDesconto": "42.23",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "29/10/2026",
+        "preco": 96829.95,
+        "valorAvaliacao": 172000,
+        "taxaDesconto": "43.71",
+        "modalidade": "Venda Online"
+      }
+    ],
     "status": "active"
   },
   {
@@ -855,6 +1318,43 @@
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
+    "historicoValores": [
+      {
+        "data": "23/08/2026",
+        "preco": 93629.95,
+        "valorAvaliacao": 158000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "25/08/2026",
+        "preco": 93629.95,
+        "valorAvaliacao": 158000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "29/08/2026",
+        "preco": 93629.95,
+        "valorAvaliacao": 158000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "26/09/2026",
+        "preco": 93629.95,
+        "valorAvaliacao": 158000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "29/09/2026",
+        "preco": 93629.95,
+        "valorAvaliacao": 158000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
+      }
+    ],
     "status": "active"
   },
   {
@@ -874,7 +1374,7 @@
     "valorDesconto": 68444.11,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 52.81 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715762030",
     "dataFinal": "29/09/2026 18:00:00",
     "processo": "N/A",
@@ -888,6 +1388,43 @@
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
+    "historicoValores": [
+      {
+        "data": "23/08/2026",
+        "preco": 99555.89,
+        "valorAvaliacao": 168000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "26/09/2026",
+        "preco": 99555.89,
+        "valorAvaliacao": 168000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "05/10/2026",
+        "preco": 99555.89,
+        "valorAvaliacao": 168000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "27/10/2026",
+        "preco": 99555.89,
+        "valorAvaliacao": 168000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "30/10/2026",
+        "preco": 99555.89,
+        "valorAvaliacao": 168000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
+      }
+    ],
     "status": "active"
   },
   {
@@ -921,7 +1458,30 @@
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "unavailable",
+    "historicoValores": [
+      {
+        "data": "23/08/2026",
+        "preco": 92444.76,
+        "valorAvaliacao": 156000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "25/08/2026",
+        "preco": 92444.76,
+        "valorAvaliacao": 156000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "26/09/2026",
+        "preco": 92444.76,
+        "valorAvaliacao": 156000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Online"
+      }
+    ]
   },
   {
     "id": "8787716449297",
@@ -954,7 +1514,23 @@
     "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
-    "status": "unavailable"
+    "status": "unavailable",
+    "historicoValores": [
+      {
+        "data": "23/08/2026",
+        "preco": 90746.77,
+        "valorAvaliacao": 155000,
+        "taxaDesconto": "41.46",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "26/09/2026",
+        "preco": 90746.77,
+        "valorAvaliacao": 155000,
+        "taxaDesconto": "41.46",
+        "modalidade": "Venda Online"
+      }
+    ]
   },
   {
     "id": "8787716789039",
@@ -973,20 +1549,50 @@
     "valorDesconto": 58060.31,
     "taxaDesconto": "42.08",
     "descricao": "Apartamento, 45.88 de área total, 44.22 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716789039",
-    "dataFinal": "03/10/2026 18:00:00",
+    "dataFinal": "30/10/2026 18:00:00",
     "processo": "N/A",
-    "iptuDivida": "",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "N/A",
     "averbacaoLeiloes": "Em tratamento",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771678903921.jpg",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/sistema/venda-online/images/icon-condicoes.jpg?v1.0",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716789039.pdf",
     "numeroMatricula": "112905",
     "inscricaoImobiliaria": "7030040100580002",
     "proprietarios": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
+    "historicoValores": [
+      {
+        "data": "29/08/2026",
+        "preco": 79939.69,
+        "valorAvaliacao": 138000,
+        "taxaDesconto": "42.08",
+        "modalidade": "Licitação Aberta"
+      },
+      {
+        "data": "26/09/2026",
+        "preco": 79939.69,
+        "valorAvaliacao": 138000,
+        "taxaDesconto": "42.08",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "05/10/2026",
+        "preco": 79939.69,
+        "valorAvaliacao": 138000,
+        "taxaDesconto": "42.08",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "29/10/2026",
+        "preco": 79939.69,
+        "valorAvaliacao": 138000,
+        "taxaDesconto": "42.08",
+        "modalidade": "Venda Online"
+      }
+    ],
     "status": "active"
   }
 ]

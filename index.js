@@ -160,6 +160,7 @@ async function downloadAndFilterCSV() {
                         imagemUrl: existing ? existing.imagemUrl : '', matriculaUrl: matriculaUrl, numeroMatricula: existing ? existing.numeroMatricula : 'N/A',
                         inscricaoImobiliaria: existing ? existing.inscricaoImobiliaria : 'N/A', proprietarios: existing ? existing.proprietarios : null,
                         dataDescoberta: existing ? existing.dataDescoberta : today, isNew: !existing,
+                        historicoValores: registrarHistorico({ preco: price, valorAvaliacao: valAval, taxaDesconto: discountTax, modalidade: modality }, existing && existing.historicoValores, today),
                         status: 'active'
                     });
                 }
@@ -169,8 +170,77 @@ async function downloadAndFilterCSV() {
     });
 }
 
+// Página de bloqueio do anti-bot (Radware) da Caixa
+function isBlockedPage(pageText) {
+    return /comportamento malicioso|Bot Manager|CAPTCHA/i.test(pageText);
+}
+
+// Usa o Chrome instalado, visível, com um perfil próprio que guarda os cookies entre execuções.
+// Assim o anti-bot da Caixa trata o acesso como um navegador normal.
+function launchBrowser() {
+    const chromePath = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+    return puppeteer.launch({
+        headless: false,
+        defaultViewport: null,
+        executablePath: fs.existsSync(chromePath) ? chromePath : undefined,
+        userDataDir: path.join(__dirname, '.chrome-profile'),
+    });
+}
+
+// Abre a página e devolve o texto. Se cair no bloqueio, espera o usuário resolver o desafio na janela.
+async function loadPage(page, url, selector) {
+    const BLOCK_WAIT_MS = 5 * 60 * 1000;
+    await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
+    await page.waitForSelector(selector, { timeout: 10000 }).catch(() => {});
+    await new Promise(r => setTimeout(r, 8000));
+    let pageText = await page.evaluate(() => document.body.innerText);
+
+    if (isBlockedPage(pageText)) {
+        console.log('      Bloqueado pelo anti-bot. Resolva o desafio na janela do Chrome (aguardando até 5 min)...');
+        const deadline = Date.now() + BLOCK_WAIT_MS;
+        while (isBlockedPage(pageText) && Date.now() < deadline) {
+            await new Promise(r => setTimeout(r, 5000));
+            pageText = await page.evaluate(() => document.body.innerText).catch(() => pageText);
+        }
+        if (!isBlockedPage(pageText)) {
+            // Depois do desafio a Caixa pode não voltar para o imóvel; recarrega para garantir
+            if (!page.url().includes('detalhe-imovel')) await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
+            await page.waitForSelector(selector, { timeout: 10000 }).catch(() => {});
+            await new Promise(r => setTimeout(r, 3000));
+            pageText = await page.evaluate(() => document.body.innerText);
+        }
+    }
+    return pageText;
+}
+
+// Extrai a data de encerramento da página de detalhe. Os padrões com rótulo vêm primeiro:
+// uma data solta pode ser outra coisa, como "Edital publicado (27/10/2026 14:53:27)".
+function extractDataFinal(searchIn) {
+    // Licitação Aberta / Leilão: "Data da Licitação Aberta - 26/10/2026 - 10h00", "Data do 1º Leilão - ..."
+    const leilaoMatch = searchIn.match(/Data d[ao] (?:Licita\S+ Aberta|\d*\S? ?Leil\S+)\s*-\s*(\d{2}\/\d{2}\/\d{4})\s*-\s*(\d{2})h(\d{2})/i);
+    if (leilaoMatch) return `${leilaoMatch[1]} ${leilaoMatch[2]}:${leilaoMatch[3]}:00`;
+
+    const labeledRegexes = [
+        /carregaContador[\s\S]{0,200}?(\d{2}\/\d{2}\/\d{4}\s*\d{2}:\d{2}:\d{2})/,
+        /Venda online encerrada[\s\S]{0,200}?(\d{2}\/\d{2}\/\d{4}\s*\d{2}:\d{2}:\d{2})/i,
+        /Fim da [Dd]isputa:\s*(\d{2}\/\d{2}\/\d{4}\s*\d{2}:\d{2}:\d{2})/i,
+        /Encerramento:\s*(\d{2}\/\d{2}\/\d{4}\s*\d{2}:\d{2}:\d{2})/i,
+        /Data final do leilão:\s*(\d{2}\/\d{2}\/\d{4}\s*\d{2}:\d{2}:\d{2})/i,
+        /Data final:\s*(\d{2}\/\d{2}\/\d{4})/i
+    ];
+    for (const reg of labeledRegexes) {
+        const match = searchIn.match(reg);
+        if (match) return match[1].trim();
+    }
+
+    // Último recurso: data solta, ignorando a data de publicação do edital
+    const semEdital = searchIn.replace(/Edital publicado[^)]*\)/gi, '');
+    const looseMatch = semEdital.match(/(\d{2}\/\d{2}\/\d{4}\s*\d{2}:\d{2}:\d{2})/) || semEdital.match(/(\d{2}\/\d{2}\/\d{4}\s*\d{2}:\d{2})/);
+    return looseMatch ? looseMatch[1].trim() : null;
+}
+
 async function scrapeDetails(imoveis) {
-    const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox', '--disable-setuid-sandbox'] });
+    const browser = await launchBrowser();
     for (let i = 0; i < imoveis.length; i++) {
         const imovel = imoveis[i];
         const isRelativeTimer = imovel.dataFinal.includes('d ') || imovel.dataFinal.includes('h ') || imovel.dataFinal.includes('\n') || imovel.dataFinal.includes('DIAS');
@@ -180,12 +250,12 @@ async function scrapeDetails(imoveis) {
         console.log(`[${i + 1}/${imoveis.length}] Scraping ID: ${imovel.id} ${imovel.isNew ? '(NOVO!)' : '(ATUALIZANDO)'}`);
         
         const page = await browser.newPage();
-        await page.setUserAgent('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36');
         try {
-            await page.goto(imovel.link, { waitUntil: 'networkidle2', timeout: 60000 });
-            await page.waitForSelector('.cronometro, .dados-imovel', { timeout: 10000 }).catch(() => {});
-            await new Promise(r => setTimeout(r, 8000));
-            const pageText = await page.evaluate(() => document.body.innerText);
+            const pageText = await loadPage(page, imovel.link, '.cronometro, #dadosImovel');
+            if (isBlockedPage(pageText)) {
+                console.log('      Bloqueado pelo anti-bot, mantendo dados anteriores.');
+                continue;
+            }
             const fullHTML = await page.content();
             const searchIn = pageText + ' ' + fullHTML;
 
@@ -196,20 +266,9 @@ async function scrapeDetails(imoveis) {
             });
             imovel.edital = editalUrl;
 
-            const absoluteRegexes = [
-                /(\d{2}\/\d{2}\/\d{4}\s*\d{2}:\d{2}:\d{2})/,
-                /Fim da [Dd]isputa:\s*(\d{2}\/\d{2}\/\d{4}\s*\d{2}:\d{2}:\d{2})/i,
-                /Encerramento:\s*(\d{2}\/\d{2}\/\d{4}\s*\d{2}:\d{2}:\d{2})/i,
-                /Data final do leilão:\s*(\d{2}\/\d{2}\/\d{4}\s*\d{2}:\d{2}:\d{2})/i,
-                /(\d{2}\/\d{2}\/\d{4}\s*\d{2}:\d{2})/,
-                /Data final:\s*(\d{2}\/\d{2}\/\d{4})/i
-            ];
-            let foundDate = false;
-            for (const reg of absoluteRegexes) {
-                const match = searchIn.match(reg);
-                if (match) { imovel.dataFinal = (match[1] || match[0]).trim(); foundDate = true; break; }
-            }
-            if (!foundDate) {
+            const dataFinal = extractDataFinal(searchIn);
+            if (dataFinal) imovel.dataFinal = dataFinal;
+            else {
                 const timerMatch = searchIn.match(/Tempo restante:\s*([\s\S]+?)(?=Endereço|Endere|Página|$)/i);
                 if (timerMatch) {
                     let dateStr = timerMatch[1].trim();
@@ -229,7 +288,7 @@ async function scrapeDetails(imoveis) {
             }
 
             imovel.iptuDivida = await page.evaluate(() => {
-                const combined = Array.from(document.querySelectorAll('.dados-imovel, #informacoes')).map(el => el.innerText).join(' ');
+                const combined = Array.from(document.querySelectorAll('#dadosImovel, #informacoes')).map(el => el.innerText).join(' ');
                 const keywords = ['IPTU', 'dívida', 'débito', 'condomínio'];
                 const sents = combined.split('\n').filter(s => keywords.some(k => s.toLowerCase().includes(k.toLowerCase())));
                 return sents.map(s => s.trim()).join(' | ').slice(0, 800);
@@ -239,7 +298,7 @@ async function scrapeDetails(imoveis) {
             if (averbMatch) imovel.averbacaoLeiloes = averbMatch[1].trim();
 
             const imgUrl = await page.evaluate(() => {
-                const selectors = ['#imgImovel', '.carousel-inner .active img', '.carousel-inner img', '#nav-img-0', '.dados-imovel img'];
+                const selectors = ['#imgImovel', '.carousel-inner .active img', '.carousel-inner img', '#nav-img-0', '#dadosImovel img'];
                 for (const sel of selectors) {
                     const el = document.querySelector(sel);
                     if (el && el.src && el.src.startsWith('http') && !el.src.includes('seta-')) return el.src;
@@ -264,6 +323,76 @@ async function scrapeDetails(imoveis) {
     await browser.close();
 }
 
+// Lê os valores da página de detalhe:
+// "Valor de avaliação: R$ 115.000,00" e "Valor mínimo de venda: R$ 65.921,81 ( desconto de 42,68%)"
+function extractValores(pageText) {
+    const toNumber = (str) => parseFloat(str.replace(/\./g, '').replace(',', '.'));
+    const avalMatch = pageText.match(/Valor de avalia\S+:\s*R\$\s*([\d.,]+)/i);
+    const vendaMatch = pageText.match(/Valor m\S+nimo de venda:\s*R\$\s*([\d.,]+)\s*\(\s*desconto de\s*([\d,]+)\s*%/i);
+    if (!avalMatch || !vendaMatch) return {};
+    const valorAvaliacao = toNumber(avalMatch[1]);
+    const preco = toNumber(vendaMatch[1]);
+    return { preco, valorAvaliacao, valorDesconto: valorAvaliacao - preco, taxaDesconto: vendaMatch[2].replace(',', '.') };
+}
+
+// Acrescenta uma entrada ao histórico quando preço, avaliação ou modalidade mudam
+function registrarHistorico(imovel, historicoAnterior, data) {
+    const historico = [...(historicoAnterior || [])];
+    const ultimo = historico[historico.length - 1];
+    if (!ultimo || ultimo.preco !== imovel.preco || ultimo.valorAvaliacao !== imovel.valorAvaliacao || ultimo.modalidade !== imovel.modalidade) {
+        historico.push({ data, preco: imovel.preco, valorAvaliacao: imovel.valorAvaliacao, taxaDesconto: imovel.taxaDesconto, modalidade: imovel.modalidade });
+    }
+    return historico;
+}
+
+// O CSV da Caixa às vezes omite imóveis que continuam à venda no site (ex: Licitação Aberta reaberta).
+// Antes de marcar como indisponível, confere a página de detalhe.
+async function checkAvailabilityOnSite(imoveis) {
+    const MODALIDADES = ['Venda Direta Online', 'Venda Online', 'Compra Direta', 'Licitação Aberta'];
+    const today = new Date().toLocaleDateString('pt-BR');
+    const browser = await launchBrowser();
+    const resultados = [];
+    for (let i = 0; i < imoveis.length; i++) {
+        const imovel = imoveis[i];
+        console.log(`[${i + 1}/${imoveis.length}] Verificando no site ID ausente do CSV: ${imovel.id}`);
+        const page = await browser.newPage();
+        let status = 'unavailable';
+        let modalidade = imovel.modalidade;
+        let dataFinal = imovel.dataFinal;
+        let valores = {};
+        try {
+            const pageText = await loadPage(page, imovel.link, '#dadosImovel');
+            const temDados = await page.evaluate(() => {
+                const el = document.querySelector('#dadosImovel');
+                return !!(el && el.innerText.trim());
+            });
+            const modalidadeSite = MODALIDADES.find(m => pageText.includes(m));
+
+            if (isBlockedPage(pageText)) {
+                // Bloqueado pelo anti-bot: não dá pra saber, mantém o status anterior
+                status = imovel.status;
+                console.log(`      Bloqueado pelo anti-bot, mantendo status: ${status}`);
+            } else if (temDados && modalidadeSite) {
+                status = 'active';
+                modalidade = modalidadeSite;
+                dataFinal = extractDataFinal(pageText + ' ' + await page.content()) || dataFinal;
+                valores = extractValores(pageText);
+                console.log(`      Disponível no site (${modalidadeSite}, até ${dataFinal}).`);
+            } else {
+                console.log('      Não encontrado no site, marcando como indisponível.');
+            }
+        } catch (error) {
+            status = imovel.status;
+            console.error(`      Erro ao verificar ${imovel.id}: ${error.message}. Mantendo status: ${status}`);
+        } finally { await page.close(); }
+        const atualizado = { ...imovel, ...valores, status, modalidade, dataFinal, isNew: false };
+        if (status === 'active') atualizado.historicoValores = registrarHistorico(atualizado, imovel.historicoValores, today);
+        resultados.push(atualizado);
+    }
+    await browser.close();
+    return resultados;
+}
+
 async function main() {
     try {
         const db = loadDatabase();
@@ -275,17 +404,17 @@ async function main() {
 
         const idsAtuais = new Set(imoveisAtuais.map(i => i.id));
         
-        // Atualiza status de quem não está no CSV atual
-        const imoveisIndisponiveis = db
-            .filter(item => !idsAtuais.has(item.id))
-            .map(item => ({ ...item, status: 'unavailable', isNew: false }));
+        // Quem não está no CSV atual é conferido no site antes de virar indisponível
+        const ausentesDoCSV = db.filter(item => !idsAtuais.has(item.id));
+        const imoveisAusentes = ausentesDoCSV.length > 0 ? await checkAvailabilityOnSite(ausentesDoCSV) : [];
 
         // Junta tudo e ordena por ID ascendente (facilita comparação via git diff)
-        const bancoFinal = [...imoveisAtuais, ...imoveisIndisponiveis]
+        const bancoFinal = [...imoveisAtuais, ...imoveisAusentes]
             .sort((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : BigInt(a.id) > BigInt(b.id) ? 1 : 0));
 
+        const totalAtivos = bancoFinal.filter(i => i.status === 'active').length;
         fs.writeFileSync(DB_FILE, JSON.stringify(bancoFinal, null, 2));
-        console.log(`Done! Database updated. Total: ${bancoFinal.length} (Ativos: ${imoveisAtuais.length}, Indisponíveis: ${imoveisIndisponiveis.length})`);
+        console.log(`Done! Database updated. Total: ${bancoFinal.length} (Ativos: ${totalAtivos}, Indisponíveis: ${bancoFinal.length - totalAtivos})`);
     } catch (error) { console.error('Execution failed:', error); }
 }
 main();
