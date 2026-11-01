@@ -5,6 +5,8 @@ Este projeto é uma ferramenta de automação para busca, filtragem e análise d
 ## 🚀 Funcionalidades
 
 - **Busca Automática:** Baixa o CSV oficial da Caixa e filtra por Londrina e pelas modalidades Venda Online, Venda Direta Online, Compra Direta, Licitação Aberta e Leilão SFI, sem limite de valor. Os filtros de valor, tipo e modalidade ficam na página (Leilão SFI vem desmarcado).
+- **Busca no site da Caixa:** O CSV pode ficar dias sem atualizar, então o scraper também consulta a busca do site (Londrina, todas as modalidades). Imóveis que aparecem lá e ainda não estão no CSV entram como novos, com os dados lidos da página de detalhe.
+- **FGTS:** Salva as formas de pagamento de cada imóvel (`formasPagamento`, `aceitaFGTS`) e permite filtrar só os que aceitam FGTS.
 - **Extração de Dados Técnicos:** Captura número de processo, matrícula, inscrição imobiliária e status de averbação.
 - **OCR Integrado:** Lê automaticamente os PDFs das matrículas (mesmo os digitalizados) para extrair nomes e CPFs/CNPJs dos proprietários e devedores.
 - **Interface Visual:** Painel moderno em HTML/CSS para visualização dos imóveis em cards, com fotos e links diretos.
@@ -68,4 +70,4 @@ Depois, acesse: **[http://localhost:8080](http://localhost:8080)**
 
 ## ⚠️ Observações Técnicas
 - A extração de lances e proprietários depende da estabilidade do portal da Caixa e da qualidade do PDF da matrícula.
-- Imóveis de "Venda Direta Online" podem não exibir data final de cronômetro.
+- Imóveis de "Venda Online" e "Venda Direta Online" ficam sem data final (`N/A`).

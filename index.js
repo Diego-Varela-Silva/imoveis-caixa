@@ -10,7 +10,13 @@ const { execSync } = require('child_process');
 
 const CSV_URL = 'https://venda-imoveis.caixa.gov.br/listaweb/Lista_imoveis_PR.csv';
 const TARGET_CITY = 'LONDRINA';
+const TARGET_UF = 'PR';
+const SITE_URL = 'https://venda-imoveis.caixa.gov.br/sistema';
+const MODALIDADES = ['Venda Direta Online', 'Venda Online', 'Compra Direta', 'Licitação Aberta', 'Leilão SFI - Edital Único'];
 const DB_FILE = 'database.json';
+// Modalidades de venda sem data de encerramento: a data final é descartada ('N/A')
+const MODALIDADES_SEM_DATA_FINAL = ['Venda Online', 'Venda Direta Online'];
+const semDataFinal = (modalidade) => MODALIDADES_SEM_DATA_FINAL.includes((modalidade || '').trim());
 const SKIP_OCR = process.argv.includes('--skip-ocr');
 const GEOCODE_ONLY = process.argv.includes('--geocode-only');
 const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
@@ -162,11 +168,12 @@ async function downloadAndFilterCSV() {
                         tipo: type, areaTotal: areaTotalMatch ? areaTotalMatch[1] : '0.00', areaPrivativa: areaPrivMatch ? areaPrivMatch[1] : '0.00',
                         areaTerreno: areaTerrenoMatch ? areaTerrenoMatch[1] : '0.00', quartos: quartosMatch ? quartosMatch[1] : '0', garagem: garagemMatch ? garagemMatch[1] : '0',
                         preco: price, valorAvaliacao: valAval, valorDesconto: discountValue, taxaDesconto: discountTax, descricao: desc, modalidade: modality, link: getVal('Link').trim(),
-                        dataFinal: existing ? existing.dataFinal : 'N/A', processo: existing ? existing.processo : 'N/A', iptuDivida: existing ? existing.iptuDivida : 'N/A',
+                        dataFinal: existing && !semDataFinal(modality) ? existing.dataFinal : 'N/A', processo: existing ? existing.processo : 'N/A', iptuDivida: existing ? existing.iptuDivida : 'N/A',
                         edital: existing ? existing.edital : 'N/A', averbacaoLeiloes: existing ? existing.averbacaoLeiloes : 'N/A',
                         imagemUrl: existing ? existing.imagemUrl : '', matriculaUrl: matriculaUrl, numeroMatricula: existing ? existing.numeroMatricula : 'N/A',
                         inscricaoImobiliaria: existing ? existing.inscricaoImobiliaria : 'N/A', proprietarios: existing ? existing.proprietarios : null,
                         geo: existing ? existing.geo : undefined,
+                        formasPagamento: existing ? existing.formasPagamento : undefined, aceitaFGTS: existing ? existing.aceitaFGTS : undefined,
                         dataLeilao1: existing ? existing.dataLeilao1 : undefined, dataLeilao2: existing ? existing.dataLeilao2 : undefined,
                         valorMinimoLeilao1: existing ? existing.valorMinimoLeilao1 : undefined, valorMinimoLeilao2: existing ? existing.valorMinimoLeilao2 : undefined,
                         dataDescoberta: existing ? existing.dataDescoberta : today, isNew: !existing,
@@ -231,27 +238,27 @@ const UNAVAILABLE_REGEX = /não está mais disponível para venda/i;
 let lastUnblockAt = 0;
 
 // A página de detalhe é estática: fica pronta assim que #dadosImovel tem conteúdo. Espera isso
-// (ou a página de bloqueio/indisponível) em vez de um tempo fixo.
-async function waitPageReady(page, timeoutMs) {
+// (ou a página de bloqueio/indisponível) em vez de um tempo fixo. Outras páginas passam outro seletor.
+async function waitPageReady(page, timeoutMs, readySelector = '#dadosImovel') {
     const deadline = Date.now() + timeoutMs;
     while (Date.now() < deadline) {
-        const ready = await page.evaluate(() => {
-            const dados = document.querySelector('#dadosImovel');
+        const ready = await page.evaluate((sel) => {
+            const dados = document.querySelector(sel);
             const text = document.body ? document.body.innerText : '';
             return !!(dados && dados.innerText.trim())
                 || /comportamento malicioso|Bot Manager|CAPTCHA|não está mais disponível para venda/i.test(text);
-        }).catch(() => false); // a página pode estar navegando (ex: redirect do anti-bot)
+        }, readySelector).catch(() => false); // a página pode estar navegando (ex: redirect do anti-bot)
         if (ready) return;
         await new Promise(r => setTimeout(r, 250));
     }
 }
 
 // Abre a página e devolve o texto. Se cair no bloqueio, espera o usuário resolver o desafio na janela.
-async function loadPage(page, url) {
+async function loadPage(page, url, readySelector = '#dadosImovel') {
     const BLOCK_WAIT_MS = 5 * 60 * 1000;
     const goto = async () => {
         await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
-        await waitPageReady(page, 15000);
+        await waitPageReady(page, 15000, readySelector);
         return page.evaluate(() => document.body.innerText);
     };
     let pageText = await goto();
@@ -269,9 +276,9 @@ async function loadPage(page, url) {
         if (!isBlockedPage(pageText)) {
             lastUnblockAt = Date.now();
             // Depois do desafio a Caixa pode não voltar para o imóvel; recarrega para garantir
-            if (!page.url().includes('detalhe-imovel')) pageText = await goto();
+            if (!page.url().includes(new URL(url).pathname)) pageText = await goto();
             else {
-                await waitPageReady(page, 15000);
+                await waitPageReady(page, 15000, readySelector);
                 pageText = await page.evaluate(() => document.body.innerText);
             }
         }
@@ -325,8 +332,10 @@ function extractLeiloesSFI(pageText) {
 
 function needsScrape(imovel) {
     const isRelativeTimer = imovel.dataFinal.includes('d ') || imovel.dataFinal.includes('h ') || imovel.dataFinal.includes('\n') || imovel.dataFinal.includes('DIAS');
-    return imovel.isNew || imovel.dataFinal === 'N/A' || !isFotoUrl(imovel.imagemUrl) || imovel.numeroMatricula === 'N/A' || isRelativeTimer || !imovel.proprietarios
-        || (imovel.modalidade.includes('Leilão SFI') && !imovel.dataLeilao1);
+    const faltaDataFinal = !semDataFinal(imovel.modalidade) && (imovel.dataFinal === 'N/A' || isRelativeTimer);
+    return imovel.isNew || faltaDataFinal || !isFotoUrl(imovel.imagemUrl) || imovel.numeroMatricula === 'N/A' || !imovel.proprietarios
+        || (imovel.modalidade.includes('Leilão SFI') && !imovel.dataLeilao1)
+        || imovel.aceitaFGTS === undefined;
 }
 
 async function scrapeDetails(browser, imoveis, { force = false } = {}) {
@@ -351,9 +360,11 @@ async function scrapeDetails(browser, imoveis, { force = false } = {}) {
             imovel.edital = editalUrl;
 
             if (imovel.modalidade.includes('Leilão SFI')) Object.assign(imovel, extractLeiloesSFI(pageText));
+            Object.assign(imovel, extractFormasPagamento(pageText));
 
-            const dataFinal = extractDataFinal(searchIn);
-            if (dataFinal) imovel.dataFinal = dataFinal;
+            const dataFinal = semDataFinal(imovel.modalidade) ? null : extractDataFinal(searchIn);
+            if (semDataFinal(imovel.modalidade)) imovel.dataFinal = 'N/A';
+            else if (dataFinal) imovel.dataFinal = dataFinal;
             else {
                 const timerMatch = searchIn.match(/Tempo restante:\s*([\s\S]+?)(?=Endereço|Endere|Página|$)/i);
                 if (timerMatch) {
@@ -406,6 +417,18 @@ async function scrapeDetails(browser, imoveis, { force = false } = {}) {
     });
 }
 
+// Lê a seção "FORMAS DE PAGAMENTO ACEITAS:" da página de detalhe, ex:
+// "Recursos próprios. | Permite utilização de FGTS. ..." ou "Exclusivamente à vista (somente recursos próprios)."
+// aceitaFGTS: true/false quando a seção existe; null quando a página não traz a seção.
+function extractFormasPagamento(pageText) {
+    const secao = pageText.match(/FORMAS DE PAGAMENTO ACEITAS:\s*([\s\S]*?)(?=REGRAS PARA PAGAMENTO|Baixar edital|$)/i);
+    if (!secao) return { formasPagamento: null, aceitaFGTS: null };
+    const formas = secao[1].split('\n').map(l => l.replace(/\u00a0/g, ' ').trim()).filter(Boolean);
+    const texto = formas.join(' ');
+    const negaFGTS = /n[ãa]o (permite|aceita)[^.]*FGTS/i.test(texto);
+    return { formasPagamento: formas, aceitaFGTS: !negaFGTS && /FGTS/i.test(texto) };
+}
+
 // Lê os valores da página de detalhe:
 // "Valor de avaliação: R$ 115.000,00" e "Valor mínimo de venda: R$ 65.921,81 ( desconto de 42,68%)"
 function extractValores(pageText) {
@@ -429,9 +452,103 @@ function registrarHistorico(imovel, historicoAnterior, data) {
 }
 
 // O CSV da Caixa às vezes omite imóveis que continuam à venda no site (ex: Licitação Aberta reaberta).
+// O CSV da Caixa pode ficar dias sem atualizar; a busca do site já mostra os imóveis novos.
+// Usa os mesmos endpoints da página de busca: carregaListaCidades.asp (código da cidade) e
+// carregaPesquisaImoveis.asp (números dos imóveis nos inputs hdnImov1..N, com zero à esquerda).
+async function buscarIdsNoSite(browser) {
+    const page = await newLightPage(browser);
+    try {
+        const pageText = await loadPage(page, `${SITE_URL}/busca-imovel.asp?sltTipoBusca=imoveis`, '#cmb_estado');
+        if (isBlockedPage(pageText)) throw new Error('bloqueado pelo anti-bot');
+        const ids = await page.evaluate(async (uf, nomeCidade) => {
+            const post = (url, dados) => fetch(url, {
+                method: 'POST', body: new URLSearchParams(dados), credentials: 'include',
+                headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            }).then(r => r.text());
+            const parse = (html) => new DOMParser().parseFromString(html, 'text/html');
+            const vazio = { cmb_tp_venda: '', cmb_tp_imovel: '', cmb_area_util: '', cmb_faixa_vlr: '', cmb_quartos: '', cmb_vg_garagem: '', strValorSimulador: '', strAceitaFGTS: '', strAceitaFinanciamento: '' };
+            const cidades = await post('carregaListaCidades.asp', { cmb_estado: uf, cmb_cidade: '', ...vazio });
+            const cidade = Array.from(parse(cidades).querySelectorAll('option')).find(o => o.textContent.trim().toUpperCase() === nomeCidade);
+            if (!cidade) throw new Error(`cidade ${nomeCidade} não encontrada na busca`);
+            const lista = await post('carregaPesquisaImoveis.asp', {
+                hdn_estado: uf, hdn_cidade: cidade.value, hdn_bairro: '', hdn_tp_venda: 'Selecione', hdn_tp_imovel: 'Selecione',
+                hdn_area_util: 'Selecione', hdn_faixa_vlr: 'Selecione', hdn_quartos: 'Selecione', hdn_vg_garagem: 'Selecione',
+                strValorSimulador: '', strAceitaFGTS: '', strAceitaFinanciamento: '', hdn_pagamento_despesas: '',
+            });
+            return Array.from(parse(lista).querySelectorAll('input[id^="hdnImov"]'))
+                .flatMap(i => i.value.split(/[^\d]+/))
+                .map(n => n.replace(/^0+/, ''))
+                .filter(n => /^\d{13}$/.test(n));
+        }, TARGET_UF, TARGET_CITY);
+        return [...new Set(ids)];
+    } finally { await page.close().catch(() => {}); }
+}
+
+// Monta o imóvel só com a página de detalhe (imóvel que está na busca do site mas ainda não no CSV),
+// no mesmo formato dos que vêm do CSV. Devolve null se a página não tiver modalidade ou preço.
+function imovelDoSite(id, pageText, today) {
+    const toNumber = (str) => parseFloat(str.replace(/\./g, '').replace(',', '.'));
+    const campo = (rotulo) => { const m = pageText.match(new RegExp(`${rotulo}\\s*[:=]\\s*([^\\n]+)`, 'i')); return m ? m[1].trim() : ''; };
+    const area = (rotulo) => { const m = campo(rotulo).match(/([\d.,]+)/); return m ? toNumber(m[1]).toFixed(2) : '0.00'; };
+
+    const modalidade = MODALIDADES.find(m => pageText.includes(m));
+    if (!modalidade) return null;
+    let valores = extractValores(pageText);
+    const leiloes = modalidade.includes('Leilão SFI') ? extractLeiloesSFI(pageText) : {};
+    if (!valores.preco && leiloes.valorMinimoLeilao1) {
+        const aval = pageText.match(/Valor de avalia\S+:\s*R\$\s*([\d.,]+)/i);
+        const valorAvaliacao = aval ? toNumber(aval[1]) : NaN;
+        const preco = leiloes.valorMinimoLeilao1;
+        valores = { preco, valorAvaliacao, valorDesconto: valorAvaliacao - preco, taxaDesconto: Math.max(0, (valorAvaliacao - preco) / valorAvaliacao * 100).toFixed(2) };
+    }
+    if (!valores.preco) return null;
+
+    // "RUA X,N. 13 CS 86, BAIRRO - CEP: 86078-650, LONDRINA - PARANA" -> endereço e bairro
+    const antesCep = campo('Endere\\S+o').split(/\s+-\s+CEP/i)[0];
+    const partes = antesCep.split(',');
+    const bairro = partes.length > 1 ? partes.pop().trim() : '';
+    const tipo = campo('Tipo de im\\S+vel');
+    const [areaTotal, areaPrivativa, areaTerreno] = ['\\S+rea total', '\\S+rea privativa', '\\S+rea do terreno'].map(area);
+    const quartos = campo('Quartos').match(/\d+/)?.[0] || '0';
+    const garagem = campo('Garagem').match(/\d+/)?.[0] || '0';
+    const descricaoPagina = campo('Descri\\S+o').replace(/\s*\.\s*\.?$/, '');
+
+    return {
+        id, uf: TARGET_UF, cidade: TARGET_CITY, bairro, endereco: partes.join(',').trim(),
+        tipo, areaTotal, areaPrivativa, areaTerreno, quartos, garagem,
+        ...valores,
+        descricao: `${tipo}, ${areaTotal} de área total, ${areaPrivativa} de área privativa, ${areaTerreno} de área do terreno${descricaoPagina ? ', ' + descricaoPagina : ''}.`,
+        modalidade, link: `${SITE_URL}/detalhe-imovel.asp?hdnimovel=${id}`,
+        dataFinal: 'N/A', processo: 'N/A', iptuDivida: 'N/A', edital: 'N/A', averbacaoLeiloes: 'N/A', imagemUrl: '',
+        matriculaUrl: `https://venda-imoveis.caixa.gov.br/editais/matricula/${TARGET_UF}/${id}.pdf`,
+        numeroMatricula: 'N/A', inscricaoImobiliaria: 'N/A', proprietarios: null,
+        ...leiloes,
+        dataDescoberta: today, isNew: true,
+        historicoValores: registrarHistorico({ ...valores, modalidade }, null, today),
+        status: 'active',
+    };
+}
+
+// Abre a página de cada imóvel achado só na busca do site e monta o registro
+async function scrapeNovosDoSite(browser, ids, today) {
+    const novos = [];
+    await runPool(browser, ids, CONCURRENCY, async (page, id, i) => {
+        try {
+            const pageText = await loadPage(page, `${SITE_URL}/detalhe-imovel.asp?hdnimovel=${id}`);
+            if (isBlockedPage(pageText) || UNAVAILABLE_REGEX.test(pageText)) {
+                console.log(`[${i + 1}/${ids.length}] Só no site ${id}: página bloqueada ou indisponível, ignorando.`);
+                return;
+            }
+            const imovel = imovelDoSite(id, pageText, today);
+            console.log(`[${i + 1}/${ids.length}] Só no site ${id}: ${imovel ? `${imovel.modalidade}, ${imovel.tipo}, ${imovel.bairro}` : 'sem modalidade/preço na página, ignorando.'}`);
+            if (imovel) novos.push(imovel);
+        } catch (error) { console.log(`[${i + 1}/${ids.length}] Só no site ${id}: erro ${error.message}`); }
+    });
+    return novos;
+}
+
 // Antes de marcar como indisponível, confere a página de detalhe.
 async function checkAvailabilityOnSite(browser, imoveis) {
-    const MODALIDADES = ['Venda Direta Online', 'Venda Online', 'Compra Direta', 'Licitação Aberta', 'Leilão SFI - Edital Único'];
     const today = new Date().toLocaleDateString('pt-BR');
     const resultados = new Array(imoveis.length);
     await runPool(browser, imoveis, CONCURRENCY, async (page, imovel, i) => {
@@ -455,9 +572,9 @@ async function checkAvailabilityOnSite(browser, imoveis) {
             } else if (temDados && modalidadeSite && !UNAVAILABLE_REGEX.test(pageText)) {
                 status = 'active';
                 modalidade = modalidadeSite;
-                dataFinal = extractDataFinal(pageText + ' ' + await page.content()) || dataFinal;
+                dataFinal = semDataFinal(modalidade) ? 'N/A' : (extractDataFinal(pageText + ' ' + await page.content()) || dataFinal);
                 valores = extractValores(pageText);
-                msg = `disponível no site (${modalidadeSite}, até ${dataFinal}).`;
+                msg = `disponível no site (${modalidadeSite}${dataFinal === 'N/A' ? '' : `, até ${dataFinal}`}).`;
             } else {
                 msg = 'não encontrado no site, marcando como indisponível.';
             }
@@ -588,20 +705,28 @@ async function main() {
     try {
         const db = loadDatabase();
         const imoveisAtuais = await downloadAndFilterCSV();
+        const today = new Date().toLocaleDateString('pt-BR');
         
         const idsAtuais = new Set(imoveisAtuais.map(i => i.id));
         // Quem não está no CSV atual é conferido no site antes de virar indisponível
         const ausentesDoCSV = db.filter(item => !idsAtuais.has(item.id));
 
-        // Um único Chrome para as duas etapas, aberto só se houver algo para acessar no site
+        // Um único Chrome para todas as etapas (a busca no site sempre precisa dele)
         let imoveisAusentes = [];
-        if (imoveisAtuais.some(needsScrape) || ausentesDoCSV.length > 0) {
-            const browser = await launchBrowser();
-            try {
-                await scrapeDetails(browser, imoveisAtuais);
-                if (ausentesDoCSV.length > 0) imoveisAusentes = await checkAvailabilityOnSite(browser, ausentesDoCSV);
-            } finally { await browser.close(); }
-        }
+        const browser = await launchBrowser();
+        try {
+            // Imóveis na busca do site que ainda não estão no CSV nem no banco: entram como novos
+            const conhecidos = new Set(db.map(i => i.id).concat([...idsAtuais]));
+            let idsSite = [];
+            try { idsSite = await buscarIdsNoSite(browser); }
+            catch (error) { console.log(`Busca no site falhou (${error.message}); seguindo só com o CSV.`); }
+            const soNoSite = idsSite.filter(id => !conhecidos.has(id));
+            console.log(`Busca no site: ${idsSite.length} imóveis em ${TARGET_CITY}, ${soNoSite.length} ainda fora do CSV e do banco.`);
+            if (soNoSite.length > 0) imoveisAtuais.push(...await scrapeNovosDoSite(browser, soNoSite, today));
+
+            await scrapeDetails(browser, imoveisAtuais);
+            if (ausentesDoCSV.length > 0) imoveisAusentes = await checkAvailabilityOnSite(browser, ausentesDoCSV);
+        } finally { await browser.close(); }
 
         // Junta tudo e ordena por ID ascendente (facilita comparação via git diff)
         const bancoFinal = [...imoveisAtuais, ...imoveisAusentes]
@@ -616,4 +741,4 @@ async function main() {
 }
 if (require.main === module) main();
 
-module.exports = { launchBrowser, scrapeDetails, checkAvailabilityOnSite };
+module.exports = { launchBrowser, scrapeDetails, checkAvailabilityOnSite, buscarIdsNoSite, imovelDoSite };

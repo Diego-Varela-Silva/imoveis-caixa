@@ -83,6 +83,11 @@
                         <option value="">Sem limite</option>
                     </select>
                     </div>
+                    <label for="filter-fgts" class="block text-xs font-bold text-gray-700 uppercase mt-4 mb-2">Pagamento</label>
+                    <select id="filter-fgts" class="bg-white border border-gray-300 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm">
+                        <option value="">Qualquer forma</option>
+                        <option value="sim">Aceita FGTS</option>
+                    </select>
                     <label for="sort-order" class="block text-xs font-bold text-gray-700 uppercase mt-4 mb-2">Ordenar por</label>
                     <select id="sort-order" class="bg-white border border-gray-300 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm">
                         <option value="desconto-desc">Maior desconto</option>
@@ -92,6 +97,8 @@
                         <option value="avaliacao-desc">Avaliação: maior primeiro</option>
                         <option value="m2-asc">Preço por m²: menor primeiro</option>
                         <option value="m2-desc">Preço por m²: maior primeiro</option>
+                        <option value="data-asc">Data final: mais próxima primeiro</option>
+                        <option value="data-desc">Data final: mais distante primeiro</option>
                     </select>
                     </div>
                 </div>
@@ -266,6 +273,7 @@
         const MAX_PRICE_KEY = 'imoveis-caixa:valor-maximo';
         const MIN_PRICE_KEY = 'imoveis-caixa:valor-minimo';
         const SORT_KEY = 'imoveis-caixa:ordenacao';
+        const FGTS_KEY = 'imoveis-caixa:fgts';
         // Guarda os tipos DESMARCADOS, para que tipos novos no banco já apareçam marcados
         const HIDDEN_TYPES_KEY = 'imoveis-caixa:tipos-ocultos';
         const FAVORITES_KEY = 'imoveis-caixa:favoritos';
@@ -309,7 +317,7 @@
                     cb.addEventListener('change', updateFilters);
                 });
 
-                [['filter-min-price', MIN_PRICE_KEY], ['filter-max-price', MAX_PRICE_KEY], ['sort-order', SORT_KEY]].forEach(([selectId, key]) => {
+                [['filter-min-price', MIN_PRICE_KEY], ['filter-max-price', MAX_PRICE_KEY], ['sort-order', SORT_KEY], ['filter-fgts', FGTS_KEY]].forEach(([selectId, key]) => {
                     const select = document.getElementById(selectId);
                     try {
                         const saved = localStorage.getItem(key);
@@ -394,6 +402,7 @@
             preco: (i) => precoAtual(i),
             avaliacao: (i) => i.valorAvaliacao,
             m2: (i) => { const ref = areaReferencia(i); return ref ? precoAtual(i) / ref.area : NaN; },
+            data: (i) => parseDataBR(i.dataFinal)?.getTime() ?? NaN,
         };
 
         function sortImoveis(imoveis, ordem) {
@@ -459,6 +468,7 @@
             const maxPrice = parseFloat(document.getElementById('filter-max-price').value);
             const minPrice = parseFloat(document.getElementById('filter-min-price').value);
             const checkedTypes = new Set(Array.from(document.querySelectorAll('.type-checkbox:checked')).map(cb => cb.value));
+            const soFGTS = document.getElementById('filter-fgts').value === 'sim';
             const filtered = allImoveis.filter(i => {
                 const matchesStatus = currentView === 'favorites'
                     ? favorites.has(i.id)
@@ -467,7 +477,8 @@
                 const preco = precoAtual(i);
                 const matchesPrice = (isNaN(maxPrice) || preco <= maxPrice) && (isNaN(minPrice) || preco >= minPrice);
                 const matchesType = checkedTypes.has(i.tipo);
-                return matchesStatus && matchesModality && matchesPrice && matchesType;
+                const matchesFGTS = !soFGTS || i.aceitaFGTS === true;
+                return matchesStatus && matchesModality && matchesPrice && matchesType && matchesFGTS;
             });
             sortImoveis(filtered, document.getElementById('sort-order').value);
             lastFiltered = filtered;
@@ -739,6 +750,10 @@
                             <div class="flex justify-between">
                                 <strong>Histórico de valores:</strong>
                                 <button onclick="showHistory('${imovel.id}')" class="text-purple-600 hover:underline font-semibold cursor-pointer">${historicoCount} ${historicoCount === 1 ? 'registro' : 'registros'}</button>
+                            </div>
+                            <div class="flex justify-between">
+                                <strong>FGTS:</strong>
+                                <span title="${escapeHtml((imovel.formasPagamento || []).join(' '))}" class="${imovel.aceitaFGTS ? 'text-green-600 font-semibold' : 'text-gray-500'}">${imovel.aceitaFGTS === true ? 'Aceita' : imovel.aceitaFGTS === false ? 'Não aceita' : 'Sem informação'}</span>
                             </div>
                             <div class="flex justify-between">
                                 <strong>Data Final:</strong>
