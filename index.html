@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Imóveis Caixa - Londrina</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
     <style>
         .card:hover { transform: translateY(-2px); transition: all 0.2s; }
         .modal { transition: opacity 0.25s ease; }
@@ -16,7 +21,7 @@
         <header class="mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
             <div>
                 <h1 class="text-3xl font-bold text-blue-900">Imóveis Caixa Londrina</h1>
-                <p class="text-gray-600">Venda Online e Compra Direta</p>
+                <p class="text-gray-600">Imóveis à venda pela CAIXA</p>
             </div>
             <div class="flex flex-col md:flex-row gap-4 items-end">
                 <div class="w-full">
@@ -24,7 +29,9 @@
                         <button id="btn-active" onclick="setView('active')" class="py-2 px-4 text-sm font-medium border-b-2 border-blue-600 text-blue-600">Disponíveis</button>
                         <button id="btn-unavailable" onclick="setView('unavailable')" class="py-2 px-4 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">Indisponíveis</button>
                         <button id="btn-favorites" onclick="setView('favorites')" class="py-2 px-4 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">★ Favoritos (<span id="favorites-count">0</span>)</button>
+                        <button id="btn-help" onclick="setView('help')" class="py-2 px-4 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">? Ajuda</button>
                     </nav>
+                    <div id="filters-panel">
                     <label class="block text-xs font-bold text-gray-700 uppercase mb-2">Filtrar por Modalidade</label>
                     <div id="filter-modality-container" class="flex flex-wrap gap-2">
                         <label class="inline-flex items-center bg-white border border-gray-300 rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer hover:bg-gray-50 transition shadow-sm">
@@ -43,9 +50,31 @@
                             <input type="checkbox" value="Licitação Aberta" class="modality-checkbox w-3 h-3 rounded text-blue-600 focus:ring-blue-500 mr-2" checked>
                             Licitação Aberta
                         </label>
+                        <label title="Leilão SFI cujo 1º leilão ainda não aconteceu. Lance mínimo: valor do imóvel" class="inline-flex items-center bg-white border border-gray-300 rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer hover:bg-gray-50 transition shadow-sm">
+                            <input type="checkbox" value="Leilão SFI:1" class="modality-checkbox w-3 h-3 rounded text-blue-600 focus:ring-blue-500 mr-2">
+                            Leilão SFI · 1º leilão
+                        </label>
+                        <label title="Leilão SFI cujo 1º leilão já passou sem venda. Lance mínimo do 2º leilão, normalmente menor" class="inline-flex items-center bg-white border border-gray-300 rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer hover:bg-gray-50 transition shadow-sm">
+                            <input type="checkbox" value="Leilão SFI:2" class="modality-checkbox w-3 h-3 rounded text-blue-600 focus:ring-blue-500 mr-2">
+                            Leilão SFI · 2º leilão
+                        </label>
                     </div>
-                    <label for="filter-max-price" class="block text-xs font-bold text-gray-700 uppercase mt-4 mb-2">Valor máximo</label>
-                    <select id="filter-max-price" class="bg-white border border-gray-300 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm">
+                    <label class="block text-xs font-bold text-gray-700 uppercase mt-4 mb-2">Tipo de imóvel</label>
+                    <div id="filter-type-container" class="flex flex-wrap gap-2">
+                        <!-- Gerado a partir dos tipos presentes no database.json -->
+                    </div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mt-4 mb-2">Valor de venda</label>
+                    <div class="flex flex-wrap items-center gap-2">
+                    <select id="filter-min-price" aria-label="Valor mínimo" class="bg-white border border-gray-300 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm">
+                        <option value="">Sem mínimo</option>
+                        <option value="50000">A partir de R$ 50 mil</option>
+                        <option value="80000">A partir de R$ 80 mil</option>
+                        <option value="100000">A partir de R$ 100 mil</option>
+                        <option value="150000">A partir de R$ 150 mil</option>
+                        <option value="200000">A partir de R$ 200 mil</option>
+                        <option value="300000">A partir de R$ 300 mil</option>
+                    </select>
+                    <select id="filter-max-price" aria-label="Valor máximo" class="bg-white border border-gray-300 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm">
                         <option value="100000">Até R$ 100 mil</option>
                         <option value="150000">Até R$ 150 mil</option>
                         <option value="200000">Até R$ 200 mil</option>
@@ -53,9 +82,27 @@
                         <option value="500000">Até R$ 500 mil</option>
                         <option value="">Sem limite</option>
                     </select>
+                    </div>
+                    <label for="sort-order" class="block text-xs font-bold text-gray-700 uppercase mt-4 mb-2">Ordenar por</label>
+                    <select id="sort-order" class="bg-white border border-gray-300 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm">
+                        <option value="desconto-desc">Maior desconto</option>
+                        <option value="preco-asc">Preço de venda: menor primeiro</option>
+                        <option value="preco-desc">Preço de venda: maior primeiro</option>
+                        <option value="avaliacao-asc">Avaliação: menor primeiro</option>
+                        <option value="avaliacao-desc">Avaliação: maior primeiro</option>
+                        <option value="m2-asc">Preço por m²: menor primeiro</option>
+                        <option value="m2-desc">Preço por m²: maior primeiro</option>
+                    </select>
+                    </div>
                 </div>
-                <div id="stats" class="text-right text-sm text-gray-500 pb-2 whitespace-nowrap">
-                    Carregando...
+                <div id="results-controls" class="flex flex-col items-end gap-2 pb-2">
+                    <div class="inline-flex rounded-full border border-gray-300 bg-white shadow-sm overflow-hidden text-xs font-semibold">
+                        <button id="btn-mode-list" onclick="setMode('list')" class="px-3 py-1.5">Lista</button>
+                        <button id="btn-mode-map" onclick="setMode('map')" class="px-3 py-1.5 border-l border-gray-300">Mapa</button>
+                    </div>
+                    <div id="stats" class="text-right text-sm text-gray-500 whitespace-nowrap">
+                        Carregando...
+                    </div>
                 </div>
             </div>
         </header>
@@ -65,8 +112,115 @@
             <p class="mt-4 text-gray-600">Carregando imóveis do database.json...</p>
         </div>
 
+
+        <section id="help" class="hidden space-y-6 text-sm text-gray-700">
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+                <h2 class="text-xl font-bold text-blue-900 mb-2">Modalidades de venda</h2>
+                <p>A CAIXA vende imóveis por cinco modalidades. Elas mudam como você compra (disputa ou primeira proposta), quem conduz a venda e quais custos extras existem. Use o filtro de modalidade para ver só as que interessam.</p>
+                <p class="mt-2 text-xs text-gray-500">Resumo para orientação. As regras que valem são as do edital e da página do imóvel no portal da CAIXA, que mudam de imóvel para imóvel.</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5 overflow-x-auto">
+                <h3 class="font-bold text-gray-800 mb-3">Comparação rápida</h3>
+                <table class="w-full text-xs">
+                    <thead>
+                        <tr class="border-b text-[10px] uppercase text-gray-500 text-left">
+                            <th class="py-2 pr-3">Modalidade</th>
+                            <th class="py-2 pr-3">Como vence</th>
+                            <th class="py-2 pr-3">Quando</th>
+                            <th class="py-2 pr-3">Comissão de leiloeiro</th>
+                            <th class="py-2">Imóvel já é da CAIXA?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b"><td class="py-2 pr-3 font-semibold">Venda Online</td><td class="py-2 pr-3">Maior proposta</td><td class="py-2 pr-3">Até a data de encerramento</td><td class="py-2 pr-3">Não</td><td class="py-2">Sim</td></tr>
+                        <tr class="border-b"><td class="py-2 pr-3 font-semibold">Venda Direta Online</td><td class="py-2 pr-3">Primeira proposta válida</td><td class="py-2 pr-3">A qualquer momento</td><td class="py-2 pr-3">Não</td><td class="py-2">Sim</td></tr>
+                        <tr class="border-b"><td class="py-2 pr-3 font-semibold">Compra Direta</td><td class="py-2 pr-3">Primeira proposta válida</td><td class="py-2 pr-3">A qualquer momento</td><td class="py-2 pr-3">Não</td><td class="py-2">Sim</td></tr>
+                        <tr class="border-b"><td class="py-2 pr-3 font-semibold">Licitação Aberta</td><td class="py-2 pr-3">Maior lance no leilão</td><td class="py-2 pr-3">Data e hora marcadas</td><td class="py-2 pr-3">Sim, 5% fora do lance</td><td class="py-2">Sim</td></tr>
+                        <tr><td class="py-2 pr-3 font-semibold">Leilão SFI</td><td class="py-2 pr-3">Maior lance no 1º ou 2º leilão</td><td class="py-2 pr-3">Datas marcadas</td><td class="py-2 pr-3">Sim, normalmente 5%</td><td class="py-2">Ainda não é definitivo: o ex-dono pode quitar a dívida</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+                    <h3 class="font-bold text-blue-900 mb-2">Venda Online</h3>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Disputa pela internet, no próprio portal da CAIXA, sem leiloeiro.</li>
+                        <li>As propostas começam no valor mínimo de venda. Vence a maior proposta quando o prazo acaba.</li>
+                        <li>O prazo é a <strong>Data Final</strong> mostrada no card.</li>
+                        <li>Sem comissão de leiloeiro. Você paga ITBI, escritura e registro.</li>
+                        <li>Se não vender, o imóvel costuma voltar como Venda Direta Online.</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+                    <h3 class="font-bold text-blue-900 mb-2">Venda Direta Online</h3>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Imóvel que já passou por disputa (leilão ou Venda Online) e não foi vendido.</li>
+                        <li>Sem disputa: leva quem registrar primeiro uma proposta válida, pelo valor de venda anunciado.</li>
+                        <li>Quem decide é a velocidade. Imóveis bons saem rápido.</li>
+                        <li>Sem comissão de leiloeiro.</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+                    <h3 class="font-bold text-blue-900 mb-2">Compra Direta</h3>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Funciona como a Venda Direta: sem disputa, pelo preço anunciado, primeira proposta válida.</li>
+                        <li>As formas de pagamento (à vista, FGTS, financiamento) variam por imóvel e aparecem na página do anúncio.</li>
+                        <li>Sem comissão de leiloeiro.</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+                    <h3 class="font-bold text-blue-900 mb-2">Licitação Aberta</h3>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Leilão de imóveis que já são da CAIXA, conduzido por leiloeiro oficial em data e hora marcadas (normalmente online, no site do leiloeiro).</li>
+                        <li>É preciso se cadastrar no site do leiloeiro e no portal da CAIXA antes do leilão.</li>
+                        <li><strong>Comissão de 5% para o leiloeiro, fora do lance</strong>, paga no dia do leilão.</li>
+                        <li>A entrada (no mínimo 5%) vence em 2 dias úteis após a homologação. A escritura deve ser assinada em até 30 dias.</li>
+                        <li>O leiloeiro registra a proposta como 100% à vista. Para usar FGTS ou financiamento, você altera depois, se o anúncio permitir.</li>
+                        <li>Você tem direito a imobiliária credenciada <strong>paga pela CAIXA</strong> para acompanhar a compra.</li>
+                        <li>Desistir custa caro: perde a comissão e paga multa de 5% da proposta.</li>
+                        <li>Se não vender, a CAIXA pode levar o imóvel para Venda Direta.</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm border border-yellow-300 p-5 md:col-span-2">
+                    <h3 class="font-bold text-blue-900 mb-2">Leilão SFI - Edital Único</h3>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Leilão de imóvel cujo comprador financiou pela CAIXA e não pagou. É a execução da alienação fiduciária (Lei 9.514/97), feita por leiloeiro.</li>
+                        <li>A lei obriga a fazer dois leilões. No <strong>1º leilão</strong> o lance mínimo é o valor do imóvel. No <strong>2º leilão</strong> pode ser menor, em geral o valor da dívida mais despesas, conforme o edital.</li>
+                        <li><strong>O antigo dono pode quitar a dívida até a data do 2º leilão</strong> e ficar com o imóvel. Nesse caso a venda não acontece.</li>
+                        <li>Costumam estar <strong>ocupados</strong>. A desocupação fica por conta do comprador, normalmente por ação de reintegração de posse.</li>
+                        <li>Comissão de leiloeiro, normalmente 5%. Responsabilidade por IPTU e condomínio conforme o edital do leilão.</li>
+                        <li>Se não vender nos dois leilões, o imóvel fica com a CAIXA e costuma voltar depois em outra modalidade, muitas vezes mais barato.</li>
+                        <li>Por isso este filtro começa desmarcado.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+                <h3 class="font-bold text-gray-800 mb-2">Custos em qualquer modalidade</h3>
+                <ul class="list-disc pl-5 space-y-1">
+                    <li><strong>ITBI</strong> da Prefeitura, pago à vista antes da escritura.</li>
+                    <li><strong>Escritura pública</strong> (Tabelionato de Notas) e <strong>registro</strong> (Cartório de Registro de Imóveis). Com financiamento, o contrato da CAIXA substitui a escritura.</li>
+                    <li><strong>Dívidas de IPTU e condomínio</strong>: a regra está no campo "Avisos" do card e no anúncio. É comum o comprador pagar até 10% do valor de avaliação.</li>
+                    <li><strong>Desocupação e reforma</strong>, se for o caso. O imóvel é vendido no estado em que está.</li>
+                    <li>Antes de qualquer proposta, tire a matrícula atualizada (link "Matrícula" no card) e verifique se o imóvel está ocupado.</li>
+                </ul>
+            </div>
+        </section>
+
         <div id="error" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-8 text-center">
             Erro ao carregar os dados. Certifique-se de que o script `index.js` foi executado e gerou o `database.json`.
+        </div>
+
+        <div id="map-wrapper" class="hidden">
+            <div id="map" class="w-full h-[75vh] rounded-lg shadow-md border border-gray-200 z-0"></div>
+            <p id="map-note" class="text-xs text-gray-500 mt-2"></p>
+            <div id="map-missing" class="hidden mt-6">
+                <h3 class="text-sm font-bold text-gray-700 uppercase mb-1">Sem localização no mapa</h3>
+                <p class="text-xs text-gray-500 mb-3">O endereço destes imóveis não existe no OpenStreetMap (geralmente loteamentos novos).</p>
+                <div id="map-missing-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            </div>
         </div>
 
         <div id="container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
@@ -100,8 +254,20 @@
     <script>
         let allImoveis = [];
         let currentView = 'active';
+        const MODE_KEY = 'imoveis-caixa:modo';
+        let currentMode = 'list';
+        try { if (localStorage.getItem(MODE_KEY) === 'map') currentMode = 'map'; } catch (err) {}
+        let map = null;
+        let markersLayer = null;
+        let markersById = {};
+        let pendingFocusId = null; // imóvel a focar na próxima renderização do mapa (botão "Ver no mapa")
+        let lastFiltered = [];
 
         const MAX_PRICE_KEY = 'imoveis-caixa:valor-maximo';
+        const MIN_PRICE_KEY = 'imoveis-caixa:valor-minimo';
+        const SORT_KEY = 'imoveis-caixa:ordenacao';
+        // Guarda os tipos DESMARCADOS, para que tipos novos no banco já apareçam marcados
+        const HIDDEN_TYPES_KEY = 'imoveis-caixa:tipos-ocultos';
         const FAVORITES_KEY = 'imoveis-caixa:favoritos';
         let favorites = loadFavorites();
 
@@ -143,15 +309,19 @@
                     cb.addEventListener('change', updateFilters);
                 });
 
-                const maxPriceSelect = document.getElementById('filter-max-price');
-                try {
-                    const saved = localStorage.getItem(MAX_PRICE_KEY);
-                    if (saved !== null) maxPriceSelect.value = saved;
-                } catch (err) {}
-                maxPriceSelect.addEventListener('change', () => {
-                    try { localStorage.setItem(MAX_PRICE_KEY, maxPriceSelect.value); } catch (err) {}
-                    updateFilters();
+                [['filter-min-price', MIN_PRICE_KEY], ['filter-max-price', MAX_PRICE_KEY], ['sort-order', SORT_KEY]].forEach(([selectId, key]) => {
+                    const select = document.getElementById(selectId);
+                    try {
+                        const saved = localStorage.getItem(key);
+                        if (saved !== null) select.value = saved;
+                    } catch (err) {}
+                    select.addEventListener('change', () => {
+                        try { localStorage.setItem(key, select.value); } catch (err) {}
+                        updateFilters();
+                    });
                 });
+
+                renderTypeFilters();
 
                 updateFilters();
 
@@ -162,33 +332,292 @@
             }
         }
 
+        function loadHiddenTypes() {
+            try {
+                return new Set(JSON.parse(localStorage.getItem(HIDDEN_TYPES_KEY)) || []);
+            } catch (err) {
+                return new Set();
+            }
+        }
+
+        function renderTypeFilters() {
+            const hidden = loadHiddenTypes();
+            const counts = {};
+            allImoveis.forEach(i => { counts[i.tipo] = (counts[i.tipo] || 0) + 1; });
+            const container = document.getElementById('filter-type-container');
+            container.innerHTML = Object.keys(counts).sort((a, b) => a.localeCompare(b, 'pt-BR')).map(tipo => `
+                <label class="inline-flex items-center bg-white border border-gray-300 rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer hover:bg-gray-50 transition shadow-sm">
+                    <input type="checkbox" value="${escapeHtml(tipo)}" class="type-checkbox w-3 h-3 rounded text-blue-600 focus:ring-blue-500 mr-2" ${hidden.has(tipo) ? '' : 'checked'}>
+                    ${escapeHtml(tipo)} <span class="ml-1 text-gray-400">(${counts[tipo]})</span>
+                </label>
+            `).join('');
+            container.querySelectorAll('.type-checkbox').forEach(cb => cb.addEventListener('change', () => {
+                const unchecked = Array.from(container.querySelectorAll('.type-checkbox:not(:checked)')).map(c => c.value);
+                try { localStorage.setItem(HIDDEN_TYPES_KEY, JSON.stringify(unchecked)); } catch (err) {}
+                updateFilters();
+            }));
+        }
+
+        function parseDataBR(dateStr) {
+            const m = /^(\d{2})\/(\d{2})\/(\d{4})(?: (\d{2}):(\d{2}):(\d{2}))?/.exec(dateStr || '');
+            return m ? new Date(m[3], m[2] - 1, m[1], m[4] || 23, m[5] || 59, m[6] || 59) : null;
+        }
+
+        // Fase do Leilão SFI: 1 até a data do 1º leilão; 2 depois que ela passou (sem data, assume 1)
+        function faseLeilaoSFI(imovel) {
+            const data1 = parseDataBR(imovel.dataLeilao1);
+            return data1 && data1 < new Date() ? 2 : 1;
+        }
+
+        // Área usada no preço por m²: terreno, quando houver (casas); senão a privativa; sem ela, a total
+        function areaReferencia(imovel) {
+            const num = (v) => parseFloat(String(v || '0').replace(',', '.')) || 0;
+            const terreno = num(imovel.areaTerreno);
+            if (terreno > 0) return { area: terreno, tipo: 'terreno' };
+            const privativa = num(imovel.areaPrivativa);
+            if (privativa > 0) return { area: privativa, tipo: 'priv.' };
+            const total = num(imovel.areaTotal);
+            return total > 0 ? { area: total, tipo: 'total' } : null;
+        }
+
+        function precoM2Html(valor, imovel, classes) {
+            const ref = areaReferencia(imovel);
+            if (!ref || !valor) return '';
+            const porM2 = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(valor / ref.area);
+            return `<p class="text-[10px] ${classes}">${porM2}/m² ${ref.tipo}</p>`;
+        }
+
+        // Critérios de ordenação. Preço usa o valor que vale agora (no 2º leilão SFI, o mínimo do 2º).
+        // Imóveis sem o dado (ex: sem área para o m²) vão para o fim em qualquer direção.
+        const SORT_CRITERIA = {
+            desconto: (i) => parseFloat(i.taxaDesconto),
+            preco: (i) => precoAtual(i),
+            avaliacao: (i) => i.valorAvaliacao,
+            m2: (i) => { const ref = areaReferencia(i); return ref ? precoAtual(i) / ref.area : NaN; },
+        };
+
+        function sortImoveis(imoveis, ordem) {
+            const [campo, direcao] = (ordem || 'desconto-desc').split('-');
+            const valor = SORT_CRITERIA[campo] || SORT_CRITERIA.desconto;
+            const sinal = direcao === 'asc' ? 1 : -1;
+            return imoveis.sort((a, b) => {
+                const va = valor(a), vb = valor(b);
+                const semA = va == null || isNaN(va), semB = vb == null || isNaN(vb);
+                if (semA || semB) return semA - semB;
+                return (va - vb) * sinal;
+            });
+        }
+
+        // Diferença do lance mínimo do 2º leilão em relação ao 1º (negativo = 2º mais barato)
+        function diferencaLeiloes(imovel) {
+            const v1 = imovel.valorMinimoLeilao1, v2 = imovel.valorMinimoLeilao2;
+            if (!v1 || !v2 || v1 === v2) return null;
+            return { valor: v2 - v1, pct: (v2 - v1) / v1 * 100 };
+        }
+
+        // Preço que vale agora: no 2º leilão SFI, o lance mínimo do 2º leilão
+        function precoAtual(imovel) {
+            if ((imovel.modalidade || '').includes('Leilão SFI') && faseLeilaoSFI(imovel) === 2 && imovel.valorMinimoLeilao2) {
+                return imovel.valorMinimoLeilao2;
+            }
+            return imovel.preco;
+        }
+
+        // "Leilão SFI:1" / "Leilão SFI:2" filtram pela fase; os demais valores, pelo nome da modalidade
+        function matchesModalityValue(imovel, val) {
+            const [modalidade, fase] = val.split(':');
+            if (!(imovel.modalidade || '').includes(modalidade)) return false;
+            return !fase || faseLeilaoSFI(imovel) === Number(fase);
+        }
+
         function setView(view) {
             currentView = view;
             
             // Update UI tabs
-            const tabs = { active: 'btn-active', unavailable: 'btn-unavailable', favorites: 'btn-favorites' };
+            const tabs = { active: 'btn-active', unavailable: 'btn-unavailable', favorites: 'btn-favorites', help: 'btn-help' };
             Object.entries(tabs).forEach(([tabView, btnId]) => {
                 document.getElementById(btnId).className = tabView === view
                     ? 'py-2 px-4 text-sm font-medium border-b-2 border-blue-600 text-blue-600'
                     : 'py-2 px-4 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300';
             });
-            
+
+            // Aba de ajuda: esconde filtros e resultados e mostra só o texto explicativo
+            const isHelp = view === 'help';
+            document.getElementById('help').classList.toggle('hidden', !isHelp);
+            ['filters-panel', 'results-controls'].forEach(id => document.getElementById(id).classList.toggle('hidden', isHelp));
+            if (isHelp) {
+                document.getElementById('container').classList.add('hidden');
+                document.getElementById('map-wrapper').classList.add('hidden');
+                return;
+            }
+
             updateFilters();
         }
 
         function updateFilters() {
             const checkedValues = Array.from(document.querySelectorAll('.modality-checkbox:checked')).map(cb => cb.value);
             const maxPrice = parseFloat(document.getElementById('filter-max-price').value);
+            const minPrice = parseFloat(document.getElementById('filter-min-price').value);
+            const checkedTypes = new Set(Array.from(document.querySelectorAll('.type-checkbox:checked')).map(cb => cb.value));
             const filtered = allImoveis.filter(i => {
                 const matchesStatus = currentView === 'favorites'
                     ? favorites.has(i.id)
                     : (i.status || 'active') === currentView;
-                const matchesModality = checkedValues.length === 0 || checkedValues.some(val => i.modalidade.includes(val));
-                const matchesPrice = isNaN(maxPrice) || i.preco <= maxPrice;
-                return matchesStatus && matchesModality && matchesPrice;
+                const matchesModality = checkedValues.length === 0 || checkedValues.some(val => matchesModalityValue(i, val));
+                const preco = precoAtual(i);
+                const matchesPrice = (isNaN(maxPrice) || preco <= maxPrice) && (isNaN(minPrice) || preco >= minPrice);
+                const matchesType = checkedTypes.has(i.tipo);
+                return matchesStatus && matchesModality && matchesPrice && matchesType;
             });
-            filtered.sort((a, b) => (parseFloat(b.taxaDesconto) || 0) - (parseFloat(a.taxaDesconto) || 0));
+            sortImoveis(filtered, document.getElementById('sort-order').value);
+            lastFiltered = filtered;
             renderImoveis(filtered);
+            renderMap(filtered);
+            applyMode();
+        }
+
+        function setMode(mode) {
+            currentMode = mode;
+            try { localStorage.setItem(MODE_KEY, mode); } catch (err) {}
+            applyMode();
+            renderMap(lastFiltered);
+        }
+
+        function applyMode() {
+            const isMap = currentMode === 'map';
+            document.getElementById('container').classList.toggle('hidden', isMap);
+            document.getElementById('map-wrapper').classList.toggle('hidden', !isMap);
+            const on = 'px-3 py-1.5 bg-blue-600 text-white';
+            const off = 'px-3 py-1.5 text-gray-600 hover:bg-gray-50';
+            document.getElementById('btn-mode-list').className = isMap ? off : on;
+            document.getElementById('btn-mode-map').className = (isMap ? on : off) + ' border-l border-gray-300';
+            if (isMap && map) map.invalidateSize();
+        }
+
+        // Troca para o mapa, aproxima no imóvel (abrindo o grupo, se estiver agrupado) e abre o balão
+        function showOnMap(imovelId) {
+            pendingFocusId = imovelId;
+            setMode('map');
+            document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Troca para a lista, rola até o card do imóvel e o destaca por alguns segundos
+        function showInList(imovelId) {
+            if (map) map.closePopup();
+            setMode('list');
+            const card = document.getElementById(`card-${imovelId}`);
+            if (!card) return;
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.classList.add('ring-4', 'ring-purple-500');
+            setTimeout(() => card.classList.remove('ring-4', 'ring-purple-500'), 2500);
+        }
+
+        // Data já passou: vermelho; ainda vai acontecer: verde; formato desconhecido: cinza
+        function dateClass(dateStr) {
+            const date = parseDataBR(dateStr);
+            if (!date) return 'text-gray-500';
+            return date < new Date() ? 'text-red-600 font-bold' : 'text-green-600 font-bold';
+        }
+
+        const escapeHtml = (str) => String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        // Cor do marcador: favorito (amarelo), disponível (verde), indisponível (vermelho)
+        function markerColor(imovel) {
+            if (favorites.has(imovel.id)) return '#eab308';
+            return (imovel.status || 'active') === 'active' ? '#16a34a' : '#dc2626';
+        }
+
+        function renderMap(imoveis) {
+            if (currentMode !== 'map') return;
+            if (typeof L === 'undefined') {
+                document.getElementById('map-note').innerText = 'Não foi possível carregar o Leaflet (sem internet?).';
+                return;
+            }
+            if (!map) {
+                map = L.map('map').setView([-23.31, -51.16], 12);
+                L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 19,
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                }).addTo(map);
+                // Agrupa pontos próximos; no zoom máximo, pontos no mesmo lugar (mesmo prédio) se espalham ao clicar
+                markersLayer = (typeof L.markerClusterGroup === 'function'
+                    ? L.markerClusterGroup({ maxClusterRadius: 40, spiderfyOnMaxZoom: true, showCoverageOnHover: false })
+                    : L.featureGroup()).addTo(map);
+            }
+            map.invalidateSize();
+            markersLayer.clearLayers();
+            markersById = {};
+
+            const comGeo = imoveis.filter(i => i.geo && i.geo.lat != null);
+            comGeo.forEach(imovel => {
+                const aproximado = imovel.geo.precisao !== 'endereco';
+                const marker = L.circleMarker([imovel.geo.lat, imovel.geo.lon], {
+                    radius: 9,
+                    color: '#1e3a8a',
+                    weight: 2,
+                    dashArray: aproximado ? '3 3' : null,
+                    fillColor: markerColor(imovel),
+                    fillOpacity: aproximado ? 0.5 : 0.9,
+                });
+                marker.bindTooltip(`${formatCurrency(imovel.preco)} · ${escapeHtml(imovel.taxaDesconto)}% OFF`);
+                marker.bindPopup(`
+                    <div class="text-xs space-y-1" style="min-width: 200px">
+                        ${imovel.imagemUrl ? `<img src="${escapeHtml(imovel.imagemUrl)}" class="w-full h-24 object-cover rounded mb-1">` : ''}
+                        <p class="font-bold text-blue-900">${favorites.has(imovel.id) ? '★ ' : ''}${escapeHtml(imovel.tipo)} · ID ${escapeHtml(imovel.id)}</p>
+                        <p>${escapeHtml(imovel.endereco)}, ${escapeHtml(imovel.bairro)}</p>
+                        <p><strong class="text-green-700">${formatCurrency(imovel.preco)}</strong> · ${escapeHtml(imovel.taxaDesconto)}% OFF</p>
+                        <p class="text-gray-500">${escapeHtml(imovel.modalidade)} · até ${escapeHtml(imovel.dataFinal)}</p>
+                        ${aproximado ? `<p class="text-orange-600">Localização aproximada (${{ rua: 'rua', cep: `CEP ${escapeHtml(imovel.geo.cep || '')}`, bairro: 'bairro' }[imovel.geo.precisao] || 'aproximada'})</p>` : ''}
+                        <p class="flex gap-3 pt-1">
+                            <button onclick="showInList('${escapeHtml(imovel.id)}')" class="text-purple-600 font-semibold hover:underline">Ver na lista →</button>
+                            <a href="${escapeHtml(imovel.link)}" target="_blank" rel="noopener" class="text-blue-600 font-semibold">Ver página na Caixa →</a>
+                        </p>
+                    </div>
+                `);
+                markersLayer.addLayer(marker);
+                markersById[imovel.id] = marker;
+            });
+
+            const focusMarker = pendingFocusId && markersById[pendingFocusId];
+            pendingFocusId = null;
+            if (focusMarker) {
+                // Aproxima no imóvel, abrindo o grupo se estiver agrupado, e abre o balão
+                if (typeof markersLayer.zoomToShowLayer === 'function') {
+                    markersLayer.zoomToShowLayer(focusMarker, () => focusMarker.openPopup());
+                } else {
+                    map.setView(focusMarker.getLatLng(), 17);
+                    focusMarker.openPopup();
+                }
+            } else if (comGeo.length > 0) {
+                map.fitBounds(markersLayer.getBounds(), { padding: [30, 30], maxZoom: 15 });
+            }
+
+            const semGeo = imoveis.filter(i => !(i.geo && i.geo.lat != null));
+            document.getElementById('map-note').innerText =
+                'Verde: disponível · Vermelho: indisponível · Amarelo: favorito · Borda tracejada: localização aproximada · Círculos com número: grupos de imóveis próximos (clique para abrir).' +
+                (semGeo.length > 0 ? ` ${semGeo.length} imóve${semGeo.length === 1 ? 'l' : 'is'} sem localização listado${semGeo.length === 1 ? '' : 's'} abaixo do mapa.` : '');
+            renderMissing(semGeo);
+        }
+
+        // Imóveis sem coordenadas: mostrados abaixo do mapa para não sumirem da interface
+        function renderMissing(imoveis) {
+            document.getElementById('map-missing').classList.toggle('hidden', imoveis.length === 0);
+            document.getElementById('map-missing-list').innerHTML = imoveis.map(imovel => {
+                const isActive = (imovel.status || 'active') === 'active';
+                const query = `${imovel.endereco.split(',').slice(0, 2).join(',')}, ${imovel.bairro}, ${imovel.cidade} - PR`;
+                return `
+                    <div class="bg-white rounded-lg shadow-sm border ${isActive ? 'border-gray-200' : 'border-red-200'} p-3 text-xs space-y-1">
+                        <p class="font-bold text-blue-900">${favorites.has(imovel.id) ? '★ ' : ''}${escapeHtml(imovel.tipo)} · ID ${escapeHtml(imovel.id)}${isActive ? '' : ' <span class="text-red-600">(indisponível)</span>'}</p>
+                        <p>${escapeHtml(imovel.endereco)}, ${escapeHtml(imovel.bairro)}</p>
+                        <p><strong class="text-green-700">${formatCurrency(imovel.preco)}</strong> · ${escapeHtml(imovel.taxaDesconto)}% OFF · ${escapeHtml(imovel.modalidade)}</p>
+                        <p class="flex gap-3 pt-1">
+                            <button onclick="showInList('${escapeHtml(imovel.id)}')" class="text-purple-600 font-semibold hover:underline">Ver na lista →</button>
+                            <a href="${escapeHtml(imovel.link)}" target="_blank" rel="noopener" class="text-blue-600 font-semibold">Ver página na Caixa →</a>
+                            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}" target="_blank" rel="noopener" class="text-gray-600 font-semibold">Google Maps →</a>
+                        </p>
+                    </div>
+                `;
+            }).join('');
         }
 
         function renderImoveis(imoveis) {
@@ -213,6 +642,7 @@
 
             imoveis.forEach(imovel => {
                 const card = document.createElement('div');
+                card.id = `card-${imovel.id}`;
                 const isActive = (imovel.status || 'active') === 'active';
                 const isFavorite = favorites.has(imovel.id);
                 card.className = `card bg-white rounded-lg shadow-md overflow-hidden flex flex-col border ${isFavorite ? 'ring-2 ring-yellow-400' : ''} ${isActive ? 'border-gray-200' : 'border-red-200 opacity-80'}`;
@@ -220,12 +650,7 @@
                 const change = priceChange(imovel);
                 const historicoCount = (imovel.historicoValores || []).length;
 
-                const dataFinalMatch = /^(\d{2})\/(\d{2})\/(\d{4})(?: (\d{2}):(\d{2}):(\d{2}))?/.exec(imovel.dataFinal || '');
-                const dataFinalClass = !dataFinalMatch
-                    ? 'text-gray-500'
-                    : new Date(dataFinalMatch[3], dataFinalMatch[2] - 1, dataFinalMatch[1], dataFinalMatch[4] || 23, dataFinalMatch[5] || 59, dataFinalMatch[6] || 59) < new Date()
-                        ? 'text-red-600 font-bold'
-                        : 'text-green-600 font-bold';
+                const dataFinalClass = dateClass(imovel.dataFinal);
 
                 const cleanAddress = imovel.endereco
                     .split(',')
@@ -289,10 +714,12 @@
                             <div>
                                 <p class="text-xs text-gray-500 uppercase font-bold">Avaliação</p>
                                 <p class="text-sm font-semibold">${formatCurrency(imovel.valorAvaliacao)}</p>
+                                ${precoM2Html(imovel.valorAvaliacao, imovel, 'text-gray-500')}
                             </div>
                             <div>
                                 <p class="text-xs text-gray-500 uppercase font-bold text-green-600">Preço Venda</p>
                                 <p class="text-lg font-bold text-green-600">${formatCurrency(imovel.preco)}</p>
+                                ${precoM2Html(imovel.preco, imovel, 'text-green-700 font-semibold')}
                                 ${change ? `
                                 <p class="text-[10px] font-bold ${change.pct < 0 ? 'text-green-700' : 'text-red-600'}">${change.pct < 0 ? '↓' : '↑'} ${Math.abs(change.pct).toFixed(1).replace('.', ',')}% desde ${change.desde}</p>
                                 ` : ''}
@@ -317,6 +744,21 @@
                                 <strong>Data Final:</strong>
                                 <span class="${dataFinalClass}">${imovel.dataFinal}</span>
                             </div>
+                            ${[1, 2].filter(n => imovel[`dataLeilao${n}`]).map(n => `
+                            <div class="flex justify-between">
+                                <strong>${n}º Leilão:</strong>
+                                <span class="${dateClass(imovel[`dataLeilao${n}`])}">${escapeHtml(imovel[`dataLeilao${n}`])}${imovel[`valorMinimoLeilao${n}`] ? ` · mín. ${formatCurrency(imovel[`valorMinimoLeilao${n}`])}` : ''}</span>
+                            </div>`).join('')}
+                            ${(() => {
+                                const d = diferencaLeiloes(imovel);
+                                if (!d) return '';
+                                const pct = Math.abs(d.pct).toFixed(1).replace('.', ',');
+                                return `
+                            <div class="flex justify-between">
+                                <strong>2º x 1º Leilão:</strong>
+                                <span class="font-bold ${d.valor < 0 ? 'text-green-700' : 'text-red-600'}">${d.valor < 0 ? '↓' : '↑'} ${pct}% (${formatCurrency(Math.abs(d.valor))}) ${d.valor < 0 ? 'mais barato' : 'mais caro'}</span>
+                            </div>`;
+                            })()}
                             <p><strong>Averbação Leilões:</strong> <span class="text-blue-700">${imovel.averbacaoLeiloes}</span></p>
                             <p><strong>Matrícula:</strong> 
                                 <button onclick="showOwners('${imovel.id}')" class="text-purple-600 hover:underline font-semibold cursor-pointer">${imovel.numeroMatricula}</button>
@@ -331,6 +773,11 @@
                         <a href="${imovel.link}" target="_blank" class="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition">
                             Ver Página na Caixa
                         </a>
+                        ${imovel.geo && imovel.geo.lat != null ? `
+                        <button onclick="showOnMap('${imovel.id}')" class="block w-full text-center bg-white border border-purple-300 hover:bg-purple-50 text-purple-700 font-bold py-2 px-4 rounded transition">
+                            Ver no mapa
+                        </button>
+                        ` : ''}
                         <a href="${mapsUrl}" target="_blank" class="block w-full text-center bg-white border border-gray-300 hover:bg-gray-100 text-gray-700 font-bold py-2 px-4 rounded transition flex items-center justify-center gap-2">
                             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                             Ver no Google Maps

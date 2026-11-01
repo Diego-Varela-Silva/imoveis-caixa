@@ -12,6 +12,11 @@ const CSV_URL = 'https://venda-imoveis.caixa.gov.br/listaweb/Lista_imoveis_PR.cs
 const TARGET_CITY = 'LONDRINA';
 const DB_FILE = 'database.json';
 const SKIP_OCR = process.argv.includes('--skip-ocr');
+const GEOCODE_ONLY = process.argv.includes('--geocode-only');
+const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
+// A política do Nominatim exige um User-Agent identificável e no máximo 1 requisição por segundo
+const NOMINATIM_HEADERS = { 'User-Agent': 'imoveis-caixa-londrina/1.0 (uso pessoal)' };
+const NOMINATIM_DELAY_MS = 1100;
 
 function loadDatabase() {
     if (fs.existsSync(DB_FILE)) {
@@ -133,7 +138,7 @@ async function downloadAndFilterCSV() {
                 const priceStr = getVal('Preco').replace(/\./g, '').replace(',', '.');
                 const price = parseFloat(priceStr);
                 if (city === TARGET_CITY && 
-                    (modality.includes('Venda Online') || modality.includes('Compra Direta') || modality.includes('Venda Direta Online') || modality.includes('Licitação Aberta'))) {
+                    (modality.includes('Venda Online') || modality.includes('Compra Direta') || modality.includes('Venda Direta Online') || modality.includes('Licitação Aberta') || modality.includes('Leilão SFI'))) {
                     const id = getVal('imovel').trim();
                     const valAvalStr = getVal('avaliacao').replace(/\./g, '').replace(',', '.');
                     const valAval = parseFloat(valAvalStr);
@@ -158,6 +163,9 @@ async function downloadAndFilterCSV() {
                         edital: existing ? existing.edital : 'N/A', averbacaoLeiloes: existing ? existing.averbacaoLeiloes : 'N/A',
                         imagemUrl: existing ? existing.imagemUrl : '', matriculaUrl: matriculaUrl, numeroMatricula: existing ? existing.numeroMatricula : 'N/A',
                         inscricaoImobiliaria: existing ? existing.inscricaoImobiliaria : 'N/A', proprietarios: existing ? existing.proprietarios : null,
+                        geo: existing ? existing.geo : undefined,
+                        dataLeilao1: existing ? existing.dataLeilao1 : undefined, dataLeilao2: existing ? existing.dataLeilao2 : undefined,
+                        valorMinimoLeilao1: existing ? existing.valorMinimoLeilao1 : undefined, valorMinimoLeilao2: existing ? existing.valorMinimoLeilao2 : undefined,
                         dataDescoberta: existing ? existing.dataDescoberta : today, isNew: !existing,
                         historicoValores: registrarHistorico({ preco: price, valorAvaliacao: valAval, taxaDesconto: discountTax, modalidade: modality }, existing && existing.historicoValores, today),
                         status: 'active'
@@ -238,12 +246,31 @@ function extractDataFinal(searchIn) {
     return looseMatch ? looseMatch[1].trim() : null;
 }
 
+// Só conta como foto uma imagem da pasta /fotos/ da Caixa; ícones da página não valem
+function isFotoUrl(url) {
+    return /\/fotos\//i.test(url || '');
+}
+
+// Leilão SFI: "Data do 1º Leilão - 01/12/2026 - 10h00" e "Valor mínimo de venda 2º Leilão: R$ 125.095,15"
+function extractLeiloesSFI(pageText) {
+    const toNumber = (str) => parseFloat(str.replace(/\./g, '').replace(',', '.'));
+    const leiloes = {};
+    for (const n of [1, 2]) {
+        const data = pageText.match(new RegExp(`Data do ${n}\\S? ?Leil\\S+\\s*-\\s*(\\d{2}\\/\\d{2}\\/\\d{4})\\s*-\\s*(\\d{2})h(\\d{2})`, 'i'));
+        const valor = pageText.match(new RegExp(`Valor m\\S+nimo de venda ${n}\\S? ?Leil\\S+:\\s*R\\$\\s*([\\d.,]+)`, 'i'));
+        if (data) leiloes[`dataLeilao${n}`] = `${data[1]} ${data[2]}:${data[3]}:00`;
+        if (valor) leiloes[`valorMinimoLeilao${n}`] = toNumber(valor[1]);
+    }
+    return leiloes;
+}
+
 async function scrapeDetails(imoveis) {
     const browser = await launchBrowser();
     for (let i = 0; i < imoveis.length; i++) {
         const imovel = imoveis[i];
         const isRelativeTimer = imovel.dataFinal.includes('d ') || imovel.dataFinal.includes('h ') || imovel.dataFinal.includes('\n') || imovel.dataFinal.includes('DIAS');
-        const needsScrape = imovel.isNew || imovel.dataFinal === 'N/A' || imovel.imagemUrl === '' || imovel.numeroMatricula === 'N/A' || isRelativeTimer || !imovel.proprietarios;
+        const needsScrape = imovel.isNew || imovel.dataFinal === 'N/A' || !isFotoUrl(imovel.imagemUrl) || imovel.numeroMatricula === 'N/A' || isRelativeTimer || !imovel.proprietarios
+            || (imovel.modalidade.includes('Leilão SFI') && !imovel.dataLeilao1);
         
         if (!needsScrape) { console.log(`[${i + 1}/${imoveis.length}] Pulando ID: ${imovel.id}`); continue; }
         console.log(`[${i + 1}/${imoveis.length}] Scraping ID: ${imovel.id} ${imovel.isNew ? '(NOVO!)' : '(ATUALIZANDO)'}`);
@@ -264,6 +291,8 @@ async function scrapeDetails(imoveis) {
                 return edital ? edital.href : 'N/A';
             });
             imovel.edital = editalUrl;
+
+            if (imovel.modalidade.includes('Leilão SFI')) Object.assign(imovel, extractLeiloesSFI(pageText));
 
             const dataFinal = extractDataFinal(searchIn);
             if (dataFinal) imovel.dataFinal = dataFinal;
@@ -296,16 +325,15 @@ async function scrapeDetails(imoveis) {
             const averbMatch = searchIn.match(/Averbação dos leilões negativos:\s*([^|.\n]+)/i);
             if (averbMatch) imovel.averbacaoLeiloes = averbMatch[1].trim();
 
+            // As fotos ficam em /fotos/ (#preview e #thumbnails). Outras imagens da página são ícones
+            // (ex: venda-online/images/icon-condicoes.jpg), então só aceita URLs de /fotos/.
             const imgUrl = await page.evaluate(() => {
-                const selectors = ['#imgImovel', '.carousel-inner .active img', '.carousel-inner img', '#nav-img-0', '#dadosImovel img'];
-                for (const sel of selectors) {
-                    const el = document.querySelector(sel);
-                    if (el && el.src && el.src.startsWith('http') && !el.src.includes('seta-')) return el.src;
-                }
-                const photo = Array.from(document.querySelectorAll('img')).find(i => (i.src.includes('foto') || i.src.includes('img')) && i.src.includes('venda-imoveis'));
-                return photo ? photo.src : '';
+                const isFoto = (img) => img && img.src && /\/fotos\//i.test(img.src);
+                const preferidas = ['#preview', '#thumbnails img'].map(sel => document.querySelector(sel));
+                const foto = preferidas.find(isFoto) || Array.from(document.querySelectorAll('img')).find(isFoto);
+                return foto ? foto.src : '';
             });
-            if (imgUrl) imovel.imagemUrl = imgUrl;
+            imovel.imagemUrl = imgUrl;
 // Matrícula/Inscrição
     const mMatch = searchIn.match(/Matrícula\(s\):\s*(\d+)/i) || searchIn.match(/Matrícula:\s*(\d+)/i);
     if (mMatch) imovel.numeroMatricula = mMatch[1];
@@ -347,7 +375,7 @@ function registrarHistorico(imovel, historicoAnterior, data) {
 // O CSV da Caixa às vezes omite imóveis que continuam à venda no site (ex: Licitação Aberta reaberta).
 // Antes de marcar como indisponível, confere a página de detalhe.
 async function checkAvailabilityOnSite(imoveis) {
-    const MODALIDADES = ['Venda Direta Online', 'Venda Online', 'Compra Direta', 'Licitação Aberta'];
+    const MODALIDADES = ['Venda Direta Online', 'Venda Online', 'Compra Direta', 'Licitação Aberta', 'Leilão SFI - Edital Único'];
     const today = new Date().toLocaleDateString('pt-BR');
     const browser = await launchBrowser();
     const resultados = [];
@@ -392,7 +420,118 @@ async function checkAvailabilityOnSite(imoveis) {
     return resultados;
 }
 
+// "RUA SAMPAIO VIDAL, N. 183, QD 02 TERRAS N 20" -> { rua: "RUA SAMPAIO VIDAL", numero: "183" }
+function parseEndereco(endereco) {
+    const partes = (endereco || '').split(',').map(p => p.trim());
+    const numeroMatch = (partes[1] || '').match(/^N\.?\s*(\d+)/i);
+    return { rua: partes[0] || '', numero: numeroMatch ? numeroMatch[1] : '' };
+}
+
+async function nominatimSearch(params) {
+    await new Promise(r => setTimeout(r, NOMINATIM_DELAY_MS));
+    const response = await axios.get(NOMINATIM_URL, {
+        params: { format: 'jsonv2', limit: 1, countrycodes: 'br', ...params },
+        headers: NOMINATIM_HEADERS,
+        timeout: 20000,
+    });
+    const hit = response.data && response.data[0];
+    return hit ? { lat: parseFloat(hit.lat), lon: parseFloat(hit.lon) } : null;
+}
+
+// Tenta do mais preciso para o menos preciso: endereço com número, só a rua, só o bairro
+async function geocodeImovel(imovel) {
+    const { rua, numero } = parseEndereco(imovel.endereco);
+    const cidade = imovel.cidade;
+    const base = { city: cidade, state: 'Paraná', country: 'Brasil' };
+    const tentativas = [];
+    if (rua && numero) tentativas.push({ precisao: 'endereco', params: { ...base, street: `${numero} ${rua}` } });
+    if (rua) tentativas.push({ precisao: 'rua', params: { ...base, street: rua } });
+
+    for (const t of tentativas) {
+        const hit = await nominatimSearch(t.params);
+        if (hit) return { ...hit, precisao: t.precisao };
+    }
+
+    // Ruas novas (loteamentos) costumam não existir no OpenStreetMap, mas têm CEP nos Correios
+    const cepHit = await geocodePorCEP(imovel, rua).catch(() => null);
+    if (cepHit) return cepHit;
+
+    if (imovel.bairro) {
+        const hit = await nominatimSearch({ q: `${imovel.bairro}, ${cidade}, Paraná, Brasil` });
+        if (hit) return { ...hit, precisao: 'bairro' };
+    }
+    return null;
+}
+
+const semAcento = (str) => (str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim();
+
+// Fallback: ViaCEP (nome da rua -> CEP) + AwesomeAPI (CEP -> coordenadas). Ambos gratuitos e sem chave.
+// A precisão é a do CEP: em rua pequena é a própria rua; em avenida longa pode cair algumas quadras ao lado.
+async function geocodePorCEP(imovel, rua) {
+    // O ViaCEP busca melhor sem o tipo do logradouro ("RUA", "AVENIDA"...)
+    const nome = rua.replace(/^(RUA|R\.|AVENIDA|AV\.?|RODOVIA|ESTRADA|TRAVESSA|ALAMEDA|PRACA|PRAÇA)\s+/i, '').trim();
+    if (nome.length < 3) return null;
+    const buscarCEPs = async (termo) => {
+        const resp = await axios.get(
+            `https://viacep.com.br/ws/${encodeURIComponent(imovel.uf)}/${encodeURIComponent(imovel.cidade)}/${encodeURIComponent(termo)}/json/`,
+            { timeout: 20000 }
+        );
+        return Array.isArray(resp.data) ? resp.data : [];
+    };
+    const doBairro = (c) => semAcento(c.bairro) === semAcento(imovel.bairro);
+
+    // 1ª tentativa: nome completo; com vários CEPs para o mesmo nome, prefere o do bairro do imóvel
+    let ceps = await buscarCEPs(nome);
+    let escolhido = ceps.find(doBairro) || ceps[0];
+
+    // 2ª tentativa: sem a primeira palavra, que costuma ser título escrito diferente nos Correios
+    // (ex: "EXCOMBATENTE ALTINO..." x "Ex-Combatente Altino..."). Só aceita se o bairro bater.
+    const semPrimeira = nome.split(/\s+/).slice(1).join(' ');
+    if (!escolhido && semPrimeira.length >= 3 && semPrimeira.includes(' ')) {
+        await new Promise(r => setTimeout(r, NOMINATIM_DELAY_MS));
+        ceps = await buscarCEPs(semPrimeira);
+        escolhido = ceps.find(doBairro);
+    }
+    if (!escolhido) return null;
+    const cep = escolhido.cep.replace(/\D/g, '');
+
+    await new Promise(r => setTimeout(r, NOMINATIM_DELAY_MS));
+    const awesome = await axios.get(`https://cep.awesomeapi.com.br/json/${cep}`, { timeout: 20000 });
+    const lat = parseFloat(awesome.data && awesome.data.lat);
+    const lon = parseFloat(awesome.data && awesome.data.lng);
+    if (isNaN(lat) || isNaN(lon)) return null;
+    return { lat, lon, precisao: 'cep', cep: escolhido.cep };
+}
+
+// Só consulta imóveis sem coordenadas ou cujo endereço mudou desde a última consulta
+async function geocodeImoveis(imoveis) {
+    // Os não encontrados são tentados de novo a cada execução (são poucos e os fallbacks podem mudar)
+    const pendentes = imoveis.filter(i => !i.geo || i.geo.precisao === 'nao-encontrado' || i.geo.endereco !== `${i.endereco} | ${i.bairro} | ${i.cidade}`);
+    if (pendentes.length === 0) return;
+    console.log(`Geocodificando ${pendentes.length} imóveis via OpenStreetMap (Nominatim)...`);
+    for (let i = 0; i < pendentes.length; i++) {
+        const imovel = pendentes[i];
+        const endereco = `${imovel.endereco} | ${imovel.bairro} | ${imovel.cidade}`;
+        try {
+            const hit = await geocodeImovel(imovel);
+            imovel.geo = hit ? { ...hit, endereco } : { lat: null, lon: null, precisao: 'nao-encontrado', endereco };
+            console.log(`[${i + 1}/${pendentes.length}] ${imovel.id}: ${imovel.geo.precisao}`);
+        } catch (error) {
+            // Erro de rede: não grava nada, tenta de novo na próxima execução
+            console.log(`[${i + 1}/${pendentes.length}] ${imovel.id}: erro (${error.message})`);
+        }
+    }
+}
+
 async function main() {
+    if (GEOCODE_ONLY) {
+        const db = loadDatabase();
+        await geocodeImoveis(db);
+        fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2));
+        console.log('Coordenadas atualizadas.');
+        return;
+    }
+
     try {
         const db = loadDatabase();
         const imoveisAtuais = await downloadAndFilterCSV();
@@ -410,6 +549,8 @@ async function main() {
         // Junta tudo e ordena por ID ascendente (facilita comparação via git diff)
         const bancoFinal = [...imoveisAtuais, ...imoveisAusentes]
             .sort((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : BigInt(a.id) > BigInt(b.id) ? 1 : 0));
+
+        await geocodeImoveis(bancoFinal);
 
         const totalAtivos = bancoFinal.filter(i => i.status === 'active').length;
         fs.writeFileSync(DB_FILE, JSON.stringify(bancoFinal, null, 2));
