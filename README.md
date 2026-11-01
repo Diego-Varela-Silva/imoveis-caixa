@@ -46,7 +46,11 @@ Para uma atualização mais rápida, pulando a leitura dos PDFs (OCR):
 ```bash
 node index.js --skip-ocr
 ```
-*O processo pode levar alguns minutos pois o robô visita a página de cada imóvel e lê os PDFs.*
+Por padrão o robô abre 3 abas do Chrome em paralelo. Para mudar a quantidade (menos abas = menos chance de cair no anti-bot da Caixa):
+```bash
+node index.js --concurrency=1
+```
+*As páginas dos imóveis levam menos de 1 segundo cada; o que mais demora é a leitura dos PDFs (OCR).*
 
 ### 2. Visualizar no Navegador
 Para abrir a interface visual, primeiro inicie o servidor local:
