@@ -17,6 +17,9 @@ const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
 // A política do Nominatim exige um User-Agent identificável e no máximo 1 requisição por segundo
 const NOMINATIM_HEADERS = { 'User-Agent': 'imoveis-caixa-londrina/1.0 (uso pessoal)' };
 const NOMINATIM_DELAY_MS = 1100;
+// Quantas abas do Chrome acessam o site da Caixa ao mesmo tempo (--concurrency=N). Mais abas = mais rápido,
+// mas também mais chance de cair no anti-bot.
+const CONCURRENCY = Math.max(1, parseInt((process.argv.find(a => a.startsWith('--concurrency=')) || '').split('=')[1], 10) || 1);
 
 function loadDatabase() {
     if (fs.existsSync(DB_FILE)) {
@@ -194,27 +197,83 @@ function launchBrowser() {
     });
 }
 
+// Abre uma aba que não baixa imagens, fontes nem mídia. A URL da foto continua no HTML (atributo src),
+// então a extração não muda; só a página carrega mais rápido.
+async function newLightPage(browser) {
+    const page = await browser.newPage();
+    await page.setRequestInterception(true);
+    page.on('request', (req) => {
+        if (req.isInterceptResolutionHandled()) return;
+        if (['image', 'font', 'media'].includes(req.resourceType())) req.abort().catch(() => {});
+        else req.continue().catch(() => {});
+    });
+    return page;
+}
+
+// Roda worker(page, item, i) sobre a lista com N abas em paralelo; cada aba é reaproveitada entre os itens
+async function runPool(browser, items, concurrency, worker) {
+    let next = 0;
+    const runners = Array.from({ length: Math.min(concurrency, items.length) }, async () => {
+        const page = await newLightPage(browser);
+        try {
+            while (next < items.length) {
+                const i = next++;
+                await worker(page, items[i], i);
+            }
+        } finally { await page.close().catch(() => {}); }
+    });
+    await Promise.all(runners);
+}
+
+const UNAVAILABLE_REGEX = /não está mais disponível para venda/i;
+
+// Momento em que alguma aba passou pelo desafio do anti-bot: as outras abas bloqueadas recarregam
+let lastUnblockAt = 0;
+
+// A página de detalhe é estática: fica pronta assim que #dadosImovel tem conteúdo. Espera isso
+// (ou a página de bloqueio/indisponível) em vez de um tempo fixo.
+async function waitPageReady(page, timeoutMs) {
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() < deadline) {
+        const ready = await page.evaluate(() => {
+            const dados = document.querySelector('#dadosImovel');
+            const text = document.body ? document.body.innerText : '';
+            return !!(dados && dados.innerText.trim())
+                || /comportamento malicioso|Bot Manager|CAPTCHA|não está mais disponível para venda/i.test(text);
+        }).catch(() => false); // a página pode estar navegando (ex: redirect do anti-bot)
+        if (ready) return;
+        await new Promise(r => setTimeout(r, 250));
+    }
+}
+
 // Abre a página e devolve o texto. Se cair no bloqueio, espera o usuário resolver o desafio na janela.
-async function loadPage(page, url, selector) {
+async function loadPage(page, url) {
     const BLOCK_WAIT_MS = 5 * 60 * 1000;
-    await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
-    await page.waitForSelector(selector, { timeout: 10000 }).catch(() => {});
-    await new Promise(r => setTimeout(r, 8000));
-    let pageText = await page.evaluate(() => document.body.innerText);
+    const goto = async () => {
+        await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+        await waitPageReady(page, 15000);
+        return page.evaluate(() => document.body.innerText);
+    };
+    let pageText = await goto();
 
     if (isBlockedPage(pageText)) {
         console.log('      Bloqueado pelo anti-bot. Resolva o desafio na janela do Chrome (aguardando até 5 min)...');
-        const deadline = Date.now() + BLOCK_WAIT_MS;
+        const blockedAt = Date.now();
+        const deadline = blockedAt + BLOCK_WAIT_MS;
         while (isBlockedPage(pageText) && Date.now() < deadline) {
             await new Promise(r => setTimeout(r, 5000));
+            // Desafio resolvido em outra aba: o cookie vale para todas, basta recarregar esta
+            if (lastUnblockAt > blockedAt) { pageText = await goto().catch(() => pageText); continue; }
             pageText = await page.evaluate(() => document.body.innerText).catch(() => pageText);
         }
         if (!isBlockedPage(pageText)) {
+            lastUnblockAt = Date.now();
             // Depois do desafio a Caixa pode não voltar para o imóvel; recarrega para garantir
-            if (!page.url().includes('detalhe-imovel')) await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
-            await page.waitForSelector(selector, { timeout: 10000 }).catch(() => {});
-            await new Promise(r => setTimeout(r, 3000));
-            pageText = await page.evaluate(() => document.body.innerText);
+            if (!page.url().includes('detalhe-imovel')) pageText = await goto();
+            else {
+                await waitPageReady(page, 15000);
+                pageText = await page.evaluate(() => document.body.innerText);
+            }
         }
     }
     return pageText;
@@ -264,23 +323,22 @@ function extractLeiloesSFI(pageText) {
     return leiloes;
 }
 
-async function scrapeDetails(imoveis) {
-    const browser = await launchBrowser();
-    for (let i = 0; i < imoveis.length; i++) {
-        const imovel = imoveis[i];
-        const isRelativeTimer = imovel.dataFinal.includes('d ') || imovel.dataFinal.includes('h ') || imovel.dataFinal.includes('\n') || imovel.dataFinal.includes('DIAS');
-        const needsScrape = imovel.isNew || imovel.dataFinal === 'N/A' || !isFotoUrl(imovel.imagemUrl) || imovel.numeroMatricula === 'N/A' || isRelativeTimer || !imovel.proprietarios
-            || (imovel.modalidade.includes('Leilão SFI') && !imovel.dataLeilao1);
-        
-        if (!needsScrape) { console.log(`[${i + 1}/${imoveis.length}] Pulando ID: ${imovel.id}`); continue; }
-        console.log(`[${i + 1}/${imoveis.length}] Scraping ID: ${imovel.id} ${imovel.isNew ? '(NOVO!)' : '(ATUALIZANDO)'}`);
-        
-        const page = await browser.newPage();
+function needsScrape(imovel) {
+    const isRelativeTimer = imovel.dataFinal.includes('d ') || imovel.dataFinal.includes('h ') || imovel.dataFinal.includes('\n') || imovel.dataFinal.includes('DIAS');
+    return imovel.isNew || imovel.dataFinal === 'N/A' || !isFotoUrl(imovel.imagemUrl) || imovel.numeroMatricula === 'N/A' || isRelativeTimer || !imovel.proprietarios
+        || (imovel.modalidade.includes('Leilão SFI') && !imovel.dataLeilao1);
+}
+
+async function scrapeDetails(browser, imoveis, { force = false } = {}) {
+    const pendentes = imoveis.filter(i => force || needsScrape(i));
+    console.log(`Detalhes: ${pendentes.length} de ${imoveis.length} imóveis precisam de scraping (${CONCURRENCY} abas em paralelo).`);
+    await runPool(browser, pendentes, CONCURRENCY, async (page, imovel, i) => {
+        console.log(`[${i + 1}/${pendentes.length}] Scraping ID: ${imovel.id} ${imovel.isNew ? '(NOVO!)' : '(ATUALIZANDO)'}`);
         try {
-            const pageText = await loadPage(page, imovel.link, '.cronometro, #dadosImovel');
+            const pageText = await loadPage(page, imovel.link);
             if (isBlockedPage(pageText)) {
-                console.log('      Bloqueado pelo anti-bot, mantendo dados anteriores.');
-                continue;
+                console.log(`      ${imovel.id}: bloqueado pelo anti-bot, mantendo dados anteriores.`);
+                return;
             }
             const fullHTML = await page.content();
             const searchIn = pageText + ' ' + fullHTML;
@@ -345,9 +403,7 @@ async function scrapeDetails(imoveis) {
         imovel.proprietarios = await extractOwnerInfoFromPDF(imovel.matriculaUrl, imovel.id);
     }
 } catch (error) { console.error(`Error ${imovel.id}: ${error.message}`); }
-        finally { await page.close(); }
-    }
-    await browser.close();
+    });
 }
 
 // Lê os valores da página de detalhe:
@@ -374,21 +430,18 @@ function registrarHistorico(imovel, historicoAnterior, data) {
 
 // O CSV da Caixa às vezes omite imóveis que continuam à venda no site (ex: Licitação Aberta reaberta).
 // Antes de marcar como indisponível, confere a página de detalhe.
-async function checkAvailabilityOnSite(imoveis) {
+async function checkAvailabilityOnSite(browser, imoveis) {
     const MODALIDADES = ['Venda Direta Online', 'Venda Online', 'Compra Direta', 'Licitação Aberta', 'Leilão SFI - Edital Único'];
     const today = new Date().toLocaleDateString('pt-BR');
-    const browser = await launchBrowser();
-    const resultados = [];
-    for (let i = 0; i < imoveis.length; i++) {
-        const imovel = imoveis[i];
-        console.log(`[${i + 1}/${imoveis.length}] Verificando no site ID ausente do CSV: ${imovel.id}`);
-        const page = await browser.newPage();
+    const resultados = new Array(imoveis.length);
+    await runPool(browser, imoveis, CONCURRENCY, async (page, imovel, i) => {
         let status = 'unavailable';
         let modalidade = imovel.modalidade;
         let dataFinal = imovel.dataFinal;
         let valores = {};
+        let msg;
         try {
-            const pageText = await loadPage(page, imovel.link, '#dadosImovel');
+            const pageText = await loadPage(page, imovel.link);
             const temDados = await page.evaluate(() => {
                 const el = document.querySelector('#dadosImovel');
                 return !!(el && el.innerText.trim());
@@ -398,25 +451,25 @@ async function checkAvailabilityOnSite(imoveis) {
             if (isBlockedPage(pageText)) {
                 // Bloqueado pelo anti-bot: não dá pra saber, mantém o status anterior
                 status = imovel.status;
-                console.log(`      Bloqueado pelo anti-bot, mantendo status: ${status}`);
-            } else if (temDados && modalidadeSite) {
+                msg = `bloqueado pelo anti-bot, mantendo status: ${status}`;
+            } else if (temDados && modalidadeSite && !UNAVAILABLE_REGEX.test(pageText)) {
                 status = 'active';
                 modalidade = modalidadeSite;
                 dataFinal = extractDataFinal(pageText + ' ' + await page.content()) || dataFinal;
                 valores = extractValores(pageText);
-                console.log(`      Disponível no site (${modalidadeSite}, até ${dataFinal}).`);
+                msg = `disponível no site (${modalidadeSite}, até ${dataFinal}).`;
             } else {
-                console.log('      Não encontrado no site, marcando como indisponível.');
+                msg = 'não encontrado no site, marcando como indisponível.';
             }
         } catch (error) {
             status = imovel.status;
-            console.error(`      Erro ao verificar ${imovel.id}: ${error.message}. Mantendo status: ${status}`);
-        } finally { await page.close(); }
+            msg = `erro ao verificar: ${error.message}. Mantendo status: ${status}`;
+        }
+        console.log(`[${i + 1}/${imoveis.length}] Ausente do CSV ${imovel.id}: ${msg}`);
         const atualizado = { ...imovel, ...valores, status, modalidade, dataFinal, isNew: false };
         if (status === 'active') atualizado.historicoValores = registrarHistorico(atualizado, imovel.historicoValores, today);
-        resultados.push(atualizado);
-    }
-    await browser.close();
+        resultados[i] = atualizado;
+    });
     return resultados;
 }
 
@@ -536,15 +589,19 @@ async function main() {
         const db = loadDatabase();
         const imoveisAtuais = await downloadAndFilterCSV();
         
-        if (imoveisAtuais.length > 0) {
-            await scrapeDetails(imoveisAtuais);
-        }
-
         const idsAtuais = new Set(imoveisAtuais.map(i => i.id));
-        
         // Quem não está no CSV atual é conferido no site antes de virar indisponível
         const ausentesDoCSV = db.filter(item => !idsAtuais.has(item.id));
-        const imoveisAusentes = ausentesDoCSV.length > 0 ? await checkAvailabilityOnSite(ausentesDoCSV) : [];
+
+        // Um único Chrome para as duas etapas, aberto só se houver algo para acessar no site
+        let imoveisAusentes = [];
+        if (imoveisAtuais.some(needsScrape) || ausentesDoCSV.length > 0) {
+            const browser = await launchBrowser();
+            try {
+                await scrapeDetails(browser, imoveisAtuais);
+                if (ausentesDoCSV.length > 0) imoveisAusentes = await checkAvailabilityOnSite(browser, ausentesDoCSV);
+            } finally { await browser.close(); }
+        }
 
         // Junta tudo e ordena por ID ascendente (facilita comparação via git diff)
         const bancoFinal = [...imoveisAtuais, ...imoveisAusentes]
@@ -557,4 +614,6 @@ async function main() {
         console.log(`Done! Database updated. Total: ${bancoFinal.length} (Ativos: ${totalAtivos}, Indisponíveis: ${bancoFinal.length - totalAtivos})`);
     } catch (error) { console.error('Execution failed:', error); }
 }
-main();
+if (require.main === module) main();
+
+module.exports = { launchBrowser, scrapeDetails, checkAvailabilityOnSite };
