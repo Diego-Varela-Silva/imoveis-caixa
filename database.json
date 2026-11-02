@@ -2659,6 +2659,59 @@
     "status": "active"
   },
   {
+    "id": "8787712986263",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "JARDIM MARIA CELINA",
+    "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 1550 APTO. 304 BL 06",
+    "tipo": "Apartamento",
+    "areaTotal": "55.66",
+    "areaPrivativa": "48.96",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 102518.87,
+    "valorAvaliacao": 179884.43,
+    "valorDesconto": 77365.56,
+    "taxaDesconto": "43.01",
+    "descricao": "Apartamento, 55.66 de área total, 48.96 de área privativa, 0.00 de área do terreno, 2 Quartos, 1 Vaga na Garagem, Wc, Sala, Cozinha.",
+    "modalidade": "Venda Online",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712986263",
+    "dataFinal": "N/A",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "edital": "N/A",
+    "averbacaoLeiloes": "Averbado",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771298626321.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787712986263.pdf",
+    "numeroMatricula": "112219",
+    "inscricaoImobiliaria": "5030737400090092",
+    "proprietarios": null,
+    "dataDescoberta": "02/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "02/11/2026",
+        "preco": 102518.87,
+        "valorAvaliacao": 179884.43,
+        "taxaDesconto": "43.01",
+        "modalidade": "Venda Online"
+      }
+    ],
+    "status": "active",
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "geo": {
+      "lat": -23.2625171,
+      "lon": -51.2059272,
+      "precisao": "endereco",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 1550 APTO. 304 BL 06 | JARDIM MARIA CELINA | LONDRINA"
+    }
+  },
+  {
     "id": "8787713008753",
     "uf": "PR",
     "cidade": "LONDRINA",
