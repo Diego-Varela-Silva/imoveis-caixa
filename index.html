@@ -17,22 +17,218 @@
     </style>
 </head>
 <body class="bg-gray-100 min-h-screen p-4 md:p-8">
-    <div class="max-w-7xl mx-auto">
-        <header class="mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="mx-auto">
+        <header class="mb-8 space-y-4">
             <div>
                 <h1 class="text-3xl font-bold text-blue-900">Imóveis Caixa Londrina</h1>
                 <p class="text-gray-600">Imóveis à venda pela CAIXA</p>
             </div>
-            <div class="flex flex-col md:flex-row gap-4 items-end">
-                <div class="w-full">
-                    <nav class="flex space-x-4 mb-4 border-b border-gray-200">
-                        <button id="btn-active" onclick="setView('active')" class="py-2 px-4 text-sm font-medium border-b-2 border-blue-600 text-blue-600">Disponíveis</button>
-                        <button id="btn-unavailable" onclick="setView('unavailable')" class="py-2 px-4 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">Indisponíveis</button>
-                        <button id="btn-favorites" onclick="setView('favorites')" class="py-2 px-4 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">★ Favoritos (<span id="favorites-count">0</span>)</button>
-                        <button id="btn-help" onclick="setView('help')" class="py-2 px-4 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">? Ajuda</button>
-                    </nav>
-                    <div id="filters-panel">
-                    <label class="block text-xs font-bold text-gray-700 uppercase mb-2">Filtrar por Modalidade</label>
+            <nav class="flex space-x-4 border-b border-gray-200">
+                <button id="btn-active" onclick="setView('active')" class="py-2 px-4 text-sm font-medium border-b-2 border-blue-600 text-blue-600">Disponíveis</button>
+                <button id="btn-unavailable" onclick="setView('unavailable')" class="py-2 px-4 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">Indisponíveis</button>
+                <button id="btn-favorites" onclick="setView('favorites')" class="py-2 px-4 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">★ Favoritos (<span id="favorites-count">0</span>)</button>
+                <button id="btn-help" onclick="setView('help')" class="py-2 px-4 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">? Ajuda</button>
+            </nav>
+            <div id="filters-panel">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openFilters()" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-full px-4 py-1.5 text-xs font-bold shadow-sm transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>
+                        Filtros
+                    </button>
+                    <div id="filter-summary" class="flex flex-wrap gap-2">
+                        <!-- Resumo dos filtros ativos, gerado por renderFilterSummary() -->
+                    </div>
+                </div>
+            </div>
+            <div id="results-controls" class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <label for="sort-order" class="text-xs font-bold text-gray-700 uppercase">Ordenar por</label>
+                    <select id="sort-order" class="bg-white border border-gray-300 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm">
+                        <option value="desconto-desc">Maior desconto</option>
+                        <option value="preco-asc">Preço de venda: menor primeiro</option>
+                        <option value="preco-desc">Preço de venda: maior primeiro</option>
+                        <option value="avaliacao-asc">Avaliação: menor primeiro</option>
+                        <option value="avaliacao-desc">Avaliação: maior primeiro</option>
+                        <option value="m2-asc">Preço por m²: menor primeiro</option>
+                        <option value="m2-desc">Preço por m²: maior primeiro</option>
+                        <option value="data-asc">Data final: mais próxima primeiro</option>
+                        <option value="data-desc">Data final: mais distante primeiro</option>
+                    </select>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div id="stats" class="text-sm text-gray-500 whitespace-nowrap">
+                        Carregando...
+                    </div>
+                    <div class="inline-flex rounded-full border border-gray-300 bg-white shadow-sm overflow-hidden text-xs font-semibold">
+                        <button id="btn-mode-list" onclick="setMode('list')" class="px-3 py-1.5">Lista</button>
+                        <button id="btn-mode-map" onclick="setMode('map')" class="px-3 py-1.5 border-l border-gray-300">Mapa</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div id="loading" class="text-center py-20">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-900 mx-auto"></div>
+            <p class="mt-4 text-gray-600">Carregando imóveis do database.json...</p>
+        </div>
+
+
+        <section id="help" class="hidden space-y-6 text-sm text-gray-700">
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+                <h2 class="text-xl font-bold text-blue-900 mb-2">Modalidades de venda</h2>
+                <p>A CAIXA vende imóveis por cinco modalidades. Elas mudam como você compra (disputa ou primeira proposta), quem conduz a venda e quais custos extras existem. Use o filtro de modalidade para ver só as que interessam.</p>
+                <p class="mt-2 text-xs text-gray-500">Resumo para orientação. As regras que valem são as do edital e da página do imóvel no portal da CAIXA, que mudam de imóvel para imóvel.</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5 overflow-x-auto">
+                <h3 class="font-bold text-gray-800 mb-3">Comparação rápida</h3>
+                <table class="w-full text-xs">
+                    <thead>
+                        <tr class="border-b text-[10px] uppercase text-gray-500 text-left">
+                            <th class="py-2 pr-3">Modalidade</th>
+                            <th class="py-2 pr-3">Como vence</th>
+                            <th class="py-2 pr-3">Quando</th>
+                            <th class="py-2 pr-3">Comissão de leiloeiro</th>
+                            <th class="py-2">Imóvel já é da CAIXA?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b"><td class="py-2 pr-3 font-semibold">Venda Online</td><td class="py-2 pr-3">Maior proposta</td><td class="py-2 pr-3">Até a data de encerramento</td><td class="py-2 pr-3">Não</td><td class="py-2">Sim</td></tr>
+                        <tr class="border-b"><td class="py-2 pr-3 font-semibold">Venda Direta Online</td><td class="py-2 pr-3">Primeira proposta válida</td><td class="py-2 pr-3">A qualquer momento</td><td class="py-2 pr-3">Não</td><td class="py-2">Sim</td></tr>
+                        <tr class="border-b"><td class="py-2 pr-3 font-semibold">Compra Direta</td><td class="py-2 pr-3">Primeira proposta válida</td><td class="py-2 pr-3">A qualquer momento</td><td class="py-2 pr-3">Não</td><td class="py-2">Sim</td></tr>
+                        <tr class="border-b"><td class="py-2 pr-3 font-semibold">Licitação Aberta</td><td class="py-2 pr-3">Maior lance no leilão</td><td class="py-2 pr-3">Data e hora marcadas</td><td class="py-2 pr-3">Sim, 5% fora do lance</td><td class="py-2">Sim</td></tr>
+                        <tr><td class="py-2 pr-3 font-semibold">Leilão SFI</td><td class="py-2 pr-3">Maior lance no 1º ou 2º leilão</td><td class="py-2 pr-3">Datas marcadas</td><td class="py-2 pr-3">Sim, normalmente 5%</td><td class="py-2">Ainda não é definitivo: o ex-dono pode quitar a dívida</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+                    <h3 class="font-bold text-blue-900 mb-2">Venda Online</h3>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Disputa pela internet, no próprio portal da CAIXA, sem leiloeiro.</li>
+                        <li>As propostas começam no valor mínimo de venda. Vence a maior proposta quando o prazo acaba.</li>
+                        <li>O prazo é a <strong>Data Final</strong> mostrada no card.</li>
+                        <li>Sem comissão de leiloeiro. Você paga ITBI, escritura e registro.</li>
+                        <li>Se não vender, o imóvel costuma voltar como Venda Direta Online.</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+                    <h3 class="font-bold text-blue-900 mb-2">Venda Direta Online</h3>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Imóvel que já passou por disputa (leilão ou Venda Online) e não foi vendido.</li>
+                        <li>Sem disputa: leva quem registrar primeiro uma proposta válida, pelo valor de venda anunciado.</li>
+                        <li>Quem decide é a velocidade. Imóveis bons saem rápido.</li>
+                        <li>Sem comissão de leiloeiro.</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+                    <h3 class="font-bold text-blue-900 mb-2">Compra Direta</h3>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Funciona como a Venda Direta: sem disputa, pelo preço anunciado, primeira proposta válida.</li>
+                        <li>As formas de pagamento (à vista, FGTS, financiamento) variam por imóvel e aparecem na página do anúncio.</li>
+                        <li>Sem comissão de leiloeiro.</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+                    <h3 class="font-bold text-blue-900 mb-2">Licitação Aberta</h3>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Leilão de imóveis que já são da CAIXA, conduzido por leiloeiro oficial em data e hora marcadas (normalmente online, no site do leiloeiro).</li>
+                        <li>É preciso se cadastrar no site do leiloeiro e no portal da CAIXA antes do leilão.</li>
+                        <li><strong>Comissão de 5% para o leiloeiro, fora do lance</strong>, paga no dia do leilão.</li>
+                        <li>A entrada (no mínimo 5%) vence em 2 dias úteis após a homologação. A escritura deve ser assinada em até 30 dias.</li>
+                        <li>O leiloeiro registra a proposta como 100% à vista. Para usar FGTS ou financiamento, você altera depois, se o anúncio permitir.</li>
+                        <li>Você tem direito a imobiliária credenciada <strong>paga pela CAIXA</strong> para acompanhar a compra.</li>
+                        <li>Desistir custa caro: perde a comissão e paga multa de 5% da proposta.</li>
+                        <li>Se não vender, a CAIXA pode levar o imóvel para Venda Direta.</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm border border-yellow-300 p-5 md:col-span-2">
+                    <h3 class="font-bold text-blue-900 mb-2 flex flex-wrap items-center gap-2">
+                        Leilão SFI - Edital Único
+                        <span class="inline-flex items-center bg-yellow-100 text-yellow-800 border border-yellow-300 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide">⚠ Mais arriscado</span>
+                    </h3>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Leilão de imóvel cujo comprador financiou pela CAIXA e não pagou. É a execução da alienação fiduciária (Lei 9.514/97), feita por leiloeiro.</li>
+                        <li>A lei obriga a fazer dois leilões. No <strong>1º leilão</strong> o lance mínimo é o valor do imóvel. No <strong>2º leilão</strong> pode ser menor, em geral o valor da dívida mais despesas, conforme o edital.</li>
+                        <li><strong>O antigo dono pode quitar a dívida até a data do 2º leilão</strong> e ficar com o imóvel. Nesse caso a venda não acontece.</li>
+                        <li>Costumam estar <strong>ocupados</strong>. A desocupação fica por conta do comprador, normalmente por ação de reintegração de posse.</li>
+                        <li>Comissão de leiloeiro, normalmente 5%. Responsabilidade por IPTU e condomínio conforme o edital do leilão.</li>
+                        <li>Se não vender nos dois leilões, o imóvel fica com a CAIXA e costuma voltar depois em outra modalidade, muitas vezes mais barato.</li>
+                        <li>Por isso este filtro começa desmarcado.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+                <h3 class="font-bold text-gray-800 mb-2">Custos em qualquer modalidade</h3>
+                <ul class="list-disc pl-5 space-y-1">
+                    <li><strong>ITBI</strong> da Prefeitura, pago à vista antes da escritura.</li>
+                    <li><strong>Escritura pública</strong> (Tabelionato de Notas) e <strong>registro</strong> (Cartório de Registro de Imóveis). Com financiamento, o contrato da CAIXA substitui a escritura.</li>
+                    <li><strong>Dívidas de IPTU e condomínio</strong>: a regra está no campo "Avisos" do card e no anúncio. É comum o comprador pagar até 10% do valor de avaliação.</li>
+                    <li><strong>Desocupação e reforma</strong>, se for o caso. O imóvel é vendido no estado em que está.</li>
+                    <li>Antes de qualquer proposta, tire a matrícula atualizada (link "Matrícula" no card) e verifique se o imóvel está ocupado.</li>
+                </ul>
+            </div>
+        </section>
+
+        <div id="error" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-8 text-center">
+            Erro ao carregar os dados. Certifique-se de que o script `index.js` foi executado e gerou o `database.json`.
+        </div>
+
+        <div id="map-wrapper" class="hidden">
+            <div id="map" class="w-full h-[75vh] rounded-lg shadow-md border border-gray-200 z-0"></div>
+            <p id="map-note" class="text-xs text-gray-500 mt-2"></p>
+            <div id="map-missing" class="hidden mt-6">
+                <h3 class="text-sm font-bold text-gray-700 uppercase mb-1">Sem localização no mapa</h3>
+                <p class="text-xs text-gray-500 mb-3">O endereço destes imóveis não existe no OpenStreetMap (geralmente loteamentos novos).</p>
+                <div id="map-missing-list" class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,340px),1fr))] gap-3"></div>
+            </div>
+        </div>
+
+        <div id="container" class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,340px),1fr))] gap-6 hidden">
+            <!-- Cards will be injected here -->
+        </div>
+    </div>
+
+    <!-- Modal para Proprietários e Histórico de Valores -->
+    <div id="modal" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-50">
+        <div onclick="toggleModal()" class="modal-overlay absolute w-full h-full bg-black opacity-50 cursor-pointer"></div>
+        <div id="modal-container" class="modal-container bg-white w-11/12 md:max-w-md mx-auto rounded shadow-lg z-50 overflow-y-auto max-h-[90vh]">
+            <div class="modal-content py-4 text-left px-6">
+                <div class="flex justify-between items-center pb-3 border-b">
+                    <p id="modal-title" class="text-xl font-bold text-blue-900">Proprietários Detectados</p>
+                    <button onclick="toggleModal()" class="modal-close cursor-pointer z-50">
+                        <svg class="fill-current text-black" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
+                            <path d="M14.53 4.53l-1.06-1.06L9 7.94 4.53 3.47 3.47 4.53 7.94 9l-4.47 4.47 1.06 1.06L9 10.06l4.47 4.47 1.06-1.06L10.06 9z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="modal-body" class="my-5 text-sm space-y-4">
+                    <!-- Owner info will be injected here -->
+                </div>
+                <div class="flex justify-end pt-2">
+                    <button onclick="toggleModal()" class="px-4 bg-blue-600 p-3 rounded-lg text-white hover:bg-blue-700 font-bold text-xs">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de filtros: os controles aplicam na hora; a página mostra só o resumo -->
+    <div id="filters-modal" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-50">
+        <div onclick="closeFilters()" class="modal-overlay absolute w-full h-full bg-black opacity-50 cursor-pointer"></div>
+        <div class="modal-container bg-white w-11/12 md:max-w-2xl mx-auto rounded shadow-lg z-50 overflow-y-auto max-h-[90vh]">
+            <div class="modal-content py-4 text-left px-6">
+                <div class="flex justify-between items-center pb-3 border-b">
+                    <p class="text-xl font-bold text-blue-900">Filtros</p>
+                    <button onclick="closeFilters()" aria-label="Fechar" class="modal-close cursor-pointer z-50">
+                        <svg class="fill-current text-black" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
+                            <path d="M14.53 4.53l-1.06-1.06L9 7.94 4.53 3.47 3.47 4.53 7.94 9l-4.47 4.47 1.06 1.06L9 10.06l4.47 4.47 1.06-1.06L10.06 9z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="my-5">
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-2">Modalidade</label>
                     <div id="filter-modality-container" class="flex flex-wrap gap-2">
                         <label class="inline-flex items-center bg-white border border-gray-300 rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer hover:bg-gray-50 transition shadow-sm">
                             <input type="checkbox" value="Venda Online" class="modality-checkbox w-3 h-3 rounded text-blue-600 focus:ring-blue-500 mr-2" checked>
@@ -88,171 +284,10 @@
                         <option value="">Qualquer forma</option>
                         <option value="sim">Aceita FGTS</option>
                     </select>
-                    <label for="sort-order" class="block text-xs font-bold text-gray-700 uppercase mt-4 mb-2">Ordenar por</label>
-                    <select id="sort-order" class="bg-white border border-gray-300 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm">
-                        <option value="desconto-desc">Maior desconto</option>
-                        <option value="preco-asc">Preço de venda: menor primeiro</option>
-                        <option value="preco-desc">Preço de venda: maior primeiro</option>
-                        <option value="avaliacao-asc">Avaliação: menor primeiro</option>
-                        <option value="avaliacao-desc">Avaliação: maior primeiro</option>
-                        <option value="m2-asc">Preço por m²: menor primeiro</option>
-                        <option value="m2-desc">Preço por m²: maior primeiro</option>
-                        <option value="data-asc">Data final: mais próxima primeiro</option>
-                        <option value="data-desc">Data final: mais distante primeiro</option>
-                    </select>
-                    </div>
                 </div>
-                <div id="results-controls" class="flex flex-col items-end gap-2 pb-2">
-                    <div class="inline-flex rounded-full border border-gray-300 bg-white shadow-sm overflow-hidden text-xs font-semibold">
-                        <button id="btn-mode-list" onclick="setMode('list')" class="px-3 py-1.5">Lista</button>
-                        <button id="btn-mode-map" onclick="setMode('map')" class="px-3 py-1.5 border-l border-gray-300">Mapa</button>
-                    </div>
-                    <div id="stats" class="text-right text-sm text-gray-500 whitespace-nowrap">
-                        Carregando...
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <div id="loading" class="text-center py-20">
-            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-900 mx-auto"></div>
-            <p class="mt-4 text-gray-600">Carregando imóveis do database.json...</p>
-        </div>
-
-
-        <section id="help" class="hidden space-y-6 text-sm text-gray-700">
-            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
-                <h2 class="text-xl font-bold text-blue-900 mb-2">Modalidades de venda</h2>
-                <p>A CAIXA vende imóveis por cinco modalidades. Elas mudam como você compra (disputa ou primeira proposta), quem conduz a venda e quais custos extras existem. Use o filtro de modalidade para ver só as que interessam.</p>
-                <p class="mt-2 text-xs text-gray-500">Resumo para orientação. As regras que valem são as do edital e da página do imóvel no portal da CAIXA, que mudam de imóvel para imóvel.</p>
-            </div>
-
-            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5 overflow-x-auto">
-                <h3 class="font-bold text-gray-800 mb-3">Comparação rápida</h3>
-                <table class="w-full text-xs">
-                    <thead>
-                        <tr class="border-b text-[10px] uppercase text-gray-500 text-left">
-                            <th class="py-2 pr-3">Modalidade</th>
-                            <th class="py-2 pr-3">Como vence</th>
-                            <th class="py-2 pr-3">Quando</th>
-                            <th class="py-2 pr-3">Comissão de leiloeiro</th>
-                            <th class="py-2">Imóvel já é da CAIXA?</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr class="border-b"><td class="py-2 pr-3 font-semibold">Venda Online</td><td class="py-2 pr-3">Maior proposta</td><td class="py-2 pr-3">Até a data de encerramento</td><td class="py-2 pr-3">Não</td><td class="py-2">Sim</td></tr>
-                        <tr class="border-b"><td class="py-2 pr-3 font-semibold">Venda Direta Online</td><td class="py-2 pr-3">Primeira proposta válida</td><td class="py-2 pr-3">A qualquer momento</td><td class="py-2 pr-3">Não</td><td class="py-2">Sim</td></tr>
-                        <tr class="border-b"><td class="py-2 pr-3 font-semibold">Compra Direta</td><td class="py-2 pr-3">Primeira proposta válida</td><td class="py-2 pr-3">A qualquer momento</td><td class="py-2 pr-3">Não</td><td class="py-2">Sim</td></tr>
-                        <tr class="border-b"><td class="py-2 pr-3 font-semibold">Licitação Aberta</td><td class="py-2 pr-3">Maior lance no leilão</td><td class="py-2 pr-3">Data e hora marcadas</td><td class="py-2 pr-3">Sim, 5% fora do lance</td><td class="py-2">Sim</td></tr>
-                        <tr><td class="py-2 pr-3 font-semibold">Leilão SFI</td><td class="py-2 pr-3">Maior lance no 1º ou 2º leilão</td><td class="py-2 pr-3">Datas marcadas</td><td class="py-2 pr-3">Sim, normalmente 5%</td><td class="py-2">Ainda não é definitivo: o ex-dono pode quitar a dívida</td></tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
-                    <h3 class="font-bold text-blue-900 mb-2">Venda Online</h3>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li>Disputa pela internet, no próprio portal da CAIXA, sem leiloeiro.</li>
-                        <li>As propostas começam no valor mínimo de venda. Vence a maior proposta quando o prazo acaba.</li>
-                        <li>O prazo é a <strong>Data Final</strong> mostrada no card.</li>
-                        <li>Sem comissão de leiloeiro. Você paga ITBI, escritura e registro.</li>
-                        <li>Se não vender, o imóvel costuma voltar como Venda Direta Online.</li>
-                    </ul>
-                </div>
-                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
-                    <h3 class="font-bold text-blue-900 mb-2">Venda Direta Online</h3>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li>Imóvel que já passou por disputa (leilão ou Venda Online) e não foi vendido.</li>
-                        <li>Sem disputa: leva quem registrar primeiro uma proposta válida, pelo valor de venda anunciado.</li>
-                        <li>Quem decide é a velocidade. Imóveis bons saem rápido.</li>
-                        <li>Sem comissão de leiloeiro.</li>
-                    </ul>
-                </div>
-                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
-                    <h3 class="font-bold text-blue-900 mb-2">Compra Direta</h3>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li>Funciona como a Venda Direta: sem disputa, pelo preço anunciado, primeira proposta válida.</li>
-                        <li>As formas de pagamento (à vista, FGTS, financiamento) variam por imóvel e aparecem na página do anúncio.</li>
-                        <li>Sem comissão de leiloeiro.</li>
-                    </ul>
-                </div>
-                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
-                    <h3 class="font-bold text-blue-900 mb-2">Licitação Aberta</h3>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li>Leilão de imóveis que já são da CAIXA, conduzido por leiloeiro oficial em data e hora marcadas (normalmente online, no site do leiloeiro).</li>
-                        <li>É preciso se cadastrar no site do leiloeiro e no portal da CAIXA antes do leilão.</li>
-                        <li><strong>Comissão de 5% para o leiloeiro, fora do lance</strong>, paga no dia do leilão.</li>
-                        <li>A entrada (no mínimo 5%) vence em 2 dias úteis após a homologação. A escritura deve ser assinada em até 30 dias.</li>
-                        <li>O leiloeiro registra a proposta como 100% à vista. Para usar FGTS ou financiamento, você altera depois, se o anúncio permitir.</li>
-                        <li>Você tem direito a imobiliária credenciada <strong>paga pela CAIXA</strong> para acompanhar a compra.</li>
-                        <li>Desistir custa caro: perde a comissão e paga multa de 5% da proposta.</li>
-                        <li>Se não vender, a CAIXA pode levar o imóvel para Venda Direta.</li>
-                    </ul>
-                </div>
-                <div class="bg-white rounded-lg shadow-sm border border-yellow-300 p-5 md:col-span-2">
-                    <h3 class="font-bold text-blue-900 mb-2">Leilão SFI - Edital Único</h3>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li>Leilão de imóvel cujo comprador financiou pela CAIXA e não pagou. É a execução da alienação fiduciária (Lei 9.514/97), feita por leiloeiro.</li>
-                        <li>A lei obriga a fazer dois leilões. No <strong>1º leilão</strong> o lance mínimo é o valor do imóvel. No <strong>2º leilão</strong> pode ser menor, em geral o valor da dívida mais despesas, conforme o edital.</li>
-                        <li><strong>O antigo dono pode quitar a dívida até a data do 2º leilão</strong> e ficar com o imóvel. Nesse caso a venda não acontece.</li>
-                        <li>Costumam estar <strong>ocupados</strong>. A desocupação fica por conta do comprador, normalmente por ação de reintegração de posse.</li>
-                        <li>Comissão de leiloeiro, normalmente 5%. Responsabilidade por IPTU e condomínio conforme o edital do leilão.</li>
-                        <li>Se não vender nos dois leilões, o imóvel fica com a CAIXA e costuma voltar depois em outra modalidade, muitas vezes mais barato.</li>
-                        <li>Por isso este filtro começa desmarcado.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
-                <h3 class="font-bold text-gray-800 mb-2">Custos em qualquer modalidade</h3>
-                <ul class="list-disc pl-5 space-y-1">
-                    <li><strong>ITBI</strong> da Prefeitura, pago à vista antes da escritura.</li>
-                    <li><strong>Escritura pública</strong> (Tabelionato de Notas) e <strong>registro</strong> (Cartório de Registro de Imóveis). Com financiamento, o contrato da CAIXA substitui a escritura.</li>
-                    <li><strong>Dívidas de IPTU e condomínio</strong>: a regra está no campo "Avisos" do card e no anúncio. É comum o comprador pagar até 10% do valor de avaliação.</li>
-                    <li><strong>Desocupação e reforma</strong>, se for o caso. O imóvel é vendido no estado em que está.</li>
-                    <li>Antes de qualquer proposta, tire a matrícula atualizada (link "Matrícula" no card) e verifique se o imóvel está ocupado.</li>
-                </ul>
-            </div>
-        </section>
-
-        <div id="error" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-8 text-center">
-            Erro ao carregar os dados. Certifique-se de que o script `index.js` foi executado e gerou o `database.json`.
-        </div>
-
-        <div id="map-wrapper" class="hidden">
-            <div id="map" class="w-full h-[75vh] rounded-lg shadow-md border border-gray-200 z-0"></div>
-            <p id="map-note" class="text-xs text-gray-500 mt-2"></p>
-            <div id="map-missing" class="hidden mt-6">
-                <h3 class="text-sm font-bold text-gray-700 uppercase mb-1">Sem localização no mapa</h3>
-                <p class="text-xs text-gray-500 mb-3">O endereço destes imóveis não existe no OpenStreetMap (geralmente loteamentos novos).</p>
-                <div id="map-missing-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-            </div>
-        </div>
-
-        <div id="container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
-            <!-- Cards will be injected here -->
-        </div>
-    </div>
-
-    <!-- Modal para Proprietários e Histórico de Valores -->
-    <div id="modal" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-50">
-        <div onclick="toggleModal()" class="modal-overlay absolute w-full h-full bg-black opacity-50 cursor-pointer"></div>
-        <div id="modal-container" class="modal-container bg-white w-11/12 md:max-w-md mx-auto rounded shadow-lg z-50 overflow-y-auto max-h-[90vh]">
-            <div class="modal-content py-4 text-left px-6">
-                <div class="flex justify-between items-center pb-3 border-b">
-                    <p id="modal-title" class="text-xl font-bold text-blue-900">Proprietários Detectados</p>
-                    <button onclick="toggleModal()" class="modal-close cursor-pointer z-50">
-                        <svg class="fill-current text-black" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
-                            <path d="M14.53 4.53l-1.06-1.06L9 7.94 4.53 3.47 3.47 4.53 7.94 9l-4.47 4.47 1.06 1.06L9 10.06l4.47 4.47 1.06-1.06L10.06 9z"></path>
-                        </svg>
-                    </button>
-                </div>
-                <div id="modal-body" class="my-5 text-sm space-y-4">
-                    <!-- Owner info will be injected here -->
-                </div>
-                <div class="flex justify-end pt-2">
-                    <button onclick="toggleModal()" class="px-4 bg-blue-600 p-3 rounded-lg text-white hover:bg-blue-700 font-bold text-xs">Fechar</button>
+                <div class="flex justify-between items-center pt-3 border-t">
+                    <button onclick="resetFilters()" class="text-xs font-semibold text-gray-600 hover:text-gray-900 hover:underline">Limpar filtros</button>
+                    <button onclick="closeFilters()" class="px-4 bg-blue-600 p-3 rounded-lg text-white hover:bg-blue-700 font-bold text-xs">Ver <span id="filters-result-count">0</span> imóveis</button>
                 </div>
             </div>
         </div>
@@ -482,9 +517,83 @@
             });
             sortImoveis(filtered, document.getElementById('sort-order').value);
             lastFiltered = filtered;
+            renderFilterSummary(filtered.length);
             renderImoveis(filtered);
             renderMap(filtered);
             applyMode();
+        }
+
+        function setFiltersModalOpen(open) {
+            const modal = document.getElementById('filters-modal');
+            modal.classList.toggle('opacity-0', !open);
+            modal.classList.toggle('pointer-events-none', !open);
+            document.body.classList.toggle('modal-active', open);
+        }
+        const openFilters = () => setFiltersModalOpen(true);
+        const closeFilters = () => setFiltersModalOpen(false);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !document.getElementById('filters-modal').classList.contains('opacity-0')) closeFilters();
+        });
+
+        // Volta ao padrão da página: modalidades marcadas no HTML, todos os tipos, preço/pagamento padrão
+        function resetFilters() {
+            document.querySelectorAll('.modality-checkbox').forEach(cb => { cb.checked = cb.defaultChecked; });
+            document.querySelectorAll('.type-checkbox').forEach(cb => { cb.checked = true; });
+            [['filter-min-price', MIN_PRICE_KEY], ['filter-max-price', MAX_PRICE_KEY], ['filter-fgts', FGTS_KEY]].forEach(([selectId, key]) => {
+                const select = document.getElementById(selectId);
+                select.selectedIndex = Math.max(0, Array.from(select.options).findIndex(o => o.defaultSelected));
+                try { localStorage.removeItem(key); } catch (err) {}
+            });
+            try { localStorage.removeItem(HIDDEN_TYPES_KEY); } catch (err) {}
+            updateFilters();
+        }
+
+        // Resume uma lista de opções marcadas: "Todos", a lista (até 3) ou "N de M"
+        function summarizeChecked(checkboxes, labelOf, { all, none, plural }) {
+            const checked = checkboxes.filter(cb => cb.checked).map(labelOf);
+            const full = checked.join(', ');
+            if (checked.length === checkboxes.length) return { text: all, full: '' };
+            if (checked.length === 0) return { text: none, full: '', warn: true };
+            if (checked.length <= 3) return { text: full, full };
+            return { text: `${checked.length} de ${checkboxes.length} ${plural}`, full };
+        }
+
+        function renderFilterSummary(count) {
+            const fmtMil = (v) => `R$ ${new Intl.NumberFormat('pt-BR').format(v / 1000)} mil`;
+            const min = parseFloat(document.getElementById('filter-min-price').value);
+            const max = parseFloat(document.getElementById('filter-max-price').value);
+            const preco = !isNaN(min) && !isNaN(max) ? `${fmtMil(min)} a ${fmtMil(max)}`
+                : !isNaN(max) ? `Até ${fmtMil(max)}`
+                : !isNaN(min) ? `A partir de ${fmtMil(min)}`
+                : 'Qualquer valor';
+
+            const modalidades = summarizeChecked(
+                Array.from(document.querySelectorAll('.modality-checkbox')),
+                cb => cb.parentElement.textContent.trim(),
+                // Nenhuma modalidade marcada não filtra nada (ver updateFilters)
+                { all: 'Todas as modalidades', none: 'Todas as modalidades', plural: 'modalidades' });
+            delete modalidades.warn;
+            const tipos = summarizeChecked(
+                Array.from(document.querySelectorAll('.type-checkbox')),
+                cb => cb.value,
+                { all: 'Todos os tipos', none: 'Nenhum tipo', plural: 'tipos' });
+
+            const chips = [
+                { label: 'Modalidade', ...modalidades },
+                { label: 'Tipo', ...tipos },
+                { label: 'Valor', text: preco },
+            ];
+            if (document.getElementById('filter-fgts').value === 'sim') chips.push({ label: 'Pagamento', text: 'Aceita FGTS' });
+
+            document.getElementById('filter-summary').innerHTML = chips.map(c => `
+                <button onclick="openFilters()" title="${escapeHtml(c.full || c.text)}"
+                    class="inline-flex items-center border rounded-full px-3 py-1.5 text-xs shadow-sm transition max-w-full ${c.warn ? 'bg-red-50 border-red-300 text-red-700 hover:bg-red-100' : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'}">
+                    <span class="text-gray-400 mr-1">${escapeHtml(c.label)}:</span>
+                    <span class="font-semibold truncate">${escapeHtml(c.text)}</span>
+                </button>
+            `).join('');
+            document.getElementById('filters-result-count').innerText = count;
         }
 
         function setMode(mode) {
