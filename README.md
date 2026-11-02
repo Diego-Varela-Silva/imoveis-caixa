@@ -52,6 +52,10 @@ Por padrão o robô abre 3 abas do Chrome em paralelo. Para mudar a quantidade (
 ```bash
 node index.js --concurrency=1
 ```
+A janela do Chrome fica minimizada durante a execução e só aparece se o anti-bot da Caixa pedir uma verificação (resolva o desafio e ela volta a minimizar). Para manter a janela sempre visível:
+```bash
+node index.js --show-browser
+```
 *As páginas dos imóveis levam menos de 1 segundo cada; o que mais demora é a leitura dos PDFs (OCR).*
 
 ### 2. Visualizar no Navegador

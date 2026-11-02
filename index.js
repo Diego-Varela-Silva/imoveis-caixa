@@ -19,6 +19,8 @@ const MODALIDADES_SEM_DATA_FINAL = ['Venda Online', 'Venda Direta Online'];
 const semDataFinal = (modalidade) => MODALIDADES_SEM_DATA_FINAL.includes((modalidade || '').trim());
 const SKIP_OCR = process.argv.includes('--skip-ocr');
 const GEOCODE_ONLY = process.argv.includes('--geocode-only');
+// Por padrão a janela do Chrome fica minimizada e só aparece quando o anti-bot pede verificação
+const SHOW_BROWSER = process.argv.includes('--show-browser');
 const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
 // A política do Nominatim exige um User-Agent identificável e no máximo 1 requisição por segundo
 const NOMINATIM_HEADERS = { 'User-Agent': 'imoveis-caixa-londrina/1.0 (uso pessoal)' };
@@ -187,21 +189,37 @@ async function downloadAndFilterCSV() {
     });
 }
 
-// Página de bloqueio do anti-bot (Radware) da Caixa
+// Página de bloqueio/desafio do anti-bot (Radware) da Caixa
+const BLOCKED_REGEX = /comportamento malicioso|Bot Manager|CAPTCHA|verificação de segurança|não é robô/i;
 function isBlockedPage(pageText) {
-    return /comportamento malicioso|Bot Manager|CAPTCHA/i.test(pageText);
+    return BLOCKED_REGEX.test(pageText);
 }
 
-// Usa o Chrome instalado, visível, com um perfil próprio que guarda os cookies entre execuções.
-// Assim o anti-bot da Caixa trata o acesso como um navegador normal.
-function launchBrowser() {
+// Minimiza ou restaura a janela do Chrome que contém a aba (windowState: 'minimized' | 'normal')
+async function setWindowState(page, windowState) {
+    if (SHOW_BROWSER) return;
+    const session = await page.createCDPSession();
+    try {
+        const { windowId } = await session.send('Browser.getWindowForTarget');
+        await session.send('Browser.setWindowBounds', { windowId, bounds: { windowState } });
+    } catch { /* a janela pode ter sido fechada; não é crítico */ }
+    finally { await session.detach().catch(() => {}); }
+}
+
+// Usa o Chrome instalado (não headless) com um perfil próprio que guarda os cookies entre execuções.
+// Assim o anti-bot da Caixa trata o acesso como um navegador normal. A janela começa minimizada
+// (--show-browser deixa visível) e é restaurada quando aparece um desafio para o usuário resolver.
+async function launchBrowser() {
     const chromePath = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-    return puppeteer.launch({
+    const browser = await puppeteer.launch({
         headless: false,
         defaultViewport: null,
         executablePath: fs.existsSync(chromePath) ? chromePath : undefined,
         userDataDir: path.join(__dirname, '.chrome-profile'),
     });
+    const [firstPage] = await browser.pages();
+    if (firstPage) await setWindowState(firstPage, 'minimized');
+    return browser;
 }
 
 // Abre uma aba que não baixa imagens, fontes nem mídia. A URL da foto continua no HTML (atributo src),
@@ -242,12 +260,13 @@ let lastUnblockAt = 0;
 async function waitPageReady(page, timeoutMs, readySelector = '#dadosImovel') {
     const deadline = Date.now() + timeoutMs;
     while (Date.now() < deadline) {
-        const ready = await page.evaluate((sel) => {
+        const ready = await page.evaluate((sel, blockedSource) => {
+            const blockedSrc = new RegExp(blockedSource, 'i');
             const dados = document.querySelector(sel);
             const text = document.body ? document.body.innerText : '';
             return !!(dados && dados.innerText.trim())
-                || /comportamento malicioso|Bot Manager|CAPTCHA|não está mais disponível para venda/i.test(text);
-        }, readySelector).catch(() => false); // a página pode estar navegando (ex: redirect do anti-bot)
+                || blockedSrc.test(text) || /não está mais disponível para venda/i.test(text);
+        }, readySelector, BLOCKED_REGEX.source).catch(() => false); // a página pode estar navegando (ex: redirect do anti-bot)
         if (ready) return;
         await new Promise(r => setTimeout(r, 250));
     }
@@ -265,6 +284,8 @@ async function loadPage(page, url, readySelector = '#dadosImovel') {
 
     if (isBlockedPage(pageText)) {
         console.log('      Bloqueado pelo anti-bot. Resolva o desafio na janela do Chrome (aguardando até 5 min)...');
+        await setWindowState(page, 'normal');
+        await page.bringToFront().catch(() => {});
         const blockedAt = Date.now();
         const deadline = blockedAt + BLOCK_WAIT_MS;
         while (isBlockedPage(pageText) && Date.now() < deadline) {
@@ -275,6 +296,7 @@ async function loadPage(page, url, readySelector = '#dadosImovel') {
         }
         if (!isBlockedPage(pageText)) {
             lastUnblockAt = Date.now();
+            await setWindowState(page, 'minimized');
             // Depois do desafio a Caixa pode não voltar para o imóvel; recarrega para garantir
             if (!page.url().includes(new URL(url).pathname)) pageText = await goto();
             else {
