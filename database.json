@@ -334,6 +334,63 @@
     "status": "active"
   },
   {
+    "id": "8444425187862",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "NOVA OLINDA",
+    "endereco": "AVENIDA CLARICE DE LIMA CASTRO, N. 255, Apto 22, 2º PV BL 13 TP A LT 2 QD 1",
+    "tipo": "Apartamento",
+    "areaTotal": "51.23",
+    "areaPrivativa": "45.25",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "0",
+    "preco": 169230.57,
+    "valorAvaliacao": 169230.57,
+    "valorDesconto": 0,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 51.23 de área total, 45.25 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8444425187862",
+    "dataFinal": "12/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8444425187862#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F844442518786221.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8444425187862.pdf",
+    "numeroMatricula": "70026",
+    "inscricaoImobiliaria": "5030579202630198",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.2765822,
+      "lon": -51.1899297,
+      "precisao": "endereco",
+      "endereco": "AVENIDA CLARICE DE LIMA CASTRO, N. 255, Apto 22, 2º PV BL 13 TP A LT 2 QD 1 | NOVA OLINDA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "12/01/2027 10:00:00",
+    "dataLeilao2": "18/01/2027 10:00:00",
+    "valorMinimoLeilao1": 169230.57,
+    "valorMinimoLeilao2": 101538.34,
+    "dataDescoberta": "06/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "06/11/2026",
+        "preco": 169230.57,
+        "valorAvaliacao": 169230.57,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
     "id": "8444426118562",
     "uf": "PR",
     "cidade": "LONDRINA",
@@ -401,10 +458,10 @@
     "areaTerreno": "126.15",
     "quartos": "2",
     "garagem": "1",
-    "preco": 110788.99,
+    "preco": 107948.25,
     "valorAvaliacao": 188000,
-    "valorDesconto": 77211.01,
-    "taxaDesconto": "41.07",
+    "valorDesconto": 80051.75,
+    "taxaDesconto": "42.59",
     "descricao": "Casa, 54.70 de área total, 54.70 de área privativa, 126.15 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8444427548668",
@@ -426,7 +483,8 @@
     },
     "formasPagamento": [
       "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
+      "Permite utilização de FGTS. Consulte condições e enquadramento.",
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "31/10/2026",
@@ -437,6 +495,20 @@
         "preco": 110788.99,
         "valorAvaliacao": 188000,
         "taxaDesconto": "41.07",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "04/11/2026",
+        "preco": 110788.99,
+        "valorAvaliacao": 188000,
+        "taxaDesconto": "41.07",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "06/11/2026",
+        "preco": 107948.25,
+        "valorAvaliacao": 188000,
+        "taxaDesconto": "42.59",
         "modalidade": "Venda Online"
       }
     ],
@@ -567,7 +639,7 @@
     "valorDesconto": 67221.89,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 76.73 de área total, 45.43 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8555521292444",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -640,6 +712,13 @@
         "valorAvaliacao": 165000,
         "taxaDesconto": "40.75",
         "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "04/11/2026",
+        "preco": 97778.11,
+        "valorAvaliacao": 165000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Online"
       }
     ],
     "status": "active"
@@ -919,7 +998,7 @@
         "modalidade": "Venda Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787702082353",
@@ -990,7 +1069,7 @@
     "valorDesconto": 73332.97,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 60.01 de área total, 46.38 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787702327356",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -1022,6 +1101,13 @@
         "valorAvaliacao": 180000,
         "taxaDesconto": "40.75",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "04/11/2026",
+        "preco": 106667.03,
+        "valorAvaliacao": 180000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -1244,6 +1330,63 @@
     }
   },
   {
+    "id": "8787704736105",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "JARDIM MARIA LUIZA",
+    "endereco": "RUA ELPIDIO IGNACIO SIMOES, N. 277, Apto 102, 1º PV BL 01 VG 05 LT 01 25 QD 19",
+    "tipo": "Apartamento",
+    "areaTotal": "77.54",
+    "areaPrivativa": "41.14",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 196000,
+    "valorAvaliacao": 196000,
+    "valorDesconto": 0,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 77.54 de área total, 41.14 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787704736105",
+    "dataFinal": "12/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787704736105#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878770473610521.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787704736105.pdf",
+    "numeroMatricula": "102485",
+    "inscricaoImobiliaria": "5030713303390002",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.2734358,
+      "lon": -51.1868185,
+      "precisao": "cep",
+      "cep": "86080-540",
+      "endereco": "RUA ELPIDIO IGNACIO SIMOES, N. 277, Apto 102, 1º PV BL 01 VG 05 LT 01 25 QD 19 | JARDIM MARIA LUIZA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Exclusivamente à vista (somente recursos próprios)."
+    ],
+    "aceitaFGTS": false,
+    "dataLeilao1": "12/01/2027 10:00:00",
+    "dataLeilao2": "18/01/2027 10:00:00",
+    "valorMinimoLeilao1": 196000,
+    "valorMinimoLeilao2": 117600,
+    "dataDescoberta": "06/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "06/11/2026",
+        "preco": 196000,
+        "valorAvaliacao": 196000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
     "id": "8787704965554",
     "uf": "PR",
     "cidade": "LONDRINA",
@@ -1290,6 +1433,59 @@
       "precisao": "endereco",
       "endereco": "RUA OLYMPIO THEODORO, N. 1055, Apto 304, BLOCO 07 PAVIMENTO 3 | COLINAS | LONDRINA"
     }
+  },
+  {
+    "id": "8787705622251",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "CONJUNTO HABITACIONAL DOUTOR FARID LIBOS",
+    "endereco": "AVENIDA PREFEITO MILTON RIBEIRO MENEZES, N. 635, Apto 404, TORRE 05",
+    "tipo": "Apartamento",
+    "areaTotal": "52.75",
+    "areaPrivativa": "43.13",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "0",
+    "preco": 112420.91,
+    "valorAvaliacao": 186000,
+    "valorDesconto": 73579.09,
+    "taxaDesconto": "39.56",
+    "descricao": "Apartamento, 52.75 de área total, 43.13 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha.",
+    "modalidade": "Venda Online",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787705622251",
+    "dataFinal": "N/A",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "edital": "N/A",
+    "averbacaoLeiloes": "Averbado",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878770562225121.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787705622251.pdf",
+    "numeroMatricula": "105965",
+    "inscricaoImobiliaria": "7020890508610284",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.2813397,
+      "lon": -51.1450153,
+      "precisao": "endereco",
+      "endereco": "AVENIDA PREFEITO MILTON RIBEIRO MENEZES, N. 635, Apto 404, TORRE 05 | CONJUNTO HABITACIONAL DOUTOR FARID LIBOS | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataDescoberta": "04/11/2026",
+    "isNew": false,
+    "historicoValores": [
+      {
+        "data": "04/11/2026",
+        "preco": 112420.91,
+        "valorAvaliacao": 186000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Online"
+      }
+    ],
+    "status": "active"
   },
   {
     "id": "8787705699580",
@@ -1545,7 +1741,7 @@
         "modalidade": "Venda Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787708468490",
@@ -1749,6 +1945,63 @@
     }
   },
   {
+    "id": "8787709512485",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "JARDIM MARIA CELINA",
+    "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1450, Apto 33, TP 2 3º PV BL 10 VG 163 LT 4 QD 1",
+    "tipo": "Apartamento",
+    "areaTotal": "85.13",
+    "areaPrivativa": "48.96",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 150000,
+    "valorAvaliacao": 150000,
+    "valorDesconto": 0,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 85.13 de área total, 48.96 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709512485",
+    "dataFinal": "12/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709512485#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878770951248521.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787709512485.pdf",
+    "numeroMatricula": "109840",
+    "inscricaoImobiliaria": "5030737400080155",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.2625207,
+      "lon": -51.2052597,
+      "precisao": "endereco",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1450, Apto 33, TP 2 3º PV BL 10 VG 163 LT 4 QD 1 | JARDIM MARIA CELINA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "12/01/2027 10:00:00",
+    "dataLeilao2": "18/01/2027 10:00:00",
+    "valorMinimoLeilao1": 150000,
+    "valorMinimoLeilao2": 141999.13,
+    "dataDescoberta": "06/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "06/11/2026",
+        "preco": 150000,
+        "valorAvaliacao": 150000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
     "id": "8787709517843",
     "uf": "PR",
     "cidade": "LONDRINA",
@@ -1873,7 +2126,7 @@
     "valorDesconto": 69258.92,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 0.00 de área total, 40.82 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710171122",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -1905,6 +2158,13 @@
         "valorAvaliacao": 170000,
         "taxaDesconto": "40.75",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "06/11/2026",
+        "preco": 100741.08,
+        "valorAvaliacao": 170000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -2024,7 +2284,7 @@
     "uf": "PR",
     "cidade": "LONDRINA",
     "bairro": "JARDIM MARIA CELINA",
-    "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 955 APTO. 103 BL 09",
+    "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 103, BL 09",
     "tipo": "Apartamento",
     "areaTotal": "90.58",
     "areaPrivativa": "47.71",
@@ -2035,8 +2295,8 @@
     "valorAvaliacao": 185000,
     "valorDesconto": 73183.5,
     "taxaDesconto": "39.56",
-    "descricao": "Apartamento, 90.58 de área total, 47.71 de área privativa, 0.00 de área do terreno, 2 Quartos, 1 Vaga na Garagem, Wc, Sala, Cozinha.",
-    "modalidade": "Venda Online",
+    "descricao": "Apartamento, 90.58 de área total, 47.71 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710704210",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -2048,6 +2308,17 @@
     "numeroMatricula": "114180",
     "inscricaoImobiliaria": "05030674408610227",
     "proprietarios": null,
+    "geo": {
+      "lat": -23.2630432,
+      "lon": -51.1999746,
+      "precisao": "endereco",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 103, BL 09 | JARDIM MARIA CELINA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
     "dataDescoberta": "01/11/2026",
     "isNew": false,
     "historicoValores": [
@@ -2057,27 +2328,23 @@
         "valorAvaliacao": 185000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "06/11/2026",
+        "preco": 111816.5,
+        "valorAvaliacao": 185000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active",
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
-    "geo": {
-      "lat": -23.2630432,
-      "lon": -51.1999746,
-      "precisao": "endereco",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 955 APTO. 103 BL 09 | JARDIM MARIA CELINA | LONDRINA"
-    }
+    "status": "active"
   },
   {
     "id": "8787710707197",
     "uf": "PR",
     "cidade": "LONDRINA",
     "bairro": "JARDIM MARIA CELINA",
-    "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 955 APTO. 204 BL 08",
+    "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 204, BL 08",
     "tipo": "Apartamento",
     "areaTotal": "90.14",
     "areaPrivativa": "47.44",
@@ -2087,9 +2354,9 @@
     "preco": 111816.49,
     "valorAvaliacao": 200000,
     "valorDesconto": 88183.51,
-    "taxaDesconto": "44.09",
-    "descricao": "Apartamento, 90.14 de área total, 47.44 de área privativa, 0.00 de área do terreno, 2 Quartos, 1 Vaga na Garagem, Área de Serviço, Wc, Sala, Cozinha.",
-    "modalidade": "Venda Online",
+    "taxaDesconto": "44.10",
+    "descricao": "Apartamento, 90.14 de área total, 47.44 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710707197",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -2101,6 +2368,16 @@
     "numeroMatricula": "114157",
     "inscricaoImobiliaria": "50306744088610204",
     "proprietarios": null,
+    "geo": {
+      "lat": -23.2630432,
+      "lon": -51.1999746,
+      "precisao": "endereco",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 204, BL 08 | JARDIM MARIA CELINA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Exclusivamente à vista (somente recursos próprios)."
+    ],
+    "aceitaFGTS": false,
     "dataDescoberta": "01/11/2026",
     "isNew": false,
     "historicoValores": [
@@ -2110,26 +2387,23 @@
         "valorAvaliacao": 200000,
         "taxaDesconto": "44.09",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "06/11/2026",
+        "preco": 111816.49,
+        "valorAvaliacao": 200000,
+        "taxaDesconto": "44.10",
+        "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active",
-    "formasPagamento": [
-      "Exclusivamente à vista (somente recursos próprios)."
-    ],
-    "aceitaFGTS": false,
-    "geo": {
-      "lat": -23.2630432,
-      "lon": -51.1999746,
-      "precisao": "endereco",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 955 APTO. 204 BL 08 | JARDIM MARIA CELINA | LONDRINA"
-    }
+    "status": "active"
   },
   {
     "id": "8787710859876",
     "uf": "PR",
     "cidade": "LONDRINA",
     "bairro": "JARDIM MARIA CELINA",
-    "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 955 APTO. 402 BL 10, VAGA 365, VG 365",
+    "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 402, BL 10, VAGA 365",
     "tipo": "Apartamento",
     "areaTotal": "90.58",
     "areaPrivativa": "47.71",
@@ -2140,8 +2414,8 @@
     "valorAvaliacao": 200000,
     "valorDesconto": 79117.3,
     "taxaDesconto": "39.56",
-    "descricao": "Apartamento, 90.58 de área total, 47.71 de área privativa, 0.00 de área do terreno, 2 Quartos, 1 Vaga na Garagem, Wc, Sala, Cozinha.",
-    "modalidade": "Venda Online",
+    "descricao": "Apartamento, 90.58 de área total, 47.71 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710859876",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -2153,6 +2427,17 @@
     "numeroMatricula": "114219",
     "inscricaoImobiliaria": "05030674408610266",
     "proprietarios": null,
+    "geo": {
+      "lat": -23.2630432,
+      "lon": -51.1999746,
+      "precisao": "endereco",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 402, BL 10, VAGA 365 | JARDIM MARIA CELINA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
     "dataDescoberta": "01/11/2026",
     "isNew": false,
     "historicoValores": [
@@ -2162,20 +2447,16 @@
         "valorAvaliacao": 200000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "06/11/2026",
+        "preco": 120882.7,
+        "valorAvaliacao": 200000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active",
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
-    "geo": {
-      "lat": -23.2630432,
-      "lon": -51.1999746,
-      "precisao": "endereco",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 955 APTO. 402 BL 10, VAGA 365, VG 365 | JARDIM MARIA CELINA | LONDRINA"
-    }
+    "status": "active"
   },
   {
     "id": "8787711082840",
@@ -2338,7 +2619,7 @@
     "uf": "PR",
     "cidade": "LONDRINA",
     "bairro": "JARDIM MARIA CELINA",
-    "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 955 APTO. 204 BL 11, TIPO B",
+    "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 204, BL 11, TIPO B",
     "tipo": "Apartamento",
     "areaTotal": "0.00",
     "areaPrivativa": "47.44",
@@ -2349,8 +2630,8 @@
     "valorAvaliacao": 185000,
     "valorDesconto": 73183.5,
     "taxaDesconto": "39.56",
-    "descricao": "Apartamento, 0.00 de área total, 47.44 de área privativa, 0.00 de área do terreno, 1 Vaga na Garagem.",
-    "modalidade": "Venda Online",
+    "descricao": "Apartamento, 0.00 de área total, 47.44 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712299266",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -2362,6 +2643,17 @@
     "numeroMatricula": "115262",
     "inscricaoImobiliaria": "5030674408610288",
     "proprietarios": null,
+    "geo": {
+      "lat": -23.2630432,
+      "lon": -51.1999746,
+      "precisao": "endereco",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 204, BL 11, TIPO B | JARDIM MARIA CELINA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
     "dataDescoberta": "01/11/2026",
     "isNew": false,
     "historicoValores": [
@@ -2371,20 +2663,16 @@
         "valorAvaliacao": 185000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "06/11/2026",
+        "preco": 111816.5,
+        "valorAvaliacao": 185000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active",
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
-    "geo": {
-      "lat": -23.2630432,
-      "lon": -51.1999746,
-      "precisao": "endereco",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 955 APTO. 204 BL 11, TIPO B | JARDIM MARIA CELINA | LONDRINA"
-    }
+    "status": "active"
   },
   {
     "id": "8787712624060",
@@ -2453,12 +2741,12 @@
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
-    "preco": 105319.05,
+    "preco": 99123.81,
     "valorAvaliacao": 205000,
-    "valorDesconto": 99680.95,
-    "taxaDesconto": "48.63",
+    "valorDesconto": 105876.19,
+    "taxaDesconto": "51.65",
     "descricao": "Apartamento, 37.64 de área total, 37.64 de área privativa, 0.00 de área do terreno,  2 qto(s), 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712671459",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -2478,7 +2766,8 @@
     },
     "formasPagamento": [
       "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
+      "Permite utilização de FGTS. Consulte condições e enquadramento.",
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "31/10/2026",
@@ -2490,6 +2779,13 @@
         "valorAvaliacao": 205000,
         "taxaDesconto": "48.63",
         "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "06/11/2026",
+        "preco": 99123.81,
+        "valorAvaliacao": 205000,
+        "taxaDesconto": "51.65",
+        "modalidade": "Venda Online"
       }
     ],
     "status": "active"
@@ -2499,18 +2795,18 @@
     "uf": "PR",
     "cidade": "LONDRINA",
     "bairro": "CONJUNTO HABITACIONAL VIOLIM",
-    "endereco": "RUA ELZIRA BITTENCOURT GUIDES,N. 55 APTO. 402 BL 11 TÉRREO VG 177",
+    "endereco": "RUA ELZIRA BITTENCOURT GUIDES, N. 55, Apto 402, BL 11 TÉRREO VG 177",
     "tipo": "Apartamento",
     "areaTotal": "43.31",
     "areaPrivativa": "43.31",
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
-    "preco": 118993.91,
+    "preco": 115594.08,
     "valorAvaliacao": 225000,
-    "valorDesconto": 106006.09,
-    "taxaDesconto": "47.11",
-    "descricao": "Apartamento, 43.31 de área total, 43.31 de área privativa, 0.00 de área do terreno, 2 Quartos, 1 Vaga na Garagem, Sala, Cozinha.",
+    "valorDesconto": 109405.92,
+    "taxaDesconto": "48.63",
+    "descricao": "Apartamento, 43.31 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712778865",
     "dataFinal": "N/A",
@@ -2523,6 +2819,18 @@
     "numeroMatricula": "113917",
     "inscricaoImobiliaria": "07020872104600174",
     "proprietarios": null,
+    "geo": {
+      "lat": -23.2658375,
+      "lon": -51.1450477,
+      "precisao": "endereco",
+      "endereco": "RUA ELZIRA BITTENCOURT GUIDES, N. 55, Apto 402, BL 11 TÉRREO VG 177 | CONJUNTO HABITACIONAL VIOLIM | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento.",
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
+    ],
+    "aceitaFGTS": true,
     "dataDescoberta": "01/11/2026",
     "isNew": false,
     "historicoValores": [
@@ -2532,20 +2840,16 @@
         "valorAvaliacao": 225000,
         "taxaDesconto": "47.11",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "06/11/2026",
+        "preco": 115594.08,
+        "valorAvaliacao": 225000,
+        "taxaDesconto": "48.63",
+        "modalidade": "Venda Online"
       }
     ],
-    "status": "active",
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
-    "geo": {
-      "lat": -23.2658375,
-      "lon": -51.1450477,
-      "precisao": "endereco",
-      "endereco": "RUA ELZIRA BITTENCOURT GUIDES,N. 55 APTO. 402 BL 11 TÉRREO VG 177 | CONJUNTO HABITACIONAL VIOLIM | LONDRINA"
-    }
+    "status": "active"
   },
   {
     "id": "8787712826231",
@@ -2620,7 +2924,7 @@
     "preco": 97778.11,
     "valorAvaliacao": 165000,
     "valorDesconto": 67221.89,
-    "taxaDesconto": "40.75",
+    "taxaDesconto": "40.74",
     "descricao": "Apartamento, 47.21 de área total, 40.82 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Licitação Aberta",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712985518",
@@ -2663,7 +2967,7 @@
     "uf": "PR",
     "cidade": "LONDRINA",
     "bairro": "JARDIM MARIA CELINA",
-    "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 1550 APTO. 304 BL 06",
+    "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1550, Apto 304, BL 06",
     "tipo": "Apartamento",
     "areaTotal": "55.66",
     "areaPrivativa": "48.96",
@@ -2674,8 +2978,8 @@
     "valorAvaliacao": 179884.43,
     "valorDesconto": 77365.56,
     "taxaDesconto": "43.01",
-    "descricao": "Apartamento, 55.66 de área total, 48.96 de área privativa, 0.00 de área do terreno, 2 Quartos, 1 Vaga na Garagem, Wc, Sala, Cozinha.",
-    "modalidade": "Venda Online",
+    "descricao": "Apartamento, 55.66 de área total, 48.96 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712986263",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -2687,8 +2991,19 @@
     "numeroMatricula": "112219",
     "inscricaoImobiliaria": "5030737400090092",
     "proprietarios": null,
+    "geo": {
+      "lat": -23.2625171,
+      "lon": -51.2059272,
+      "precisao": "endereco",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1550, Apto 304, BL 06 | JARDIM MARIA CELINA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
     "dataDescoberta": "02/11/2026",
-    "isNew": true,
+    "isNew": false,
     "historicoValores": [
       {
         "data": "02/11/2026",
@@ -2696,20 +3011,16 @@
         "valorAvaliacao": 179884.43,
         "taxaDesconto": "43.01",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "06/11/2026",
+        "preco": 102518.87,
+        "valorAvaliacao": 179884.43,
+        "taxaDesconto": "43.01",
+        "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active",
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
-    "geo": {
-      "lat": -23.2625171,
-      "lon": -51.2059272,
-      "precisao": "endereco",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 1550 APTO. 304 BL 06 | JARDIM MARIA CELINA | LONDRINA"
-    }
+    "status": "active"
   },
   {
     "id": "8787713008753",
@@ -2728,7 +3039,7 @@
     "valorDesconto": 91548.55,
     "taxaDesconto": "42.59",
     "descricao": "Apartamento, 47.44 de área total, 47.44 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713008753",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -2749,7 +3060,7 @@
     "formasPagamento": [
       "Recursos próprios.",
       "Permite utilização de FGTS. Consulte condições e enquadramento.",
-      "Permite financiamento - somente SBPE. Consulte condições antes de efetuar a proposta."
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "31/10/2026",
@@ -2761,6 +3072,13 @@
         "valorAvaliacao": 215000,
         "taxaDesconto": "42.59",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "04/11/2026",
+        "preco": 123451.45,
+        "valorAvaliacao": 215000,
+        "taxaDesconto": "42.59",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -2770,7 +3088,7 @@
     "uf": "PR",
     "cidade": "LONDRINA",
     "bairro": "JARDIM MARIA CELINA",
-    "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 955 APTO. 401 TIPO B, BL 12 BOX 113, VG 113",
+    "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 401, TIPO B, BL 12 BOX 113",
     "tipo": "Apartamento",
     "areaTotal": "47.44",
     "areaPrivativa": "47.44",
@@ -2780,9 +3098,9 @@
     "preco": 134935.31,
     "valorAvaliacao": 235000,
     "valorDesconto": 100064.69,
-    "taxaDesconto": "42.58",
-    "descricao": "Apartamento, 47.44 de área total, 47.44 de área privativa, 0.00 de área do terreno, 2 Quartos, 1 Vaga na Garagem.",
-    "modalidade": "Venda Online",
+    "taxaDesconto": "42.59",
+    "descricao": "Apartamento, 47.44 de área total, 47.44 de área privativa, 0.00 de área do terreno,  2 qto(s), 1 vaga(s) de garagem.",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713097829",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -2794,6 +3112,18 @@
     "numeroMatricula": "115295",
     "inscricaoImobiliaria": "05030674408610321",
     "proprietarios": null,
+    "geo": {
+      "lat": -23.2630432,
+      "lon": -51.1999746,
+      "precisao": "endereco",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 401, TIPO B, BL 12 BOX 113 | JARDIM MARIA CELINA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento.",
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
+    ],
+    "aceitaFGTS": true,
     "dataDescoberta": "01/11/2026",
     "isNew": false,
     "historicoValores": [
@@ -2803,21 +3133,16 @@
         "valorAvaliacao": 235000,
         "taxaDesconto": "42.58",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "06/11/2026",
+        "preco": 134935.31,
+        "valorAvaliacao": 235000,
+        "taxaDesconto": "42.59",
+        "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active",
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento.",
-      "Permite financiamento - somente SBPE. Consulte condições antes de efetuar a proposta."
-    ],
-    "aceitaFGTS": true,
-    "geo": {
-      "lat": -23.2630432,
-      "lon": -51.1999746,
-      "precisao": "endereco",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 955 APTO. 401 TIPO B, BL 12 BOX 113, VG 113 | JARDIM MARIA CELINA | LONDRINA"
-    }
+    "status": "active"
   },
   {
     "id": "8787713115070",
@@ -2877,7 +3202,7 @@
     "uf": "PR",
     "cidade": "LONDRINA",
     "bairro": "JARDIM MARIA CELINA",
-    "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 955 APTO. 303 BL 04 VG 211, VG 211",
+    "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 303, BL 04 VG 211",
     "tipo": "Apartamento",
     "areaTotal": "0.00",
     "areaPrivativa": "47.71",
@@ -2888,8 +3213,8 @@
     "valorAvaliacao": 195000,
     "valorDesconto": 77139.37,
     "taxaDesconto": "39.56",
-    "descricao": "Apartamento, 0.00 de área total, 47.71 de área privativa, 0.00 de área do terreno, 1 Vaga na Garagem.",
-    "modalidade": "Venda Online",
+    "descricao": "Apartamento, 0.00 de área total, 47.71 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713115860",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -2901,6 +3226,17 @@
     "numeroMatricula": "114048",
     "inscricaoImobiliaria": "05030674408610095",
     "proprietarios": null,
+    "geo": {
+      "lat": -23.2630432,
+      "lon": -51.1999746,
+      "precisao": "endereco",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 303, BL 04 VG 211 | JARDIM MARIA CELINA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
     "dataDescoberta": "01/11/2026",
     "isNew": false,
     "historicoValores": [
@@ -2910,38 +3246,34 @@
         "valorAvaliacao": 195000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "06/11/2026",
+        "preco": 117860.63,
+        "valorAvaliacao": 195000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active",
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
-    "geo": {
-      "lat": -23.2630432,
-      "lon": -51.1999746,
-      "precisao": "endereco",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 955 APTO. 303 BL 04 VG 211, VG 211 | JARDIM MARIA CELINA | LONDRINA"
-    }
+    "status": "active"
   },
   {
     "id": "8787713132810",
     "uf": "PR",
     "cidade": "LONDRINA",
     "bairro": "JARDIM MARIA CELINA",
-    "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 955 APTO. 204 BL 04 VG 247, VG 247",
+    "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 204, BL 04 VG 247",
     "tipo": "Apartamento",
     "areaTotal": "90.13",
     "areaPrivativa": "47.44",
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
-    "preco": 111223.42,
+    "preco": 108371.54,
     "valorAvaliacao": 188737.2,
-    "valorDesconto": 77513.78000000001,
-    "taxaDesconto": "41.07",
-    "descricao": "Apartamento, 90.13 de área total, 47.44 de área privativa, 0.00 de área do terreno, 2 Quartos, 1 Vaga na Garagem, Área de Serviço, Wc, Sala, Cozinha.",
+    "valorDesconto": 80365.66000000002,
+    "taxaDesconto": "42.59",
+    "descricao": "Apartamento, 90.13 de área total, 47.44 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713132810",
     "dataFinal": "N/A",
@@ -2954,6 +3286,18 @@
     "numeroMatricula": "114045",
     "inscricaoImobiliaria": "5030674408610092",
     "proprietarios": null,
+    "geo": {
+      "lat": -23.2630432,
+      "lon": -51.1999746,
+      "precisao": "endereco",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 204, BL 04 VG 247 | JARDIM MARIA CELINA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento.",
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
+    ],
+    "aceitaFGTS": true,
     "dataDescoberta": "01/11/2026",
     "isNew": false,
     "historicoValores": [
@@ -2963,20 +3307,16 @@
         "valorAvaliacao": 188737.2,
         "taxaDesconto": "41.07",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "06/11/2026",
+        "preco": 108371.54,
+        "valorAvaliacao": 188737.2,
+        "taxaDesconto": "42.59",
+        "modalidade": "Venda Online"
       }
     ],
-    "status": "active",
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
-    "geo": {
-      "lat": -23.2630432,
-      "lon": -51.1999746,
-      "precisao": "endereco",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 955 APTO. 204 BL 04 VG 247, VG 247 | JARDIM MARIA CELINA | LONDRINA"
-    }
+    "status": "active"
   },
   {
     "id": "8787713152501",
@@ -2990,10 +3330,10 @@
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
-    "preco": 87907.26,
+    "preco": 85653.23,
     "valorAvaliacao": 154000,
-    "valorDesconto": 66092.74,
-    "taxaDesconto": "42.92",
+    "valorDesconto": 68346.77,
+    "taxaDesconto": "44.39",
     "descricao": "Apartamento, 74.93 de área total, 37.64 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713152501",
@@ -3040,6 +3380,20 @@
         "preco": 87907.26,
         "valorAvaliacao": 154000,
         "taxaDesconto": "42.92",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "04/11/2026",
+        "preco": 87907.26,
+        "valorAvaliacao": 154000,
+        "taxaDesconto": "42.92",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "06/11/2026",
+        "preco": 85653.23,
+        "valorAvaliacao": 154000,
+        "taxaDesconto": "44.39",
         "modalidade": "Venda Online"
       }
     ],
@@ -3098,7 +3452,7 @@
     "uf": "PR",
     "cidade": "LONDRINA",
     "bairro": "JARDIM MARIA CELINA",
-    "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 955 APTO. 502 BL 05 VG 249, VG 249",
+    "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 502, BL 05 VG 249",
     "tipo": "Apartamento",
     "areaTotal": "90.58",
     "areaPrivativa": "47.71",
@@ -3109,8 +3463,8 @@
     "valorAvaliacao": 193000,
     "valorDesconto": 76348.19,
     "taxaDesconto": "39.56",
-    "descricao": "Apartamento, 90.58 de área total, 47.71 de área privativa, 0.00 de área do terreno, 2 Quartos, 1 Vaga na Garagem, Área de Serviço, Wc, Sala, Cozinha.",
-    "modalidade": "Venda Online",
+    "descricao": "Apartamento, 90.58 de área total, 47.71 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713408999",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -3122,6 +3476,17 @@
     "numeroMatricula": "114083",
     "inscricaoImobiliaria": "5030674408610130",
     "proprietarios": null,
+    "geo": {
+      "lat": -23.2630432,
+      "lon": -51.1999746,
+      "precisao": "endereco",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 502, BL 05 VG 249 | JARDIM MARIA CELINA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
     "dataDescoberta": "01/11/2026",
     "isNew": false,
     "historicoValores": [
@@ -3131,20 +3496,16 @@
         "valorAvaliacao": 193000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "06/11/2026",
+        "preco": 116651.81,
+        "valorAvaliacao": 193000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active",
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
-    "geo": {
-      "lat": -23.2630432,
-      "lon": -51.1999746,
-      "precisao": "endereco",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 955 APTO. 502 BL 05 VG 249, VG 249 | JARDIM MARIA CELINA | LONDRINA"
-    }
+    "status": "active"
   },
   {
     "id": "8787713717339",
@@ -3163,7 +3524,7 @@
     "valorDesconto": 68036.7,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 94.83 de área total, 48.96 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713717339",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -3216,6 +3577,13 @@
         "valorAvaliacao": 167000,
         "taxaDesconto": "40.75",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "04/11/2026",
+        "preco": 98963.3,
+        "valorAvaliacao": 167000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -3743,7 +4111,7 @@
     "preco": 86648.52,
     "valorAvaliacao": 148000,
     "valorDesconto": 61351.479999999996,
-    "taxaDesconto": "41.46",
+    "taxaDesconto": "41.45",
     "descricao": "Apartamento, 63.30 de área total, 43.31 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787714664549",
@@ -3798,6 +4166,20 @@
         "valorAvaliacao": 148000,
         "taxaDesconto": "41.45",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "04/11/2026",
+        "preco": 86648.52,
+        "valorAvaliacao": 148000,
+        "taxaDesconto": "41.46",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "06/11/2026",
+        "preco": 86648.52,
+        "valorAvaliacao": 148000,
+        "taxaDesconto": "41.45",
+        "modalidade": "Venda Online"
       }
     ],
     "status": "active"
@@ -3819,7 +4201,7 @@
     "valorDesconto": 75170.05,
     "taxaDesconto": "43.71",
     "descricao": "Apartamento, 63.30 de área total, 43.32 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787714664620",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -3840,7 +4222,7 @@
     "formasPagamento": [
       "Recursos próprios.",
       "Permite utilização de FGTS. Consulte condições e enquadramento.",
-      "Permite financiamento - somente SBPE. Consulte condições antes de efetuar a proposta."
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "24/10/2026",
@@ -3866,6 +4248,13 @@
         "valorAvaliacao": 172000,
         "taxaDesconto": "43.71",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "04/11/2026",
+        "preco": 96829.95,
+        "valorAvaliacao": 172000,
+        "taxaDesconto": "43.71",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -3940,7 +4329,7 @@
     "valorDesconto": 85161.44,
     "taxaDesconto": "42.59",
     "descricao": "Apartamento, 42.55 de área total, 42.55 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715184893",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -3961,7 +4350,7 @@
     "formasPagamento": [
       "Recursos próprios.",
       "Permite utilização de FGTS. Consulte condições e enquadramento.",
-      "Permite financiamento - somente SBPE. Consulte condições antes de efetuar a proposta."
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "31/10/2026",
@@ -3973,6 +4362,13 @@
         "valorAvaliacao": 200000,
         "taxaDesconto": "42.59",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "04/11/2026",
+        "preco": 114838.56,
+        "valorAvaliacao": 200000,
+        "taxaDesconto": "42.59",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -3994,7 +4390,7 @@
     "valorDesconto": 69258.92,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 48.61 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715645785",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -4026,6 +4422,13 @@
         "valorAvaliacao": 170000,
         "taxaDesconto": "40.75",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "06/11/2026",
+        "preco": 100741.08,
+        "valorAvaliacao": 170000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -4644,6 +5047,59 @@
     "status": "active"
   },
   {
+    "id": "8787716578283",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "CONJUNTO HABITACIONAL JAMILE DEQUECH",
+    "endereco": "RUA BARTHOLOMEU LOPES, N. 585, Apto 403D, TP 05 BL D VG 95",
+    "tipo": "Apartamento",
+    "areaTotal": "57.66",
+    "areaPrivativa": "42.55",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 90746.77,
+    "valorAvaliacao": 155000,
+    "valorDesconto": 64253.229999999996,
+    "taxaDesconto": "41.46",
+    "descricao": "Apartamento, 57.66 de área total, 42.55 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Licitação Aberta",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716578283",
+    "dataFinal": "23/11/2026 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716578283#",
+    "averbacaoLeiloes": "Em tratamento",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771657828321.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716578283.pdf",
+    "numeroMatricula": "131681",
+    "inscricaoImobiliaria": "6050605206780063",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.3801036,
+      "lon": -51.1389871,
+      "precisao": "endereco",
+      "endereco": "RUA BARTHOLOMEU LOPES, N. 585, Apto 403D, TP 05 BL D VG 95 | CONJUNTO HABITACIONAL JAMILE DEQUECH | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataDescoberta": "06/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "06/11/2026",
+        "preco": 90746.77,
+        "valorAvaliacao": 155000,
+        "taxaDesconto": "41.46",
+        "modalidade": "Licitação Aberta"
+      }
+    ],
+    "status": "active"
+  },
+  {
     "id": "8787716649288",
     "uf": "PR",
     "cidade": "LONDRINA",
@@ -4717,7 +5173,7 @@
     "valorDesconto": 58060.31,
     "taxaDesconto": "42.08",
     "descricao": "Apartamento, 45.88 de área total, 44.22 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716789039",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -4770,6 +5226,13 @@
         "valorAvaliacao": 138000,
         "taxaDesconto": "42.08",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "04/11/2026",
+        "preco": 79939.69,
+        "valorAvaliacao": 138000,
+        "taxaDesconto": "42.08",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -4791,7 +5254,7 @@
     "valorDesconto": 79117.3,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 82.54 de área total, 42.38 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716835731",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -4823,6 +5286,13 @@
         "valorAvaliacao": 200000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "04/11/2026",
+        "preco": 120882.7,
+        "valorAvaliacao": 200000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -4942,6 +5412,63 @@
     "status": "active"
   },
   {
+    "id": "8787718074096",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "JARDIM PEROBA ROSA",
+    "endereco": "RUA APARECIDA FONSECA BARBOSA, N. 57, Apto 404, 4º PV BL 06 VG 09 AREA 04 QD 04",
+    "tipo": "Apartamento",
+    "areaTotal": "52.83",
+    "areaPrivativa": "43.31",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 163250,
+    "valorAvaliacao": 135000,
+    "valorDesconto": -28250,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 52.83 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718074096",
+    "dataFinal": "12/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718074096#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771807409621.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787718074096.pdf",
+    "numeroMatricula": "114748",
+    "inscricaoImobiliaria": "7020871104730096",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.2643346,
+      "lon": -51.145038,
+      "precisao": "endereco",
+      "endereco": "RUA APARECIDA FONSECA BARBOSA, N. 57, Apto 404, 4º PV BL 06 VG 09 AREA 04 QD 04 | JARDIM PEROBA ROSA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "12/01/2027 10:00:00",
+    "dataLeilao2": "18/01/2027 10:00:00",
+    "valorMinimoLeilao1": 163250,
+    "valorMinimoLeilao2": 140456.46,
+    "dataDescoberta": "06/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "06/11/2026",
+        "preco": 163250,
+        "valorAvaliacao": 135000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
     "id": "8787718426391",
     "uf": "PR",
     "cidade": "LONDRINA",
@@ -5039,6 +5566,20 @@
     "historicoValores": [
       {
         "data": "31/10/2026",
+        "preco": 125718.01,
+        "valorAvaliacao": 208000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "04/11/2026",
+        "preco": 125718.01,
+        "valorAvaliacao": 208000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "06/11/2026",
         "preco": 125718.01,
         "valorAvaliacao": 208000,
         "taxaDesconto": "39.56",
