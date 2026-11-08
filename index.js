@@ -17,6 +17,16 @@ const DB_FILE = 'database.json';
 // Modalidades de venda sem data de encerramento: a data final é descartada ('N/A')
 const MODALIDADES_SEM_DATA_FINAL = ['Venda Online', 'Venda Direta Online'];
 const semDataFinal = (modalidade) => MODALIDADES_SEM_DATA_FINAL.includes((modalidade || '').trim());
+const DIAS_NOVO = 3;
+// Novo = descoberto há no máximo DIAS_NOVO dias (dataDescoberta em dd/mm/aaaa)
+function isNovo(dataDescoberta) {
+    const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(dataDescoberta || '');
+    if (!m) return false;
+    const descoberta = new Date(+m[3], +m[2] - 1, +m[1]);
+    const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    const dias = Math.round((hoje - descoberta) / 86400000);
+    return dias >= 0 && dias <= DIAS_NOVO;
+}
 const SKIP_OCR = process.argv.includes('--skip-ocr');
 const GEOCODE_ONLY = process.argv.includes('--geocode-only');
 // Por padrão a janela do Chrome fica minimizada e só aparece quando o anti-bot pede verificação
@@ -178,7 +188,7 @@ async function downloadAndFilterCSV() {
                         formasPagamento: existing ? existing.formasPagamento : undefined, aceitaFGTS: existing ? existing.aceitaFGTS : undefined,
                         dataLeilao1: existing ? existing.dataLeilao1 : undefined, dataLeilao2: existing ? existing.dataLeilao2 : undefined,
                         valorMinimoLeilao1: existing ? existing.valorMinimoLeilao1 : undefined, valorMinimoLeilao2: existing ? existing.valorMinimoLeilao2 : undefined,
-                        dataDescoberta: existing ? existing.dataDescoberta : today, isNew: !existing,
+                        dataDescoberta: existing ? existing.dataDescoberta : today, isNew: isNovo(existing ? existing.dataDescoberta : today),
                         historicoValores: registrarHistorico({ preco: price, valorAvaliacao: valAval, taxaDesconto: discountTax, modalidade: modality }, existing && existing.historicoValores, today),
                         status: 'active'
                     });
@@ -355,7 +365,7 @@ function extractLeiloesSFI(pageText) {
 function needsScrape(imovel) {
     const isRelativeTimer = imovel.dataFinal.includes('d ') || imovel.dataFinal.includes('h ') || imovel.dataFinal.includes('\n') || imovel.dataFinal.includes('DIAS');
     const faltaDataFinal = !semDataFinal(imovel.modalidade) && (imovel.dataFinal === 'N/A' || isRelativeTimer);
-    return imovel.isNew || faltaDataFinal || !isFotoUrl(imovel.imagemUrl) || imovel.numeroMatricula === 'N/A' || !imovel.proprietarios
+    return faltaDataFinal || !isFotoUrl(imovel.imagemUrl) || imovel.numeroMatricula === 'N/A' || !imovel.proprietarios
         || (imovel.modalidade.includes('Leilão SFI') && !imovel.dataLeilao1)
         || imovel.aceitaFGTS === undefined;
 }
@@ -369,6 +379,12 @@ async function scrapeDetails(browser, imoveis, { force = false } = {}) {
             const pageText = await loadPage(page, imovel.link);
             if (isBlockedPage(pageText)) {
                 console.log(`      ${imovel.id}: bloqueado pelo anti-bot, mantendo dados anteriores.`);
+                return;
+            }
+            // O CSV pode listar imóveis cuja página já diz "não está mais disponível"; a página vem
+            // sem foto/pagamento/IPTU e sobrescreveria os dados bons com vazio.
+            if (UNAVAILABLE_REGEX.test(pageText)) {
+                console.log(`      ${imovel.id}: está no CSV, mas a página diz que não está mais disponível; mantendo dados anteriores.`);
                 return;
             }
             const fullHTML = await page.content();
@@ -605,7 +621,7 @@ async function checkAvailabilityOnSite(browser, imoveis) {
             msg = `erro ao verificar: ${error.message}. Mantendo status: ${status}`;
         }
         console.log(`[${i + 1}/${imoveis.length}] Ausente do CSV ${imovel.id}: ${msg}`);
-        const atualizado = { ...imovel, ...valores, status, modalidade, dataFinal, isNew: false };
+        const atualizado = { ...imovel, ...valores, status, modalidade, dataFinal, isNew: isNovo(imovel.dataDescoberta) };
         if (status === 'active') atualizado.historicoValores = registrarHistorico(atualizado, imovel.historicoValores, today);
         resultados[i] = atualizado;
     });
