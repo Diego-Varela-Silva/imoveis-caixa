@@ -14,6 +14,10 @@ const TARGET_UF = 'PR';
 const SITE_URL = 'https://venda-imoveis.caixa.gov.br/sistema';
 const MODALIDADES = ['Venda Direta Online', 'Venda Online', 'Compra Direta', 'Licitação Aberta', 'Leilão SFI - Edital Único'];
 const DB_FILE = 'database.json';
+// Download do CSV: o servidor da Caixa às vezes responde 504/503 ou demora demais; tenta de novo com espera crescente
+const CSV_TIMEOUT_MS = 90000;
+const CSV_TENTATIVAS = 4;
+const CSV_ESPERA_BASE_MS = 15000; // 15s, 30s, 60s entre as tentativas
 // Modalidades de venda sem data de encerramento: a data final é descartada ('N/A')
 const MODALIDADES_SEM_DATA_FINAL = ['Venda Online', 'Venda Direta Online'];
 const semDataFinal = (modalidade) => MODALIDADES_SEM_DATA_FINAL.includes((modalidade || '').trim());
@@ -134,11 +138,40 @@ async function extractOwnerInfoFromPDF(url, id) {
     }
 }
 
+// Vale a pena tentar de novo: timeout, falha de rede, 429 (limite de requisições) ou erro 5xx do servidor
+function erroTransitorio(error) {
+    const status = error.response?.status;
+    if (status) return status === 429 || status >= 500;
+    return true;
+}
+
+function descreverErro(error) {
+    const status = error.response?.status;
+    if (status) return `HTTP ${status}${error.response.statusText ? ' ' + error.response.statusText : ''}`;
+    return error.code ? `${error.code} (${error.message})` : error.message;
+}
+
+async function baixarCSV() {
+    for (let tentativa = 1; ; tentativa++) {
+        try {
+            return await axios.get(CSV_URL, { responseType: 'arraybuffer', timeout: CSV_TIMEOUT_MS });
+        } catch (error) {
+            const motivo = descreverErro(error);
+            if (tentativa >= CSV_TENTATIVAS || !erroTransitorio(error)) {
+                throw new Error(`Falha ao baixar o CSV após ${tentativa} tentativa(s): ${motivo} (${CSV_URL})`);
+            }
+            const espera = CSV_ESPERA_BASE_MS * 2 ** (tentativa - 1);
+            console.log(`Download do CSV falhou (${motivo}); tentativa ${tentativa}/${CSV_TENTATIVAS}. Tentando de novo em ${espera / 1000}s...`);
+            await new Promise(r => setTimeout(r, espera));
+        }
+    }
+}
+
 async function downloadAndFilterCSV() {
     console.log('Downloading and filtering CSV...');
     const db = loadDatabase();
     const today = new Date().toLocaleDateString('pt-BR');
-    const response = await axios.get(CSV_URL, { responseType: 'arraybuffer' });
+    const response = await baixarCSV();
     const content = iconv.decode(Buffer.from(response.data), 'iso-8859-1');
     const lines = content.split('\n');
     const csvContent = lines.slice(2).join('\n');
@@ -775,8 +808,16 @@ async function main() {
         const totalAtivos = bancoFinal.filter(i => i.status === 'active').length;
         fs.writeFileSync(DB_FILE, JSON.stringify(bancoFinal, null, 2));
         console.log(`Done! Database updated. Total: ${bancoFinal.length} (Ativos: ${totalAtivos}, Indisponíveis: ${bancoFinal.length - totalAtivos})`);
-    } catch (error) { console.error('Execution failed:', error); }
+    } catch (error) {
+        console.error(`Execution failed: ${error.message}`);
+        process.exitCode = 1; // sinaliza a falha para quem chamou o script (cron, outros scripts)
+    }
 }
-if (require.main === module) main();
+if (require.main === module) {
+    main().catch((error) => {
+        console.error(`Execution failed: ${error.message}`);
+        process.exitCode = 1;
+    });
+}
 
 module.exports = { launchBrowser, scrapeDetails, checkAvailabilityOnSite, buscarIdsNoSite, imovelDoSite };
