@@ -1,5 +1,113 @@
 [
   {
+    "id": "1444405709083",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "DOM BOSCO",
+    "endereco": "RUA PONTA GROSSA, N. 175, Apto 301, BL B 2 PAV",
+    "tipo": "Apartamento",
+    "areaTotal": "121.06",
+    "areaPrivativa": "85.34",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 191194.29,
+    "valorAvaliacao": 300000,
+    "valorDesconto": 108805.70999999999,
+    "taxaDesconto": "36.27",
+    "descricao": "Apartamento, 121.06 de área total, 85.34 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Licitação Aberta",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=1444405709083",
+    "dataFinal": "30/11/2026 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=1444405709083#",
+    "averbacaoLeiloes": "Em tratamento",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F144440570908321.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/1444405709083.pdf",
+    "numeroMatricula": "43311",
+    "inscricaoImobiliaria": "3020006402370021",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.6113575,
+      "lon": -51.1894916,
+      "precisao": "endereco",
+      "endereco": "RUA PONTA GROSSA, N. 175, Apto 301, BL B 2 PAV | DOM BOSCO | LONDRINA"
+    },
+    "formasPagamento": [
+      "Exclusivamente à vista (somente recursos próprios)."
+    ],
+    "aceitaFGTS": false,
+    "dataDescoberta": "15/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "15/11/2026",
+        "preco": 191194.29,
+        "valorAvaliacao": 300000,
+        "taxaDesconto": "36.27",
+        "modalidade": "Licitação Aberta"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "1444422032932",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "CHACARA BELA VISTA",
+    "endereco": "RUA VIRGILIO BONIFACIO, N. 245, QD 04 LT 11",
+    "tipo": "Terreno",
+    "areaTotal": "0.00",
+    "areaPrivativa": "0.00",
+    "areaTerreno": "6468.66",
+    "quartos": "0",
+    "garagem": "0",
+    "preco": 1505542.75,
+    "valorAvaliacao": 889828.87,
+    "valorDesconto": -615713.88,
+    "taxaDesconto": "0.00",
+    "descricao": "Terreno, 0.00 de área total, 0.00 de área privativa, 6468.66 de área do terreno.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=1444422032932",
+    "dataFinal": "19/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=1444422032932#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F144442203293221.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/1444422032932.pdf",
+    "numeroMatricula": "55298",
+    "inscricaoImobiliaria": "06050549305850001",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.3936469,
+      "lon": -51.1166261,
+      "precisao": "endereco",
+      "endereco": "RUA VIRGILIO BONIFACIO, N. 245, QD 04 LT 11 | CHACARA BELA VISTA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Exclusivamente à vista (somente recursos próprios)."
+    ],
+    "aceitaFGTS": false,
+    "dataLeilao1": "19/01/2027 10:00:00",
+    "dataLeilao2": "25/01/2027 10:00:00",
+    "valorMinimoLeilao1": 1505542.75,
+    "valorMinimoLeilao2": 1365248.79,
+    "dataDescoberta": "13/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "13/11/2026",
+        "preco": 1505542.75,
+        "valorAvaliacao": 889828.87,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
     "id": "1444424070769",
     "uf": "PR",
     "cidade": "LONDRINA",
@@ -235,12 +343,12 @@
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
-    "preco": 106225.67,
+    "preco": 103430.26,
     "valorAvaliacao": 185000,
-    "valorDesconto": 78774.33,
-    "taxaDesconto": "42.59",
+    "valorDesconto": 81569.74,
+    "taxaDesconto": "44.10",
     "descricao": "Apartamento, 76.03 de área total, 42.69 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8444416698540",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -271,6 +379,13 @@
         "valorAvaliacao": 185000,
         "taxaDesconto": "42.59",
         "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "13/11/2026",
+        "preco": 103430.26,
+        "valorAvaliacao": 185000,
+        "taxaDesconto": "44.10",
+        "modalidade": "Venda Online"
       }
     ],
     "status": "active"
@@ -378,7 +493,7 @@
     "valorMinimoLeilao1": 169230.57,
     "valorMinimoLeilao2": 101538.34,
     "dataDescoberta": "06/11/2026",
-    "isNew": true,
+    "isNew": false,
     "historicoValores": [
       {
         "data": "06/11/2026",
@@ -463,7 +578,7 @@
     "valorDesconto": 80051.75,
     "taxaDesconto": "42.59",
     "descricao": "Casa, 54.70 de área total, 54.70 de área privativa, 126.15 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8444427548668",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -510,6 +625,13 @@
         "valorAvaliacao": 188000,
         "taxaDesconto": "42.59",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "13/11/2026",
+        "preco": 107948.25,
+        "valorAvaliacao": 188000,
+        "taxaDesconto": "42.59",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -639,7 +761,7 @@
     "valorDesconto": 67221.89,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 76.73 de área total, 45.43 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8555521292444",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -719,6 +841,69 @@
         "valorAvaliacao": 165000,
         "taxaDesconto": "40.75",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "13/11/2026",
+        "preco": 97778.11,
+        "valorAvaliacao": 165000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "8555521817695",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "JARDIM NACOES UNIDAS",
+    "endereco": "RUA JOSE SPOLADORE, N. 77, Apto 207, BL 11 LOTE 02A VAGA DE GARAGEM N299",
+    "tipo": "Apartamento",
+    "areaTotal": "51.55",
+    "areaPrivativa": "45.18",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 160000,
+    "valorAvaliacao": 160000,
+    "valorDesconto": 0,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 51.55 de área total, 45.18 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8555521817695",
+    "dataFinal": "19/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8555521817695#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F855552181769521.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8555521817695.pdf",
+    "numeroMatricula": "46964",
+    "inscricaoImobiliaria": "4060388305300335",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.3285443,
+      "lon": -51.1162783,
+      "precisao": "endereco",
+      "endereco": "RUA JOSE SPOLADORE, N. 77, Apto 207, BL 11 LOTE 02A VAGA DE GARAGEM N299 | JARDIM NACOES UNIDAS | LONDRINA"
+    },
+    "formasPagamento": [
+      "Exclusivamente à vista (somente recursos próprios)."
+    ],
+    "aceitaFGTS": false,
+    "dataLeilao1": "19/01/2027 10:00:00",
+    "dataLeilao2": "25/01/2027 10:00:00",
+    "valorMinimoLeilao1": 160000,
+    "valorMinimoLeilao2": 145849.98,
+    "dataDescoberta": "13/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "13/11/2026",
+        "preco": 160000,
+        "valorAvaliacao": 160000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
       }
     ],
     "status": "active"
@@ -897,7 +1082,7 @@
     "valorDesconto": 75161.43,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 50.12 de área total, 42.70 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787701195014",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -929,6 +1114,13 @@
         "valorAvaliacao": 190000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "16/11/2026",
+        "preco": 114838.57,
+        "valorAvaliacao": 190000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Online"
       }
     ],
     "status": "active"
@@ -1069,7 +1261,7 @@
     "valorDesconto": 73332.97,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 60.01 de área total, 46.38 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787702327356",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -1108,6 +1300,13 @@
         "valorAvaliacao": 180000,
         "taxaDesconto": "40.75",
         "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "13/11/2026",
+        "preco": 106667.03,
+        "valorAvaliacao": 180000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Online"
       }
     ],
     "status": "active"
@@ -1374,7 +1573,7 @@
     "valorMinimoLeilao1": 196000,
     "valorMinimoLeilao2": 117600,
     "dataDescoberta": "06/11/2026",
-    "isNew": true,
+    "isNew": false,
     "historicoValores": [
       {
         "data": "06/11/2026",
@@ -1451,7 +1650,7 @@
     "valorDesconto": 73579.09,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 52.75 de área total, 43.13 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787705622251",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -1483,6 +1682,13 @@
         "valorAvaliacao": 186000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "13/11/2026",
+        "preco": 112420.91,
+        "valorAvaliacao": 186000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -1989,7 +2195,7 @@
     "valorMinimoLeilao1": 150000,
     "valorMinimoLeilao2": 141999.13,
     "dataDescoberta": "06/11/2026",
-    "isNew": true,
+    "isNew": false,
     "historicoValores": [
       {
         "data": "06/11/2026",
@@ -2126,7 +2332,7 @@
     "valorDesconto": 69258.92,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 0.00 de área total, 40.82 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710171122",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -2165,6 +2371,13 @@
         "valorAvaliacao": 170000,
         "taxaDesconto": "40.75",
         "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "13/11/2026",
+        "preco": 100741.08,
+        "valorAvaliacao": 170000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Online"
       }
     ],
     "status": "active"
@@ -2186,7 +2399,7 @@
     "valorDesconto": 72787.92,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 0.00 de área total, 43.81 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710218307",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -2218,6 +2431,13 @@
         "valorAvaliacao": 184000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "16/11/2026",
+        "preco": 111212.08,
+        "valorAvaliacao": 184000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Online"
       }
     ],
     "status": "active"
@@ -2302,7 +2522,7 @@
     "processo": "N/A",
     "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "N/A",
-    "averbacaoLeiloes": "Em tratamento",
+    "averbacaoLeiloes": "Averbado",
     "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771070421021.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787710704210.pdf",
     "numeroMatricula": "114180",
@@ -2573,12 +2793,12 @@
     "areaTerreno": "0.00",
     "quartos": "1",
     "garagem": "1",
-    "preco": 119673.87,
+    "preco": 116682.02,
     "valorAvaliacao": 198000,
-    "valorDesconto": 78326.13,
-    "taxaDesconto": "39.56",
+    "valorDesconto": 81317.98,
+    "taxaDesconto": "41.07",
     "descricao": "Apartamento, 0.00 de área total, 37.64 de área privativa, 0.00 de área do terreno,  1 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787711654283",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -2610,6 +2830,13 @@
         "valorAvaliacao": 198000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "16/11/2026",
+        "preco": 116682.02,
+        "valorAvaliacao": 198000,
+        "taxaDesconto": "41.07",
+        "modalidade": "Venda Online"
       }
     ],
     "status": "active"
@@ -2730,6 +2957,64 @@
     }
   },
   {
+    "id": "8787712627344",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "CIDADE INDUSTRIAL 2",
+    "endereco": "AVENIDA AZILE MIGUEL ABUJAMRA, N. 500, Apto 204, BL 06 VG 104",
+    "tipo": "Apartamento",
+    "areaTotal": "50.16",
+    "areaPrivativa": "43.54",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 173417.23,
+    "valorAvaliacao": 165000,
+    "valorDesconto": -8417.23000000001,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 50.16 de área total, 43.54 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712627344",
+    "dataFinal": "18/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712627344#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771262734421.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787712627344.pdf",
+    "numeroMatricula": "21509",
+    "inscricaoImobiliaria": "4050209103170088",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.3054,
+      "lon": -51.10655,
+      "precisao": "cep",
+      "cep": "86036-708",
+      "endereco": "AVENIDA AZILE MIGUEL ABUJAMRA, N. 500, Apto 204, BL 06 VG 104 | CIDADE INDUSTRIAL 2 | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "18/01/2027 10:00:00",
+    "dataLeilao2": "22/01/2027 10:00:00",
+    "valorMinimoLeilao1": 173417.23,
+    "valorMinimoLeilao2": 133646.83,
+    "dataDescoberta": "13/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "13/11/2026",
+        "preco": 173417.23,
+        "valorAvaliacao": 165000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
     "id": "8787712671459",
     "uf": "PR",
     "cidade": "LONDRINA",
@@ -2788,7 +3073,7 @@
         "modalidade": "Venda Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787712778865",
@@ -2807,7 +3092,7 @@
     "valorDesconto": 109405.92,
     "taxaDesconto": "48.63",
     "descricao": "Apartamento, 43.31 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712778865",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -2847,6 +3132,13 @@
         "valorAvaliacao": 225000,
         "taxaDesconto": "48.63",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "13/11/2026",
+        "preco": 115594.08,
+        "valorAvaliacao": 225000,
+        "taxaDesconto": "48.63",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -2960,7 +3252,7 @@
         "modalidade": "Licitação Aberta"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787712986263",
@@ -3181,7 +3473,8 @@
     },
     "formasPagamento": [
       "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
+      "Permite utilização de FGTS. Consulte condições e enquadramento.",
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "31/10/2026",
@@ -3269,10 +3562,10 @@
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
-    "preco": 108371.54,
+    "preco": 105519.66,
     "valorAvaliacao": 188737.2,
-    "valorDesconto": 80365.66000000002,
-    "taxaDesconto": "42.59",
+    "valorDesconto": 83217.54000000001,
+    "taxaDesconto": "44.10",
     "descricao": "Apartamento, 90.13 de área total, 47.44 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713132810",
@@ -3294,8 +3587,7 @@
     },
     "formasPagamento": [
       "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento.",
-      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "01/11/2026",
@@ -3313,6 +3605,13 @@
         "preco": 108371.54,
         "valorAvaliacao": 188737.2,
         "taxaDesconto": "42.59",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "16/11/2026",
+        "preco": 105519.66,
+        "valorAvaliacao": 188737.2,
+        "taxaDesconto": "44.10",
         "modalidade": "Venda Online"
       }
     ],
@@ -3397,7 +3696,7 @@
         "modalidade": "Venda Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787713188344",
@@ -3446,6 +3745,60 @@
       "precisao": "endereco",
       "endereco": "RUA GERALDO PORTO, N. 492, QD 22 | JACUTINGA | LONDRINA"
     }
+  },
+  {
+    "id": "8787713307793",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "BEM VIVER LONDRINA",
+    "endereco": "RUA EURACY EUGENIO FERTONANI, N. 655, DT 20 QD 12",
+    "tipo": "Casa",
+    "areaTotal": "46.27",
+    "areaPrivativa": "46.27",
+    "areaTerreno": "233.36",
+    "quartos": "2",
+    "garagem": "0",
+    "preco": 90746.77,
+    "valorAvaliacao": 155000,
+    "valorDesconto": 64253.229999999996,
+    "taxaDesconto": "41.46",
+    "descricao": "Casa, 46.27 de área total, 46.27 de área privativa, 233.36 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha.",
+    "modalidade": "Licitação Aberta",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713307793",
+    "dataFinal": "30/11/2026 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713307793#",
+    "averbacaoLeiloes": "Em tratamento",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771330779321.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713307793.pdf",
+    "numeroMatricula": "104864",
+    "inscricaoImobiliaria": "7020948302360001",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.26471,
+      "lon": -51.14829,
+      "precisao": "cep",
+      "cep": "86085-774",
+      "endereco": "RUA EURACY EUGENIO FERTONANI, N. 655, DT 20 QD 12 | BEM VIVER LONDRINA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataDescoberta": "15/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "15/11/2026",
+        "preco": 90746.77,
+        "valorAvaliacao": 155000,
+        "taxaDesconto": "41.46",
+        "modalidade": "Licitação Aberta"
+      }
+    ],
+    "status": "active"
   },
   {
     "id": "8787713408999",
@@ -3653,7 +4006,7 @@
     "valorDesconto": 83073.16,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 51.07 de área total, 42.38 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713765210",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -3685,6 +4038,13 @@
         "valorAvaliacao": 210000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "16/11/2026",
+        "preco": 126926.84,
+        "valorAvaliacao": 210000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Online"
       }
     ],
     "status": "active"
@@ -3706,7 +4066,7 @@
     "valorDesconto": 83073.16,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 51.07 de área total, 42.38 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713918121",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -3738,6 +4098,13 @@
         "valorAvaliacao": 210000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "16/11/2026",
+        "preco": 126926.84,
+        "valorAvaliacao": 210000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Online"
       }
     ],
     "status": "active"
@@ -3849,6 +4216,63 @@
         "data": "31/10/2026",
         "preco": 303000,
         "valorAvaliacao": 303000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "8787714127810",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "CONJUNTO HABITACIONAL JAMILE DEQUECH",
+    "endereco": "RUA BARTHOLOMEU LOPES, N. 585, Apto 404E, BL E VAGA N 86",
+    "tipo": "Apartamento",
+    "areaTotal": "74.70",
+    "areaPrivativa": "42.56",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 201919.11,
+    "valorAvaliacao": 201919.11,
+    "valorDesconto": 0,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 74.70 de área total, 42.56 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787714127810",
+    "dataFinal": "19/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787714127810#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771412781021.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787714127810.pdf",
+    "numeroMatricula": "129416",
+    "inscricaoImobiliaria": "6050605206780080",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.3801036,
+      "lon": -51.1389871,
+      "precisao": "endereco",
+      "endereco": "RUA BARTHOLOMEU LOPES, N. 585, Apto 404E, BL E VAGA N 86 | CONJUNTO HABITACIONAL JAMILE DEQUECH | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "19/01/2027 10:00:00",
+    "dataLeilao2": "25/01/2027 10:00:00",
+    "valorMinimoLeilao1": 201919.11,
+    "valorMinimoLeilao2": 135195.88,
+    "dataDescoberta": "13/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "13/11/2026",
+        "preco": 201919.11,
+        "valorAvaliacao": 201919.11,
         "taxaDesconto": "0.00",
         "modalidade": "Leilão SFI - Edital Único"
       }
@@ -4025,7 +4449,7 @@
     "valorDesconto": 64838.15000000001,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 48.61 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787714625772",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -4092,6 +4516,13 @@
         "valorAvaliacao": 159148.98,
         "taxaDesconto": "40.75",
         "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "13/11/2026",
+        "preco": 94310.83,
+        "valorAvaliacao": 159148.98,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Online"
       }
     ],
     "status": "active"
@@ -4182,7 +4613,7 @@
         "modalidade": "Venda Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787714664620",
@@ -4257,7 +4688,7 @@
         "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787714972286",
@@ -4371,7 +4802,7 @@
         "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787715645785",
@@ -4565,7 +4996,7 @@
         "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787715680033",
@@ -4825,6 +5256,63 @@
     }
   },
   {
+    "id": "8787715930269",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "CONJUNTO HABITACIONAL ALEXANDRE URBANAS",
+    "endereco": "AVENIDA JAMIL SCAFF, N. SN, Apto 404, BL 5 VAGA N143",
+    "tipo": "Apartamento",
+    "areaTotal": "0.00",
+    "areaPrivativa": "44.80",
+    "areaTerreno": "0.00",
+    "quartos": "0",
+    "garagem": "1",
+    "preco": 248320,
+    "valorAvaliacao": 248320,
+    "valorDesconto": 0,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 0.00 de área total, 44.80 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715930269",
+    "dataFinal": "19/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715930269#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771593026921.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787715930269.pdf",
+    "numeroMatricula": "54933",
+    "inscricaoImobiliaria": "4060782305870080",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.3162778,
+      "lon": -51.1149676,
+      "precisao": "rua",
+      "endereco": "AVENIDA JAMIL SCAFF, N. SN, Apto 404, BL 5 VAGA N143 | CONJUNTO HABITACIONAL ALEXANDRE URBANAS | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "19/01/2027 10:00:00",
+    "dataLeilao2": "25/01/2027 10:00:00",
+    "valorMinimoLeilao1": 248320,
+    "valorMinimoLeilao2": 148992,
+    "dataDescoberta": "13/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "13/11/2026",
+        "preco": 248320,
+        "valorAvaliacao": 248320,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
     "id": "8787716449297",
     "uf": "PR",
     "cidade": "LONDRINA",
@@ -4891,12 +5379,12 @@
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
-    "preco": 103704.06,
+    "preco": 101111.45,
     "valorAvaliacao": 175000,
-    "valorDesconto": 71295.94,
-    "taxaDesconto": "40.75",
+    "valorDesconto": 73888.55,
+    "taxaDesconto": "42.23",
     "descricao": "Apartamento, 63.41 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716449327",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -4928,6 +5416,13 @@
         "valorAvaliacao": 175000,
         "taxaDesconto": "40.75",
         "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "16/11/2026",
+        "preco": 101111.45,
+        "valorAvaliacao": 175000,
+        "taxaDesconto": "42.23",
+        "modalidade": "Venda Online"
       }
     ],
     "status": "active"
@@ -4983,6 +5478,62 @@
         "data": "31/10/2026",
         "preco": 215917.2,
         "valorAvaliacao": 195000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "8787716527069",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "PEROBINHA",
+    "endereco": "RUA YONEKO SHIME, N. 333, Apto 701, BL 05 VG 164",
+    "tipo": "Apartamento",
+    "areaTotal": "84.98",
+    "areaPrivativa": "46.31",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 200000,
+    "valorAvaliacao": 200000,
+    "valorDesconto": 0,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 84.98 de área total, 46.31 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716527069",
+    "dataFinal": "18/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716527069#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771652706921.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716527069.pdf",
+    "numeroMatricula": "112456",
+    "inscricaoImobiliaria": "5030673204520137",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.2638106,
+      "lon": -51.2017405,
+      "precisao": "endereco",
+      "endereco": "RUA YONEKO SHIME, N. 333, Apto 701, BL 05 VG 164 | PEROBINHA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Exclusivamente à vista (somente recursos próprios)."
+    ],
+    "aceitaFGTS": false,
+    "dataLeilao1": "18/01/2027 10:00:00",
+    "dataLeilao2": "22/01/2027 10:00:00",
+    "valorMinimoLeilao1": 200000,
+    "valorMinimoLeilao2": 177694.1,
+    "dataDescoberta": "13/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "13/11/2026",
+        "preco": 200000,
+        "valorAvaliacao": 200000,
         "taxaDesconto": "0.00",
         "modalidade": "Leilão SFI - Edital Único"
       }
@@ -5087,7 +5638,7 @@
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "06/11/2026",
-    "isNew": true,
+    "isNew": false,
     "historicoValores": [
       {
         "data": "06/11/2026",
@@ -5173,13 +5724,13 @@
     "valorDesconto": 58060.31,
     "taxaDesconto": "42.08",
     "descricao": "Apartamento, 45.88 de área total, 44.22 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716789039",
     "dataFinal": "N/A",
     "processo": "N/A",
     "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "N/A",
-    "averbacaoLeiloes": "Em tratamento",
+    "averbacaoLeiloes": "Averbado",
     "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771678903921.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716789039.pdf",
     "numeroMatricula": "112905",
@@ -5233,6 +5784,13 @@
         "valorAvaliacao": 138000,
         "taxaDesconto": "42.08",
         "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "15/11/2026",
+        "preco": 79939.69,
+        "valorAvaliacao": 138000,
+        "taxaDesconto": "42.07",
+        "modalidade": "Venda Online"
       }
     ],
     "status": "active"
@@ -5260,7 +5818,7 @@
     "processo": "N/A",
     "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "N/A",
-    "averbacaoLeiloes": "Em tratamento",
+    "averbacaoLeiloes": "Averbado",
     "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771683573121.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716835731.pdf",
     "numeroMatricula": "112642",
@@ -5412,6 +5970,59 @@
     "status": "active"
   },
   {
+    "id": "8787718037549",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "CONJUNTO HABITACIONAL JAMILE DEQUECH",
+    "endereco": "RUA BARTHOLOMEU LOPES, N. 625, Apto 102, BL O TERREO",
+    "tipo": "Apartamento",
+    "areaTotal": "75.59",
+    "areaPrivativa": "40.33",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 87233.99,
+    "valorAvaliacao": 149000,
+    "valorDesconto": 61766.009999999995,
+    "taxaDesconto": "41.46",
+    "descricao": "Apartamento, 75.59 de área total, 40.33 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Licitação Aberta",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718037549",
+    "dataFinal": "30/11/2026 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718037549#",
+    "averbacaoLeiloes": "Em tratamento",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771803754921.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787718037549.pdf",
+    "numeroMatricula": "134551",
+    "inscricaoImobiliaria": "6050605203420226",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.3801036,
+      "lon": -51.1389871,
+      "precisao": "endereco",
+      "endereco": "RUA BARTHOLOMEU LOPES, N. 625, Apto 102, BL O TERREO | CONJUNTO HABITACIONAL JAMILE DEQUECH | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataDescoberta": "15/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "15/11/2026",
+        "preco": 87233.99,
+        "valorAvaliacao": 149000,
+        "taxaDesconto": "41.46",
+        "modalidade": "Licitação Aberta"
+      }
+    ],
+    "status": "active"
+  },
+  {
     "id": "8787718074096",
     "uf": "PR",
     "cidade": "LONDRINA",
@@ -5456,7 +6067,7 @@
     "valorMinimoLeilao1": 163250,
     "valorMinimoLeilao2": 140456.46,
     "dataDescoberta": "06/11/2026",
-    "isNew": true,
+    "isNew": false,
     "historicoValores": [
       {
         "data": "06/11/2026",
@@ -5485,12 +6096,12 @@
     "valorDesconto": 75557.02,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 50.91 de área total, 40.33 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Licitação Aberta",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718426391",
-    "dataFinal": "06/11/2026 10:00:00",
+    "dataFinal": "N/A",
     "processo": "N/A",
     "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
-    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718426391#",
+    "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
     "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771842639121.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787718426391.pdf",
@@ -5517,6 +6128,13 @@
         "valorAvaliacao": 191000,
         "taxaDesconto": "39.56",
         "modalidade": "Licitação Aberta"
+      },
+      {
+        "data": "13/11/2026",
+        "preco": 115442.98,
+        "valorAvaliacao": 191000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Online"
       }
     ],
     "status": "active"
@@ -5544,7 +6162,7 @@
     "processo": "N/A",
     "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "N/A",
-    "averbacaoLeiloes": "Em tratamento",
+    "averbacaoLeiloes": "Averbado",
     "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771846131621.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787718461316.pdf",
     "numeroMatricula": "114433",
@@ -5605,7 +6223,7 @@
     "valorDesconto": 79117.3,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 82.54 de área total, 42.38 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787719532462",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -5637,6 +6255,13 @@
         "valorAvaliacao": 200000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "16/11/2026",
+        "preco": 120882.7,
+        "valorAvaliacao": 200000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Online"
       }
     ],
     "status": "active"
