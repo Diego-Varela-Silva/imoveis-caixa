@@ -327,7 +327,7 @@
         "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8444404561471",
@@ -459,7 +459,7 @@
     "preco": 100634.85,
     "valorAvaliacao": 185000,
     "valorDesconto": 84365.15,
-    "taxaDesconto": "45.6",
+    "taxaDesconto": "45.61",
     "descricao": "Apartamento, 76.03 de área total, 42.69 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8444416698540",
@@ -569,6 +569,63 @@
     "status": "active"
   },
   {
+    "id": "8444420835211",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "NOVA OLINDA",
+    "endereco": "AVENIDA CLARICE DE LIMA CASTRO, N. 255, Apto 24, BL 12",
+    "tipo": "Apartamento",
+    "areaTotal": "51.23",
+    "areaPrivativa": "45.25",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "0",
+    "preco": 137000,
+    "valorAvaliacao": 137000,
+    "valorDesconto": 0,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 51.23 de área total, 45.25 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8444420835211",
+    "dataFinal": "25/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8444420835211#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F844442083521121.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8444420835211.pdf",
+    "numeroMatricula": "70012",
+    "inscricaoImobiliaria": "05030579202630184",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.2765822,
+      "lon": -51.1899297,
+      "precisao": "endereco",
+      "endereco": "AVENIDA CLARICE DE LIMA CASTRO, N. 255, Apto 24, BL 12 | NOVA OLINDA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "25/01/2027 10:00:00",
+    "dataLeilao2": "29/01/2027 10:00:00",
+    "valorMinimoLeilao1": 137000,
+    "valorMinimoLeilao2": 109188.69,
+    "dataDescoberta": "26/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "26/11/2026",
+        "preco": 137000,
+        "valorAvaliacao": 137000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
     "id": "8444425187862",
     "uf": "PR",
     "cidade": "LONDRINA",
@@ -637,10 +694,10 @@
     "areaTerreno": "125.44",
     "quartos": "2",
     "garagem": "0",
-    "preco": 206337,
+    "preco": 192011.87,
     "valorAvaliacao": 206337,
-    "valorDesconto": 0,
-    "taxaDesconto": "0.00",
+    "valorDesconto": 14325.130000000005,
+    "taxaDesconto": "6.95",
     "descricao": "Casa, 81.35 de área total, 67.81 de área privativa, 125.44 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha.",
     "modalidade": "Leilão SFI - Edital Único",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8444426118562",
@@ -677,6 +734,13 @@
         "valorAvaliacao": 206337,
         "taxaDesconto": "0.00",
         "modalidade": "Leilão SFI - Edital Único"
+      },
+      {
+        "data": "26/11/2026",
+        "preco": 192011.87,
+        "valorAvaliacao": 206337,
+        "taxaDesconto": "6.95",
+        "modalidade": "Leilão SFI - Edital Único"
       }
     ],
     "status": "active"
@@ -693,12 +757,12 @@
     "areaTerreno": "126.15",
     "quartos": "2",
     "garagem": "1",
-    "preco": 107948.25,
+    "preco": 105107.5,
     "valorAvaliacao": 188000,
-    "valorDesconto": 80051.75,
-    "taxaDesconto": "42.59",
+    "valorDesconto": 82892.5,
+    "taxaDesconto": "44.09",
     "descricao": "Casa, 54.70 de área total, 54.70 de área privativa, 126.15 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8444427548668",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -752,9 +816,16 @@
         "valorAvaliacao": 188000,
         "taxaDesconto": "42.59",
         "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "26/11/2026",
+        "preco": 105107.5,
+        "valorAvaliacao": 188000,
+        "taxaDesconto": "44.09",
+        "modalidade": "Venda Online"
       }
     ],
-    "status": "unavailable"
+    "status": "active"
   },
   {
     "id": "8444435739558",
@@ -1102,7 +1173,7 @@
     "valorDesconto": 87029.03,
     "taxaDesconto": "39.56",
     "descricao": "Casa, 120.12 de área total, 51.46 de área privativa, 113.70 de área do terreno,  3 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8555524073301",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -1140,6 +1211,13 @@
         "valorAvaliacao": 220000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "26/11/2026",
+        "preco": 132970.97,
+        "valorAvaliacao": 220000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -1213,10 +1291,10 @@
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787701195014",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878770119501421.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787701195014.pdf",
     "numeroMatricula": "95161",
     "inscricaoImobiliaria": "5030699203150156",
@@ -1227,11 +1305,8 @@
       "precisao": "endereco",
       "endereco": "RUA OMAR MAZZEI GUIMARAES, N. 74, Apto 304, BL 10 | JARDIM MARIA LUIZA | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "31/10/2026",
     "isNew": false,
     "historicoValores": [
@@ -1343,7 +1418,7 @@
     "valorDesconto": 75161.43,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 77.58 de área total, 46.65 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787702082353",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -1381,6 +1456,13 @@
         "valorAvaliacao": 190000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "26/11/2026",
+        "preco": 114838.57,
+        "valorAvaliacao": 190000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -1406,10 +1488,10 @@
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787702327356",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878770232735621.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787702327356.pdf",
     "numeroMatricula": "101047",
     "inscricaoImobiliaria": "5030759106130106",
@@ -1420,11 +1502,8 @@
       "precisao": "endereco",
       "endereco": "RUA OSEIAS FURTOSO, N. 1051, Apto 202, BL 07, VAGA N 57 | LEONOR | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "31/10/2026",
     "isNew": false,
     "historicoValores": [
@@ -1509,6 +1588,63 @@
         "data": "23/11/2026",
         "preco": 202000,
         "valorAvaliacao": 202000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "8787703132036",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "JARDIM MORUMBI",
+    "endereco": "ESTRADA DOS PIONEIROS, N. 250, Apto 402,  BL 02 VG GARAGEM 335",
+    "tipo": "Apartamento",
+    "areaTotal": "50.46",
+    "areaPrivativa": "41.14",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 239700,
+    "valorAvaliacao": 239700,
+    "valorDesconto": 0,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 50.46 de área total, 41.14 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787703132036",
+    "dataFinal": "25/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787703132036#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878770313203621.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787703132036.pdf",
+    "numeroMatricula": "18111",
+    "inscricaoImobiliaria": "4050198101610030",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.3115864,
+      "lon": -51.1292673,
+      "precisao": "endereco",
+      "endereco": "ESTRADA DOS PIONEIROS, N. 250, Apto 402,  BL 02 VG GARAGEM 335 | JARDIM MORUMBI | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "25/01/2027 10:00:00",
+    "dataLeilao2": "29/01/2027 10:00:00",
+    "valorMinimoLeilao1": 239700,
+    "valorMinimoLeilao2": 145951.94,
+    "dataDescoberta": "26/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "26/11/2026",
+        "preco": 239700,
+        "valorAvaliacao": 239700,
         "taxaDesconto": "0.00",
         "modalidade": "Leilão SFI - Edital Único"
       }
@@ -1733,6 +1869,58 @@
     }
   },
   {
+    "id": "8787704475875",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "COLINAS",
+    "endereco": "RUA OLYMPIO THEODORO, N. 230, Apto 404, 4 PAV BL 17 VAGA 63",
+    "tipo": "Apartamento",
+    "areaTotal": "47.07",
+    "areaPrivativa": "41.14",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 117860.63,
+    "valorAvaliacao": 195000,
+    "valorDesconto": 77139.37,
+    "taxaDesconto": "39.56",
+    "descricao": "Apartamento, 47.07 de área total, 41.14 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Licitação Aberta",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787704475875",
+    "dataFinal": "09/12/2026 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787704475875#",
+    "averbacaoLeiloes": "Em tratamento",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878770447587521.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787704475875.pdf",
+    "numeroMatricula": "123589",
+    "inscricaoImobiliaria": "6010536102640272",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.3333373,
+      "lon": -51.2169,
+      "precisao": "endereco",
+      "endereco": "RUA OLYMPIO THEODORO, N. 230, Apto 404, 4 PAV BL 17 VAGA 63 | COLINAS | LONDRINA"
+    },
+    "formasPagamento": [
+      "Exclusivamente à vista (somente recursos próprios)."
+    ],
+    "aceitaFGTS": false,
+    "dataDescoberta": "26/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "26/11/2026",
+        "preco": 117860.63,
+        "valorAvaliacao": 195000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Licitação Aberta"
+      }
+    ],
+    "status": "active"
+  },
+  {
     "id": "8787704736105",
     "uf": "PR",
     "cidade": "LONDRINA",
@@ -1914,14 +2102,14 @@
     "valorDesconto": 69258.92,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 58.18 de área total, 47.70 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787705699580",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878770569958021.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787705699580.pdf",
     "numeroMatricula": "101358",
     "inscricaoImobiliaria": "5030711304450110",
@@ -1932,11 +2120,8 @@
       "precisao": "endereco",
       "endereco": "RUA OMAR MAZZEI GUIMARAES, N. 715, Apto 402, BLOCO 07, VAGA 120 | JARDIM MARIA LUIZA | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "31/10/2026",
     "isNew": false,
     "historicoValores": [
@@ -1953,6 +2138,13 @@
         "valorAvaliacao": 170000,
         "taxaDesconto": "40.75",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "26/11/2026",
+        "preco": 100741.08,
+        "valorAvaliacao": 170000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -2010,6 +2202,58 @@
         "valorAvaliacao": 168000,
         "taxaDesconto": "0.00",
         "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "8787708334770",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "COLINAS",
+    "endereco": "RUA OLYMPIO THEODORO, N. 1055, Apto 301, PAV 03 BL 10 VG 282",
+    "tipo": "Apartamento",
+    "areaTotal": "0.00",
+    "areaPrivativa": "41.14",
+    "areaTerreno": "0.00",
+    "quartos": "0",
+    "garagem": "1",
+    "preco": 101858.33,
+    "valorAvaliacao": 180000,
+    "valorDesconto": 78141.67,
+    "taxaDesconto": "43.42",
+    "descricao": "Apartamento, 0.00 de área total, 41.14 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
+    "modalidade": "Licitação Aberta",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787708334770",
+    "dataFinal": "14/12/2026 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787708334770#",
+    "averbacaoLeiloes": "Em tratamento",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878770833477021.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787708334770.pdf",
+    "numeroMatricula": "123470",
+    "inscricaoImobiliaria": "06010536102640153",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.3333373,
+      "lon": -51.2169,
+      "precisao": "endereco",
+      "endereco": "RUA OLYMPIO THEODORO, N. 1055, Apto 301, PAV 03 BL 10 VG 282 | COLINAS | LONDRINA"
+    },
+    "formasPagamento": [
+      "Exclusivamente à vista (somente recursos próprios)."
+    ],
+    "aceitaFGTS": false,
+    "dataDescoberta": "26/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "26/11/2026",
+        "preco": 101858.33,
+        "valorAvaliacao": 180000,
+        "taxaDesconto": "43.42",
+        "modalidade": "Licitação Aberta"
       }
     ],
     "status": "active"
@@ -2088,7 +2332,7 @@
     "valorDesconto": 72296,
     "taxaDesconto": "45.19",
     "descricao": "Apartamento, 63.33 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787708426801",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -2163,6 +2407,13 @@
         "valorAvaliacao": 160000,
         "taxaDesconto": "45.18",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "26/11/2026",
+        "preco": 87704,
+        "valorAvaliacao": 160000,
+        "taxaDesconto": "45.19",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -2241,7 +2492,7 @@
     "valorDesconto": 75161.43,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 77.17 de área total, 46.65 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787708468490",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -2279,6 +2530,13 @@
         "valorAvaliacao": 190000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "26/11/2026",
+        "preco": 114838.57,
+        "valorAvaliacao": 190000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -2300,14 +2558,14 @@
     "valorDesconto": 80085.89,
     "taxaDesconto": "41.07",
     "descricao": "Apartamento, 90.09 de área total, 47.44 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787708604360",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878770860436021.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787708604360.pdf",
     "numeroMatricula": "111663",
     "inscricaoImobiliaria": "5030674307610120",
@@ -2318,11 +2576,8 @@
       "precisao": "endereco",
       "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1055, Apto 204, BL 05 | MORADAS DE PORTUGAL | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "31/10/2026",
     "isNew": false,
     "historicoValores": [
@@ -2339,6 +2594,13 @@
         "valorAvaliacao": 195000,
         "taxaDesconto": "41.07",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "26/11/2026",
+        "preco": 114914.11,
+        "valorAvaliacao": 195000,
+        "taxaDesconto": "41.07",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -2449,6 +2711,63 @@
     "status": "active"
   },
   {
+    "id": "8787708903413",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "CIDADE INDUSTRIAL 2",
+    "endereco": "RUA AKEO HASUDA, N. 200, Apto 201, BL 2 VG GARAGEM 149 M05",
+    "tipo": "Apartamento",
+    "areaTotal": "79.31",
+    "areaPrivativa": "40.82",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 194000,
+    "valorAvaliacao": 194000,
+    "valorDesconto": 0,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 79.31 de área total, 40.82 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787708903413",
+    "dataFinal": "25/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787708903413#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878770890341321.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787708903413.pdf",
+    "numeroMatricula": "19463",
+    "inscricaoImobiliaria": "4050209407400021",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.3065663,
+      "lon": -51.1084421,
+      "precisao": "endereco",
+      "endereco": "RUA AKEO HASUDA, N. 200, Apto 201, BL 2 VG GARAGEM 149 M05 | CIDADE INDUSTRIAL 2 | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "25/01/2027 10:00:00",
+    "dataLeilao2": "29/01/2027 10:00:00",
+    "valorMinimoLeilao1": 194000,
+    "valorMinimoLeilao2": 156902.04,
+    "dataDescoberta": "26/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "26/11/2026",
+        "preco": 194000,
+        "valorAvaliacao": 194000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
     "id": "8787709139830",
     "uf": "PR",
     "cidade": "LONDRINA",
@@ -2501,6 +2820,59 @@
         "valorAvaliacao": 187000,
         "taxaDesconto": "0.00",
         "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "8787709207143",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "BOUL PORTAL DO NORTE",
+    "endereco": "AVENIDA PREFEITO MILTON RIBEIRO MENEZES, N. 635, Apto 206, PAV 01 T 09 VG 526",
+    "tipo": "Apartamento",
+    "areaTotal": "43.13",
+    "areaPrivativa": "43.13",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 106667.03,
+    "valorAvaliacao": 180000,
+    "valorDesconto": 73332.97,
+    "taxaDesconto": "40.75",
+    "descricao": "Apartamento, 43.13 de área total, 43.13 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Licitação Aberta",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709207143",
+    "dataFinal": "14/12/2026 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709207143#",
+    "averbacaoLeiloes": "Em tratamento",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878770920714321.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787709207143.pdf",
+    "numeroMatricula": "106207",
+    "inscricaoImobiliaria": "07020890508610526",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.2799039,
+      "lon": -51.147129,
+      "precisao": "endereco",
+      "endereco": "AVENIDA PREFEITO MILTON RIBEIRO MENEZES, N. 635, Apto 206, PAV 01 T 09 VG 526 | BOUL PORTAL DO NORTE | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataDescoberta": "26/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "26/11/2026",
+        "preco": 106667.03,
+        "valorAvaliacao": 180000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Licitação Aberta"
       }
     ],
     "status": "active"
@@ -2627,14 +2999,14 @@
     "valorDesconto": 75161.43,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 58.02 de área total, 47.44 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709517843",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878770951784321.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787709517843.pdf",
     "numeroMatricula": "111839",
     "inscricaoImobiliaria": "503067307610296",
@@ -2645,11 +3017,8 @@
       "precisao": "endereco",
       "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1055, Apto 404, BLOCO B, VAGA 91 | JARDIM MARIA CELINA | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "31/10/2026",
     "isNew": false,
     "historicoValores": [
@@ -2666,6 +3035,70 @@
         "valorAvaliacao": 190000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "26/11/2026",
+        "preco": 114838.57,
+        "valorAvaliacao": 190000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "8787709520887",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "JARDIM MARIA CELINA",
+    "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1055, Apto 101, BL 11 VG GARAGEM 77",
+    "tipo": "Apartamento",
+    "areaTotal": "90.09",
+    "areaPrivativa": "47.44",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 170000,
+    "valorAvaliacao": 170000,
+    "valorDesconto": 0,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 90.09 de área total, 47.44 de área privativa, 0.00 de área do terreno,  2 qto(s), 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709520887",
+    "dataFinal": "25/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709520887#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878770952088721.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787709520887.pdf",
+    "numeroMatricula": "111824",
+    "inscricaoImobiliaria": "05030674307610281",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.2630335,
+      "lon": -51.2012548,
+      "precisao": "endereco",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1055, Apto 101, BL 11 VG GARAGEM 77 | JARDIM MARIA CELINA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "25/01/2027 10:00:00",
+    "dataLeilao2": "29/01/2027 10:00:00",
+    "valorMinimoLeilao1": 170000,
+    "valorMinimoLeilao2": 119672.39,
+    "dataDescoberta": "26/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "26/11/2026",
+        "preco": 170000,
+        "valorAvaliacao": 170000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
       }
     ],
     "status": "active"
@@ -2813,10 +3246,10 @@
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710218307",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771021830721.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787710218307.pdf",
     "numeroMatricula": "110667",
     "inscricaoImobiliaria": "7020873104460067",
@@ -2827,11 +3260,8 @@
       "precisao": "endereco",
       "endereco": "RUA ELOY MELLO GUIDES, N. 45, Apto 103, BL 05, TERREO, VAGA Nº 214 | CONJUNTO SEMIRAMIS BARROS BRAGA | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "31/10/2026",
     "isNew": false,
     "historicoValores": [
@@ -2855,6 +3285,63 @@
         "valorAvaliacao": 184000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Direta Online"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "8787710672067",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "JARDIM MARIA CELINA",
+    "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1450, Apto 24, BL 08 VG GARAGEM 151",
+    "tipo": "Apartamento",
+    "areaTotal": "95.71",
+    "areaPrivativa": "48.96",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 135000,
+    "valorAvaliacao": 135000,
+    "valorDesconto": 0,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 95.71 de área total, 48.96 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710672067",
+    "dataFinal": "25/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710672067#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771067206721.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787710672067.pdf",
+    "numeroMatricula": "109805",
+    "inscricaoImobiliaria": "05030737400080120",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.2625207,
+      "lon": -51.2052597,
+      "precisao": "endereco",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1450, Apto 24, BL 08 VG GARAGEM 151 | JARDIM MARIA CELINA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "25/01/2027 10:00:00",
+    "dataLeilao2": "29/01/2027 10:00:00",
+    "valorMinimoLeilao1": 135000,
+    "valorMinimoLeilao2": 128907.59,
+    "dataDescoberta": "26/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "26/11/2026",
+        "preco": 135000,
+        "valorAvaliacao": 135000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
       }
     ],
     "status": "active"
@@ -2937,10 +3424,10 @@
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710704210",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771070421021.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787710704210.pdf",
     "numeroMatricula": "114180",
     "inscricaoImobiliaria": "05030674408610227",
@@ -2951,11 +3438,8 @@
       "precisao": "endereco",
       "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 103, BL 09 | JARDIM MARIA CELINA | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "01/11/2026",
     "isNew": false,
     "historicoValores": [
@@ -3056,10 +3540,10 @@
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710859876",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771085987621.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787710859876.pdf",
     "numeroMatricula": "114219",
     "inscricaoImobiliaria": "05030674408610266",
@@ -3070,11 +3554,8 @@
       "precisao": "endereco",
       "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 402, BL 10, VAGA 365 | JARDIM MARIA CELINA | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "01/11/2026",
     "isNew": false,
     "historicoValores": [
@@ -3219,10 +3700,10 @@
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787711654283",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771165428321.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787711654283.pdf",
     "numeroMatricula": "111",
     "inscricaoImobiliaria": "05030674307610284",
@@ -3233,11 +3714,8 @@
       "precisao": "endereco",
       "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1055, Apto 104, BL 11 VAGA Nº 184-PNE | JARDIM MARIA CELINA | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "31/10/2026",
     "isNew": false,
     "historicoValores": [
@@ -3266,6 +3744,116 @@
     "status": "active"
   },
   {
+    "id": "8787711717048",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "JARDIM MARIA CELINA",
+    "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1055, Apto 604, TIPO B  BL 10 VG 75",
+    "tipo": "Apartamento",
+    "areaTotal": "90.09",
+    "areaPrivativa": "47.44",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 103704.06,
+    "valorAvaliacao": 175000,
+    "valorDesconto": 71295.94,
+    "taxaDesconto": "40.75",
+    "descricao": "Apartamento, 90.09 de área total, 47.44 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Licitação Aberta",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787711717048",
+    "dataFinal": "14/12/2026 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787711717048#",
+    "averbacaoLeiloes": "Em tratamento",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771171704821.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787711717048.pdf",
+    "numeroMatricula": "111819",
+    "inscricaoImobiliaria": "05030674307610276",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.2630335,
+      "lon": -51.2012548,
+      "precisao": "endereco",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1055, Apto 604, TIPO B  BL 10 VG 75 | JARDIM MARIA CELINA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataDescoberta": "26/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "26/11/2026",
+        "preco": 103704.06,
+        "valorAvaliacao": 175000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Licitação Aberta"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "8787711746927",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "JARDIM MARIA CELINA",
+    "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1550, Apto 102, BL 14 VG GARAGEM 185",
+    "tipo": "Apartamento",
+    "areaTotal": "55.66",
+    "areaPrivativa": "48.96",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 218000,
+    "valorAvaliacao": 218000,
+    "valorDesconto": 0,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 55.66 de área total, 48.96 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787711746927",
+    "dataFinal": "25/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787711746927#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771174692721.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787711746927.pdf",
+    "numeroMatricula": "112337",
+    "inscricaoImobiliaria": "05030737400090210",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.2625171,
+      "lon": -51.2059272,
+      "precisao": "endereco",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1550, Apto 102, BL 14 VG GARAGEM 185 | JARDIM MARIA CELINA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "25/01/2027 10:00:00",
+    "dataLeilao2": "29/01/2027 10:00:00",
+    "valorMinimoLeilao1": 218000,
+    "valorMinimoLeilao2": 140735.31,
+    "dataDescoberta": "26/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "26/11/2026",
+        "preco": 218000,
+        "valorAvaliacao": 218000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
     "id": "8787712299266",
     "uf": "PR",
     "cidade": "LONDRINA",
@@ -3286,10 +3874,10 @@
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712299266",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Em tratamento",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771229926621.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787712299266.pdf",
     "numeroMatricula": "115262",
     "inscricaoImobiliaria": "5030674408610288",
@@ -3300,11 +3888,8 @@
       "precisao": "endereco",
       "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 204, BL 11, TIPO B | JARDIM MARIA CELINA | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "01/11/2026",
     "isNew": false,
     "historicoValores": [
@@ -3699,10 +4284,10 @@
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712986263",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771298626321.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787712986263.pdf",
     "numeroMatricula": "112219",
     "inscricaoImobiliaria": "5030737400090092",
@@ -3713,11 +4298,8 @@
       "precisao": "endereco",
       "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1550, Apto 304, BL 06 | JARDIM MARIA CELINA | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "02/11/2026",
     "isNew": false,
     "historicoValores": [
@@ -3935,10 +4517,10 @@
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713115860",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771311586021.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713115860.pdf",
     "numeroMatricula": "114048",
     "inscricaoImobiliaria": "05030674408610095",
@@ -3949,11 +4531,8 @@
       "precisao": "endereco",
       "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 303, BL 04 VG 211 | JARDIM MARIA CELINA | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "01/11/2026",
     "isNew": false,
     "historicoValores": [
@@ -4046,7 +4625,7 @@
         "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787713152501",
@@ -4252,10 +4831,10 @@
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713408999",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Em tratamento",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771340899921.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713408999.pdf",
     "numeroMatricula": "114083",
     "inscricaoImobiliaria": "5030674408610130",
@@ -4266,11 +4845,8 @@
       "precisao": "endereco",
       "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 502, BL 05 VG 249 | JARDIM MARIA CELINA | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "01/11/2026",
     "isNew": false,
     "historicoValores": [
@@ -4287,6 +4863,59 @@
         "valorAvaliacao": 193000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Direta Online"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "8787713665118",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "CONJUNTO HABITACIONAL JAMILE DEQUECH",
+    "endereco": "RUA BARTHOLOMEU LOPES, N. 585, Apto AP 40, BL B",
+    "tipo": "Apartamento",
+    "areaTotal": "74.70",
+    "areaPrivativa": "42.56",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 119069.46,
+    "valorAvaliacao": 197000,
+    "valorDesconto": 77930.54,
+    "taxaDesconto": "39.56",
+    "descricao": "Apartamento, 74.70 de área total, 42.56 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Licitação Aberta",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713665118",
+    "dataFinal": "10/12/2026 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713665118#",
+    "averbacaoLeiloes": "Em tratamento",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771366511821.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713665118.pdf",
+    "numeroMatricula": "129396",
+    "inscricaoImobiliaria": "06050605306790001",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.3801036,
+      "lon": -51.1389871,
+      "precisao": "endereco",
+      "endereco": "RUA BARTHOLOMEU LOPES, N. 585, Apto AP 40, BL B | CONJUNTO HABITACIONAL JAMILE DEQUECH | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataDescoberta": "26/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "26/11/2026",
+        "preco": 119069.46,
+        "valorAvaliacao": 197000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Licitação Aberta"
       }
     ],
     "status": "active"
@@ -4370,7 +4999,7 @@
         "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787713732494",
@@ -4421,6 +5050,59 @@
     }
   },
   {
+    "id": "8787713747068",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "JARDIM MARIA CELINA",
+    "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1550, Apto 202,  BLOCO 03  VAGA 20",
+    "tipo": "Apartamento",
+    "areaTotal": "55.66",
+    "areaPrivativa": "48.96",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 99555.89,
+    "valorAvaliacao": 168000,
+    "valorDesconto": 68444.11,
+    "taxaDesconto": "40.75",
+    "descricao": "Apartamento, 55.66 de área total, 48.96 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Licitação Aberta",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713747068",
+    "dataFinal": "09/12/2026 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713747068#",
+    "averbacaoLeiloes": "Em tratamento",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771374706821.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713747068.pdf",
+    "numeroMatricula": "112",
+    "inscricaoImobiliaria": "5030737400090038",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.2625171,
+      "lon": -51.2059272,
+      "precisao": "endereco",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1550, Apto 202,  BLOCO 03  VAGA 20 | JARDIM MARIA CELINA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataDescoberta": "26/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "26/11/2026",
+        "preco": 99555.89,
+        "valorAvaliacao": 168000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Licitação Aberta"
+      }
+    ],
+    "status": "active"
+  },
+  {
     "id": "8787713765210",
     "uf": "PR",
     "cidade": "LONDRINA",
@@ -4441,10 +5123,10 @@
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713765210",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771376521021.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713765210.pdf",
     "numeroMatricula": "108714",
     "inscricaoImobiliaria": "5030763100990019",
@@ -4455,11 +5137,8 @@
       "precisao": "endereco",
       "endereco": "AVENIDA GIOCONDO MATURI, N. 1500, Apto 503, BL 01, 5º PAVIMENTO, VAGA Nº 18 | JARDIM MARIA CELINA | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "31/10/2026",
     "isNew": false,
     "historicoValores": [
@@ -4508,10 +5187,10 @@
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713918121",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771391812121.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713918121.pdf",
     "numeroMatricula": "109483",
     "inscricaoImobiliaria": "05030763100980127",
@@ -4522,11 +5201,8 @@
       "precisao": "endereco",
       "endereco": "AVENIDA GIOCONDO MATURI, N. 1500, Apto 403, BL 09, 4º PAVIMENTO, VAGA Nº288 | JARDIM MARIA CELINA | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "31/10/2026",
     "isNew": false,
     "historicoValores": [
@@ -5163,10 +5839,10 @@
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787714972286",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771497228621.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787714972286.pdf",
     "numeroMatricula": "130160",
     "inscricaoImobiliaria": "6050605206780159",
@@ -5177,11 +5853,8 @@
       "precisao": "endereco",
       "endereco": "RUA BARTHOLOMEU LOPES, N. 585, Apto 403, 403 | CONJUNTO HABITACIONAL JAMILE DEQUECH | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "31/10/2026",
     "isNew": false,
     "historicoValores": [
@@ -5291,10 +5964,10 @@
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715645785",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Em tratamento",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771564578521.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787715645785.pdf",
     "numeroMatricula": "111317",
     "inscricaoImobiliaria": "7020871104730107",
@@ -5305,11 +5978,8 @@
       "precisao": "endereco",
       "endereco": "RUA APARECIDA FONSECA BARBOSA, N. 57, Apto 303, BL 07 VG 185 | CONJUNTO SEMIRAMIS BARROS BRAGA | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "31/10/2026",
     "isNew": false,
     "historicoValores": [
@@ -5347,14 +6017,14 @@
     "valorDesconto": 82281.99,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 42.38 de área total, 42.38 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715675005",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771567500521.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787715675005.pdf",
     "numeroMatricula": "111104",
     "inscricaoImobiliaria": "05030763100990317",
@@ -5365,11 +6035,8 @@
       "precisao": "endereco",
       "endereco": "AVENIDA GIOCONDO MATURI, N. 1500, Apto 301, TIPO 01 PV 03 BL 10 VG 309 | JARDIM MARIA CELINA | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "31/10/2026",
     "isNew": false,
     "historicoValores": [
@@ -5386,6 +6053,13 @@
         "valorAvaliacao": 208000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "26/11/2026",
+        "preco": 125718.01,
+        "valorAvaliacao": 208000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -5483,10 +6157,10 @@
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
-    "preco": 220000,
+    "preco": 165792.83,
     "valorAvaliacao": 220000,
-    "valorDesconto": 0,
-    "taxaDesconto": "0.00",
+    "valorDesconto": 54207.17000000001,
+    "taxaDesconto": "24.64",
     "descricao": "Apartamento, 84.98 de área total, 46.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Leilão SFI - Edital Único",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715680033",
@@ -5523,6 +6197,13 @@
         "preco": 220000,
         "valorAvaliacao": 220000,
         "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      },
+      {
+        "data": "26/11/2026",
+        "preco": 165792.83,
+        "valorAvaliacao": 220000,
+        "taxaDesconto": "24.64",
         "modalidade": "Leilão SFI - Edital Único"
       }
     ],
@@ -5659,7 +6340,7 @@
     "valorDesconto": 68444.11,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 52.81 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715762030",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -5726,6 +6407,13 @@
         "valorAvaliacao": 168000,
         "taxaDesconto": "40.75",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "26/11/2026",
+        "preco": 99555.89,
+        "valorAvaliacao": 168000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -5850,6 +6538,116 @@
     "status": "active"
   },
   {
+    "id": "8787715974118",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "CONJUNTO HABITACIONAL ALEXANDRE URBANAS",
+    "endereco": "AVENIDA JAMIL SCAFF, N. 500, Apto 303, BL 03 VG GARAGEM 158",
+    "tipo": "Apartamento",
+    "areaTotal": "71.46",
+    "areaPrivativa": "40.54",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 217846.04,
+    "valorAvaliacao": 205000,
+    "valorDesconto": -12846.040000000008,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 71.46 de área total, 40.54 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715974118",
+    "dataFinal": "25/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715974118#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771597411821.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787715974118.pdf",
+    "numeroMatricula": "54961",
+    "inscricaoImobiliaria": "4060782305870043",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.3162778,
+      "lon": -51.1149676,
+      "precisao": "endereco",
+      "endereco": "AVENIDA JAMIL SCAFF, N. 500, Apto 303, BL 03 VG GARAGEM 158 | CONJUNTO HABITACIONAL ALEXANDRE URBANAS | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "25/01/2027 10:00:00",
+    "dataLeilao2": "29/01/2027 10:00:00",
+    "valorMinimoLeilao1": 217846.04,
+    "valorMinimoLeilao2": 123000,
+    "dataDescoberta": "26/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "26/11/2026",
+        "preco": 217846.04,
+        "valorAvaliacao": 205000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "8787716390853",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "PEROBINHA",
+    "endereco": "RUA YONEKO SHIME, N. 333, Apto AP 70, BL 7",
+    "tipo": "Apartamento",
+    "areaTotal": "55.29",
+    "areaPrivativa": "46.31",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 132970.97,
+    "valorAvaliacao": 220000,
+    "valorDesconto": 87029.03,
+    "taxaDesconto": "39.56",
+    "descricao": "Apartamento, 55.29 de área total, 46.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Licitação Aberta",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716390853",
+    "dataFinal": "10/12/2026 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716390853#",
+    "averbacaoLeiloes": "Em tratamento",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771639085321.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716390853.pdf",
+    "numeroMatricula": "112487",
+    "inscricaoImobiliaria": "05030673204520196",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.2638106,
+      "lon": -51.2017405,
+      "precisao": "endereco",
+      "endereco": "RUA YONEKO SHIME, N. 333, Apto AP 70, BL 7 | PEROBINHA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataDescoberta": "26/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "26/11/2026",
+        "preco": 132970.97,
+        "valorAvaliacao": 220000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Licitação Aberta"
+      }
+    ],
+    "status": "active"
+  },
+  {
     "id": "8787716449297",
     "uf": "PR",
     "cidade": "LONDRINA",
@@ -5925,10 +6723,10 @@
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716449327",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771644932721.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716449327.pdf",
     "numeroMatricula": "113566",
     "inscricaoImobiliaria": "7020871104730221",
@@ -5939,11 +6737,8 @@
       "precisao": "endereco",
       "endereco": "RUA APARECIDA FONSECA BARBOSA, N. 57, Apto 401, BL 14 VG 145 | CONJUNTO SEMIRAMIS BARROS BRAGA | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "31/10/2026",
     "isNew": false,
     "historicoValores": [
@@ -6096,10 +6891,10 @@
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
-    "preco": 220000,
+    "preco": 132000,
     "valorAvaliacao": 220000,
-    "valorDesconto": 0,
-    "taxaDesconto": "0.00",
+    "valorDesconto": 88000,
+    "taxaDesconto": "40.00",
     "descricao": "Apartamento, 0.00 de área total, 46.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Leilão SFI - Edital Único",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716564169",
@@ -6137,6 +6932,13 @@
         "valorAvaliacao": 220000,
         "taxaDesconto": "0.00",
         "modalidade": "Leilão SFI - Edital Único"
+      },
+      {
+        "data": "26/11/2026",
+        "preco": 132000,
+        "valorAvaliacao": 220000,
+        "taxaDesconto": "40.00",
+        "modalidade": "Leilão SFI - Edital Único"
       }
     ],
     "status": "active"
@@ -6156,7 +6958,7 @@
     "preco": 90746.77,
     "valorAvaliacao": 155000,
     "valorDesconto": 64253.229999999996,
-    "taxaDesconto": "41.46",
+    "taxaDesconto": "41.45",
     "descricao": "Apartamento, 57.66 de área total, 42.55 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Licitação Aberta",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716578283",
@@ -6252,6 +7054,120 @@
     "status": "active"
   },
   {
+    "id": "8787716699781",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "PEROBINHA",
+    "endereco": "RUA YONEKO SHIME, N. 333, Apto 202, BL 07 VG GARAGEM 75",
+    "tipo": "Apartamento",
+    "areaTotal": "84.97",
+    "areaPrivativa": "46.31",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 194000,
+    "valorAvaliacao": 194000,
+    "valorDesconto": 0,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 84.97 de área total, 46.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716699781",
+    "dataFinal": "25/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716699781#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771669978121.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716699781.pdf",
+    "numeroMatricula": "112577",
+    "inscricaoImobiliaria": "05030673204520174",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.2638106,
+      "lon": -51.2017405,
+      "precisao": "endereco",
+      "endereco": "RUA YONEKO SHIME, N. 333, Apto 202, BL 07 VG GARAGEM 75 | PEROBINHA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "25/01/2027 10:00:00",
+    "dataLeilao2": "29/01/2027 10:00:00",
+    "valorMinimoLeilao1": 194000,
+    "valorMinimoLeilao2": 116400,
+    "dataDescoberta": "26/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "26/11/2026",
+        "preco": 194000,
+        "valorAvaliacao": 194000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "8787716737845",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "PEROBINHA",
+    "endereco": "RUA YONEKO SHIME, N. 333, Apto 401, BL 07   VG GARAGEM 82",
+    "tipo": "Apartamento",
+    "areaTotal": "84.97",
+    "areaPrivativa": "46.31",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 194000,
+    "valorAvaliacao": 194000,
+    "valorDesconto": 0,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 84.97 de área total, 46.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716737845",
+    "dataFinal": "25/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716737845#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771673784521.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716737845.pdf",
+    "numeroMatricula": "112576",
+    "inscricaoImobiliaria": "05030673204520181",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.2638106,
+      "lon": -51.2017405,
+      "precisao": "endereco",
+      "endereco": "RUA YONEKO SHIME, N. 333, Apto 401, BL 07   VG GARAGEM 82 | PEROBINHA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "25/01/2027 10:00:00",
+    "dataLeilao2": "29/01/2027 10:00:00",
+    "valorMinimoLeilao1": 194000,
+    "valorMinimoLeilao2": 176279.12,
+    "dataDescoberta": "26/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "26/11/2026",
+        "preco": 194000,
+        "valorAvaliacao": 194000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
     "id": "8787716789039",
     "uf": "PR",
     "cidade": "LONDRINA",
@@ -6272,10 +7188,10 @@
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716789039",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771678903921.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716789039.pdf",
     "numeroMatricula": "112905",
     "inscricaoImobiliaria": "7030040100580002",
@@ -6286,11 +7202,8 @@
       "precisao": "endereco",
       "endereco": "RUA JOAO VITOR DA SILVA SOBRINHO, N. 155, Apto 02, BLOCO A | CONJUNTO VIVI XAVIER | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
     "historicoValores": [
@@ -6404,7 +7317,7 @@
         "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787716960510",
@@ -6418,10 +7331,10 @@
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
-    "preco": 228000,
+    "preco": 157780.46,
     "valorAvaliacao": 228000,
-    "valorDesconto": 0,
-    "taxaDesconto": "0.00",
+    "valorDesconto": 70219.54000000001,
+    "taxaDesconto": "30.80",
     "descricao": "Apartamento, 53.69 de área total, 43.60 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Leilão SFI - Edital Único",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716960510",
@@ -6458,6 +7371,13 @@
         "preco": 228000,
         "valorAvaliacao": 228000,
         "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      },
+      {
+        "data": "26/11/2026",
+        "preco": 157780.46,
+        "valorAvaliacao": 228000,
+        "taxaDesconto": "30.80",
         "modalidade": "Leilão SFI - Edital Único"
       }
     ],
@@ -6688,6 +7608,59 @@
     "status": "active"
   },
   {
+    "id": "8787718219604",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "MORADAS DE PORTUGAL",
+    "endereco": "AVENIDA GIOCONDO MATURI, N. 1500, Apto 701, TIPO 01 PAV 07 BL 02 VG 47",
+    "tipo": "Apartamento",
+    "areaTotal": "51.07",
+    "areaPrivativa": "42.38",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 117860.63,
+    "valorAvaliacao": 195000,
+    "valorDesconto": 77139.37,
+    "taxaDesconto": "39.56",
+    "descricao": "Apartamento, 51.07 de área total, 42.38 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Licitação Aberta",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718219604",
+    "dataFinal": "14/12/2026 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718219604#",
+    "averbacaoLeiloes": "Em tratamento",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771821960421.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787718219604.pdf",
+    "numeroMatricula": "114359",
+    "inscricaoImobiliaria": "05030763100990221",
+    "proprietarios": null,
+    "geo": {
+      "lat": -23.266023,
+      "lon": -51.205607,
+      "precisao": "endereco",
+      "endereco": "AVENIDA GIOCONDO MATURI, N. 1500, Apto 701, TIPO 01 PAV 07 BL 02 VG 47 | MORADAS DE PORTUGAL | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataDescoberta": "26/11/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "26/11/2026",
+        "preco": 117860.63,
+        "valorAvaliacao": 195000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Licitação Aberta"
+      }
+    ],
+    "status": "active"
+  },
+  {
     "id": "8787718426391",
     "uf": "PR",
     "cidade": "LONDRINA",
@@ -6768,10 +7741,10 @@
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718461316",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771846131621.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787718461316.pdf",
     "numeroMatricula": "114433",
     "inscricaoImobiliaria": "05030763100990114",
@@ -6782,11 +7755,8 @@
       "precisao": "endereco",
       "endereco": "AVENIDA GIOCONDO MATURI, N. 1500, Apto 102, BL 09 | JARDIM MARIA CELINA | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "31/10/2026",
     "isNew": false,
     "historicoValores": [
@@ -6892,10 +7862,10 @@
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787719532462",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771953246221.jpg",
+    "imagemUrl": "",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787719532462.pdf",
     "numeroMatricula": "115517",
     "inscricaoImobiliaria": "5030763100990306",
@@ -6906,11 +7876,8 @@
       "precisao": "endereco",
       "endereco": "AVENIDA GIOCONDO MATURI, N. 1500, Apto 702, BL 8 | JARDIM MARIA CELINA | LONDRINA"
     },
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
+    "formasPagamento": null,
+    "aceitaFGTS": null,
     "dataDescoberta": "31/10/2026",
     "isNew": false,
     "historicoValores": [
