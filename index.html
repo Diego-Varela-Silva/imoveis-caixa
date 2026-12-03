@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Imóveis Caixa - Londrina</title>
+    <script>
+        // Aplica o tema antes de pintar a página (evita piscar branco). Sem escolha salva, segue o sistema.
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('imoveis-caixa:tema'); } catch (err) {}
+            var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (dark) document.documentElement.classList.add('dark');
+        })();
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -14,14 +23,89 @@
         .card:hover { transform: translateY(-2px); transition: all 0.2s; }
         .modal { transition: opacity 0.25s ease; }
         body.modal-active { overflow: hidden; }
+
+        /* ===== Dark mode =====
+           Sobrescreve as classes Tailwind usadas na página (inclusive no HTML gerado pelo JS)
+           quando <html> tem a classe "dark". */
+        html.dark { color-scheme: dark; }
+        html.dark body { color: #e5e7eb; }
+        /* Cor de borda padrão (border, border-t, border-b sem cor): especificidade baixa para não vencer border-<cor> */
+        html.dark :where(*, ::before, ::after) { border-color: #374151; }
+
+        /* Fundos */
+        html.dark .bg-gray-100 { background-color: #111827; }
+        html.dark .bg-white { background-color: #1f2937; }
+        html.dark .bg-gray-50 { background-color: #182030; }
+        html.dark .bg-gray-200 { background-color: #374151; }
+        html.dark .bg-green-50 { background-color: rgba(34, 197, 94, 0.12); }
+        html.dark .bg-blue-50 { background-color: rgba(59, 130, 246, 0.12); }
+        html.dark .bg-red-50, html.dark .bg-red-100 { background-color: rgba(239, 68, 68, 0.15); }
+        html.dark .bg-yellow-100 { background-color: rgba(234, 179, 8, 0.15); }
+        html.dark .hover\:bg-gray-50:hover { background-color: #2b3646; }
+        html.dark .hover\:bg-gray-100:hover { background-color: #374151; }
+        html.dark .hover\:bg-gray-300:hover { background-color: #4b5563; }
+        html.dark .hover\:bg-purple-50:hover { background-color: rgba(168, 85, 247, 0.15); }
+        html.dark .hover\:bg-red-100:hover { background-color: rgba(239, 68, 68, 0.25); }
+
+        /* Textos */
+        html.dark .text-black, html.dark .text-gray-900, html.dark .text-gray-800 { color: #f3f4f6; }
+        html.dark .text-gray-700 { color: #d1d5db; }
+        html.dark .text-gray-600, html.dark .text-gray-500 { color: #9ca3af; }
+        html.dark .text-gray-400 { color: #7c8594; }
+        html.dark .hover\:text-gray-700:hover, html.dark .hover\:text-gray-900:hover { color: #f9fafb; }
+        html.dark .text-blue-900, html.dark .text-blue-700 { color: #93c5fd; }
+        html.dark .text-blue-600 { color: #60a5fa; }
+        html.dark .text-green-600, html.dark .text-green-700 { color: #4ade80; }
+        html.dark .text-red-600 { color: #f87171; }
+        html.dark .text-red-700 { color: #fca5a5; }
+        html.dark .text-yellow-800 { color: #fde047; }
+        html.dark .text-purple-600, html.dark .text-purple-700 { color: #c084fc; }
+        html.dark .text-orange-600 { color: #fb923c; }
+        /* Botões preenchidos mantêm texto branco */
+        html.dark .text-white { color: #fff; }
+
+        /* Bordas com cor */
+        html.dark .border-gray-100, html.dark .border-gray-200 { border-color: #374151; }
+        html.dark .border-gray-300 { border-color: #4b5563; }
+        html.dark .hover\:border-gray-300:hover { border-color: #6b7280; }
+        html.dark .border-green-100 { border-color: rgba(34, 197, 94, 0.3); }
+        html.dark .border-blue-100 { border-color: rgba(59, 130, 246, 0.3); }
+        html.dark .border-red-200, html.dark .border-red-300, html.dark .border-red-400 { border-color: rgba(248, 113, 113, 0.45); }
+        html.dark .border-yellow-300 { border-color: rgba(234, 179, 8, 0.5); }
+        html.dark .border-purple-300 { border-color: rgba(192, 132, 252, 0.5); }
+        html.dark .border-blue-900 { border-color: #60a5fa; }
+        html.dark .border-transparent { border-color: transparent; }
+        html.dark .border-blue-600 { border-color: #60a5fa; }
+
+        /* Mapa (Leaflet): escurece os tiles do OSM e os balões */
+        html.dark .leaflet-container { background: #1f2937; }
+        html.dark .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9); }
+        html.dark .leaflet-popup-content-wrapper, html.dark .leaflet-popup-tip,
+        html.dark .leaflet-tooltip { background: #1f2937; color: #e5e7eb; border-color: #374151; }
+        html.dark .leaflet-tooltip-top::before { border-top-color: #1f2937; }
+        html.dark .leaflet-tooltip-bottom::before { border-bottom-color: #1f2937; }
+        html.dark .leaflet-tooltip-left::before { border-left-color: #1f2937; }
+        html.dark .leaflet-tooltip-right::before { border-right-color: #1f2937; }
+        html.dark .leaflet-bar a { background: #1f2937; color: #e5e7eb; border-bottom-color: #374151; }
+        html.dark .leaflet-bar a:hover { background: #374151; }
+        html.dark .leaflet-control-attribution { background: rgba(31, 41, 55, 0.8); color: #9ca3af; }
+        html.dark .leaflet-control-attribution a { color: #93c5fd; }
+        html.dark .leaflet-container a.leaflet-popup-close-button { color: #9ca3af; }
     </style>
 </head>
 <body class="bg-gray-100 min-h-screen p-4 md:p-8">
     <div class="mx-auto">
         <header class="mb-8 space-y-4">
-            <div>
-                <h1 class="text-3xl font-bold text-blue-900">Imóveis Caixa Londrina</h1>
-                <p class="text-gray-600">Imóveis à venda pela CAIXA</p>
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <h1 class="text-3xl font-bold text-blue-900">Imóveis Caixa Londrina</h1>
+                    <p class="text-gray-600">Imóveis à venda pela CAIXA</p>
+                </div>
+                <button id="btn-theme" onclick="toggleTheme()" class="shrink-0 inline-flex items-center gap-1.5 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm transition">
+                    <svg id="icon-theme-dark" class="hidden" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg id="icon-theme-light" class="hidden" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                    <span id="label-theme">Tema</span>
+                </button>
             </div>
             <nav class="flex space-x-4 border-b border-gray-200">
                 <button id="btn-active" onclick="setView('active')" class="py-2 px-4 text-sm font-medium border-b-2 border-blue-600 text-blue-600">Disponíveis</button>
@@ -1040,6 +1124,32 @@
                 console.error('Erro ao copiar:', err);
             }
         }
+
+        // Tema: o botão mostra para qual tema vai trocar. A escolha fica salva; sem escolha, segue o sistema.
+        const THEME_KEY = 'imoveis-caixa:tema';
+        const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function applyTheme(dark) {
+            document.documentElement.classList.toggle('dark', dark);
+            document.getElementById('icon-theme-dark').classList.toggle('hidden', dark);
+            document.getElementById('icon-theme-light').classList.toggle('hidden', !dark);
+            document.getElementById('label-theme').innerText = dark ? 'Claro' : 'Escuro';
+            document.getElementById('btn-theme').title = dark ? 'Usar tema claro' : 'Usar tema escuro';
+        }
+
+        function toggleTheme() {
+            const dark = !document.documentElement.classList.contains('dark');
+            try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (err) {}
+            applyTheme(dark);
+        }
+
+        darkQuery.addEventListener('change', (e) => {
+            let saved = null;
+            try { saved = localStorage.getItem(THEME_KEY); } catch (err) {}
+            if (!saved) applyTheme(e.matches);
+        });
+
+        applyTheme(document.documentElement.classList.contains('dark'));
 
         loadImoveis();
     </script>
