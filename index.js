@@ -14,6 +14,8 @@ const TARGET_UF = 'PR';
 const SITE_URL = 'https://venda-imoveis.caixa.gov.br/sistema';
 const MODALIDADES = ['Venda Direta Online', 'Venda Online', 'Compra Direta', 'Licitação Aberta', 'Leilão SFI - Edital Único'];
 const DB_FILE = 'database.json';
+// Mudanças da última execução (novos, indisponíveis, preço, modalidade...), lidas pela aba "Mudanças" da página
+const MUDANCAS_FILE = 'mudancas.json';
 // Download do CSV: o servidor da Caixa às vezes responde 504/503 ou demora demais; tenta de novo com espera crescente
 const CSV_TIMEOUT_MS = 90000;
 const CSV_TENTATIVAS = 4;
@@ -764,6 +766,50 @@ async function geocodeImoveis(imoveis) {
     }
 }
 
+// Campos comparados entre o banco anterior e o novo para montar a aba "Mudanças"
+const CAMPOS_MUDANCA = [
+    ['preco', 'Preço de venda'],
+    ['valorAvaliacao', 'Avaliação'],
+    ['taxaDesconto', 'Desconto (%)'],
+    ['modalidade', 'Modalidade'],
+    ['dataFinal', 'Data final'],
+    ['aceitaFGTS', 'Aceita FGTS'],
+    ['dataLeilao1', 'Data do 1º leilão'],
+    ['dataLeilao2', 'Data do 2º leilão'],
+    ['valorMinimoLeilao1', 'Lance mínimo 1º leilão'],
+    ['valorMinimoLeilao2', 'Lance mínimo 2º leilão'],
+];
+
+const resumoImovel = (i) => ({ id: i.id, tipo: i.tipo, bairro: i.bairro, endereco: i.endereco, link: i.link, preco: i.preco, modalidade: i.modalidade, status: i.status || 'active' });
+
+// Compara o banco antes e depois da execução: imóveis novos, removidos, que mudaram de status e campos alterados
+function calcularMudancas(antigo, novo) {
+    const antes = new Map(antigo.map(i => [i.id, i]));
+    const depois = new Map(novo.map(i => [i.id, i]));
+    const mudancas = { novos: [], removidos: [], indisponiveis: [], voltaram: [], alterados: [] };
+    for (const imovel of novo) {
+        const anterior = antes.get(imovel.id);
+        if (!anterior) { mudancas.novos.push(resumoImovel(imovel)); continue; }
+        const statusAntes = anterior.status || 'active', statusDepois = imovel.status || 'active';
+        if (statusAntes !== statusDepois) {
+            (statusDepois === 'active' ? mudancas.voltaram : mudancas.indisponiveis).push(resumoImovel(imovel));
+        }
+        const campos = CAMPOS_MUDANCA
+            .filter(([campo]) => JSON.stringify(anterior[campo] ?? null) !== JSON.stringify(imovel[campo] ?? null))
+            .map(([campo, rotulo]) => ({ campo, rotulo, antes: anterior[campo] ?? null, depois: imovel[campo] ?? null }));
+        if (campos.length > 0) mudancas.alterados.push({ ...resumoImovel(imovel), campos });
+    }
+    for (const imovel of antigo) if (!depois.has(imovel.id)) mudancas.removidos.push(resumoImovel(imovel));
+    return mudancas;
+}
+
+function salvarMudancas(antigo, novo, dataExecucao = new Date()) {
+    const mudancas = { dataExecucao: dataExecucao.toISOString(), ...calcularMudancas(antigo, novo) };
+    fs.writeFileSync(MUDANCAS_FILE, JSON.stringify(mudancas, null, 2));
+    const total = ['novos', 'removidos', 'indisponiveis', 'voltaram', 'alterados'].reduce((n, k) => n + mudancas[k].length, 0);
+    console.log(`Mudanças desta execução: ${total} (salvas em ${MUDANCAS_FILE})`);
+}
+
 async function main() {
     if (GEOCODE_ONLY) {
         const db = loadDatabase();
@@ -807,6 +853,7 @@ async function main() {
 
         const totalAtivos = bancoFinal.filter(i => i.status === 'active').length;
         fs.writeFileSync(DB_FILE, JSON.stringify(bancoFinal, null, 2));
+        salvarMudancas(db, bancoFinal);
         console.log(`Done! Database updated. Total: ${bancoFinal.length} (Ativos: ${totalAtivos}, Indisponíveis: ${bancoFinal.length - totalAtivos})`);
     } catch (error) {
         console.error(`Execution failed: ${error.message}`);
@@ -820,4 +867,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { launchBrowser, scrapeDetails, checkAvailabilityOnSite, buscarIdsNoSite, imovelDoSite };
+module.exports = { calcularMudancas, salvarMudancas, launchBrowser, scrapeDetails, checkAvailabilityOnSite, buscarIdsNoSite, imovelDoSite };

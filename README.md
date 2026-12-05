@@ -10,6 +10,7 @@ Este projeto é uma ferramenta de automação para busca, filtragem e análise d
 - **Extração de Dados Técnicos:** Captura número de processo, matrícula, inscrição imobiliária e status de averbação.
 - **OCR Integrado:** Lê automaticamente os PDFs das matrículas (mesmo os digitalizados) para extrair nomes e CPFs/CNPJs dos proprietários e devedores.
 - **Interface Visual:** Painel moderno em HTML/CSS para visualização dos imóveis em cards, com fotos e links diretos.
+- **Aba Mudanças:** Cada execução do `index.js` compara o banco antigo com o novo e grava `mudancas.json` (imóveis novos, que ficaram indisponíveis, que voltaram e que mudaram de preço, desconto, modalidade, datas ou FGTS). A página mostra isso na aba "Mudanças".
 - **Histórico Persistente:** Salva os imóveis em um banco de dados local (`database.json`) para rastrear quando cada oportunidade foi descoberta.
 - **Geolocalização:** Links diretos para o Google Maps otimizados para casas e apartamentos.
 

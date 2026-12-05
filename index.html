@@ -111,6 +111,7 @@
                 <button id="btn-active" onclick="setView('active')" class="py-2 px-4 text-sm font-medium border-b-2 border-blue-600 text-blue-600">Disponíveis</button>
                 <button id="btn-unavailable" onclick="setView('unavailable')" class="py-2 px-4 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">Indisponíveis</button>
                 <button id="btn-favorites" onclick="setView('favorites')" class="py-2 px-4 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">★ Favoritos (<span id="favorites-count">0</span>)</button>
+                <button id="btn-changes" onclick="setView('changes')" class="py-2 px-4 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">Mudanças (<span id="changes-count">0</span>)</button>
                 <button id="btn-help" onclick="setView('help')" class="py-2 px-4 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">? Ajuda</button>
             </nav>
             <div id="filters-panel">
@@ -156,6 +157,9 @@
             <p class="mt-4 text-gray-600">Carregando imóveis do database.json...</p>
         </div>
 
+
+        <!-- Mudanças da última execução do index.js (mudancas.json) -->
+        <section id="changes" class="hidden space-y-4 text-sm text-gray-700"></section>
 
         <section id="help" class="hidden space-y-6 text-sm text-gray-700">
             <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
@@ -468,12 +472,122 @@
                 renderTypeFilters();
 
                 updateFilters();
+                loadMudancas();
 
             } catch (err) {
                 console.error(err);
                 document.getElementById('loading').classList.add('hidden');
                 document.getElementById('error').classList.remove('hidden');
             }
+        }
+
+        // Mudanças da última execução. Arquivo opcional: sem ele a aba só avisa que não há registro.
+        let mudancas = null;
+        const CATEGORIAS_MUDANCA = [
+            { key: 'novos', titulo: 'Novos imóveis', cor: 'text-green-600' },
+            { key: 'voltaram', titulo: 'Voltaram a ficar disponíveis', cor: 'text-green-600' },
+            { key: 'indisponiveis', titulo: 'Ficaram indisponíveis', cor: 'text-red-600' },
+            { key: 'removidos', titulo: 'Saíram do banco', cor: 'text-red-600' },
+            { key: 'alterados', titulo: 'Dados alterados', cor: 'text-blue-900' },
+        ];
+        const CAMPOS_MOEDA = new Set(['preco', 'valorAvaliacao', 'valorMinimoLeilao1', 'valorMinimoLeilao2']);
+
+        // "Ver na lista" / "Ver no mapa" da aba Mudanças: abre a aba do status do imóvel e mostra o card
+        // ou o marcador, mesmo que os filtros atuais o escondam (só nesta renderização)
+        let forcedListId = null;
+        function verImovel(imovelId, modo) {
+            const imovel = allImoveis.find(i => i.id === imovelId);
+            if (!imovel) return;
+            forcedListId = imovelId;
+            try { setView(imovel.status || 'active'); } finally { forcedListId = null; }
+            if (modo === 'map') showOnMap(imovelId); else showInList(imovelId);
+        }
+
+        async function loadMudancas() {
+            try {
+                const response = await fetch('mudancas.json', { cache: 'no-store' });
+                if (response.ok) mudancas = await response.json();
+            } catch (err) {
+                console.error('Erro ao carregar mudancas.json:', err);
+            }
+            const total = mudancas ? CATEGORIAS_MUDANCA.reduce((n, c) => n + (mudancas[c.key] || []).length, 0) : 0;
+            document.getElementById('changes-count').innerText = total;
+            renderMudancas();
+        }
+
+        function formatValorMudanca(campo, valor) {
+            if (valor === null || valor === undefined || valor === '') return '—';
+            if (CAMPOS_MOEDA.has(campo)) return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(valor);
+            if (campo === 'taxaDesconto') return `${valor}%`;
+            if (typeof valor === 'boolean') return valor ? 'Sim' : 'Não';
+            return String(valor);
+        }
+
+        // Variação de valores em dinheiro: "−R$ 10.000 (−5,0%)"; verde quando caiu, vermelho quando subiu
+        function variacaoHtml(campo, antes, depois) {
+            if (!CAMPOS_MOEDA.has(campo) || typeof antes !== 'number' || typeof depois !== 'number' || !antes) return '';
+            const diff = depois - antes;
+            const sinal = diff > 0 ? '+' : '−';
+            const valor = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(Math.abs(diff));
+            const pct = (Math.abs(diff) / antes * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+            return ` <span class="${diff < 0 ? 'text-green-600' : 'text-red-600'} font-semibold">(${sinal}${valor}, ${sinal}${pct}%)</span>`;
+        }
+
+        function botoesVerImovel(imovelId) {
+            const imovel = allImoveis.find(x => x.id === imovelId);
+            if (!imovel) return '';
+            const id = escapeHtml(imovelId);
+            const lista = `· <button onclick="verImovel('${id}', 'list')" class="text-blue-600 hover:underline">Ver na lista</button>`;
+            const mapa = imovel.geo && imovel.geo.lat != null
+                ? ` · <button onclick="verImovel('${id}', 'map')" class="text-purple-600 hover:underline">Ver no mapa</button>` : '';
+            return lista + mapa;
+        }
+
+        function renderMudancas() {
+            const section = document.getElementById('changes');
+            if (!mudancas) {
+                section.innerHTML = `<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">Nenhuma execução registrada ainda. Rode <code>node index.js</code> para gerar o <code>mudancas.json</code>.</div>`;
+                return;
+            }
+            const data = new Date(mudancas.dataExecucao);
+            const dataTxt = isNaN(data) ? escapeHtml(mudancas.dataExecucao) : data.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+            const resumo = CATEGORIAS_MUDANCA.map(c => `${(mudancas[c.key] || []).length} ${c.titulo.toLowerCase()}`).join(' · ');
+            const linhaImovel = (i, extra = '') => `
+                <li class="py-3 border-b last:border-b-0">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                        <div>
+                            <span class="font-semibold text-gray-900">${escapeHtml(i.tipo)} · ${escapeHtml(i.bairro)}</span>
+                            <span class="text-xs text-gray-500 ml-1">${escapeHtml(i.endereco)}</span>
+                        </div>
+                        <div class="text-xs text-gray-500 whitespace-nowrap">
+                            ${escapeHtml(i.modalidade)} · ${formatValorMudanca('preco', i.preco)}
+                            ${botoesVerImovel(i.id)}
+                            ${i.link ? `· <a href="${escapeHtml(i.link)}" target="_blank" rel="noopener" class="text-blue-600 hover:underline">Ver na Caixa</a>` : ''}
+                        </div>
+                    </div>
+                    ${extra}
+                </li>`;
+            const blocos = CATEGORIAS_MUDANCA.filter(c => (mudancas[c.key] || []).length > 0).map(c => `
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+                    <h3 class="font-bold ${c.cor} mb-1">${c.titulo} (${mudancas[c.key].length})</h3>
+                    <ul>
+                        ${mudancas[c.key].map(i => linhaImovel(i, c.key !== 'alterados' ? '' : `
+                            <ul class="mt-1 text-xs space-y-0.5">
+                                ${(i.campos || []).map(m => `
+                                    <li><span class="text-gray-500">${escapeHtml(m.rotulo)}:</span>
+                                        <span class="line-through text-gray-400">${escapeHtml(formatValorMudanca(m.campo, m.antes))}</span>
+                                        → <span class="font-semibold">${escapeHtml(formatValorMudanca(m.campo, m.depois))}</span>${variacaoHtml(m.campo, m.antes, m.depois)}
+                                    </li>`).join('')}
+                            </ul>`)).join('')}
+                    </ul>
+                </div>`).join('');
+            section.innerHTML = `
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+                    <h2 class="text-xl font-bold text-blue-900 mb-1">Mudanças da última execução</h2>
+                    <p>Execução de <strong>${dataTxt}</strong>, comparada com o banco anterior.</p>
+                    <p class="mt-1 text-xs text-gray-500">${resumo}</p>
+                </div>
+                ${blocos || '<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">Nada mudou nesta execução.</div>'}`;
         }
 
         function loadHiddenTypes() {
@@ -579,16 +693,17 @@
             currentView = view;
             
             // Update UI tabs
-            const tabs = { active: 'btn-active', unavailable: 'btn-unavailable', favorites: 'btn-favorites', help: 'btn-help' };
+            const tabs = { active: 'btn-active', unavailable: 'btn-unavailable', favorites: 'btn-favorites', changes: 'btn-changes', help: 'btn-help' };
             Object.entries(tabs).forEach(([tabView, btnId]) => {
                 document.getElementById(btnId).className = tabView === view
                     ? 'py-2 px-4 text-sm font-medium border-b-2 border-blue-600 text-blue-600'
                     : 'py-2 px-4 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300';
             });
 
-            // Aba de ajuda: esconde filtros e resultados e mostra só o texto explicativo
-            const isHelp = view === 'help';
-            document.getElementById('help').classList.toggle('hidden', !isHelp);
+            // Abas de ajuda e de mudanças: escondem filtros e resultados e mostram só o próprio conteúdo
+            const isHelp = view === 'help' || view === 'changes';
+            document.getElementById('help').classList.toggle('hidden', view !== 'help');
+            document.getElementById('changes').classList.toggle('hidden', view !== 'changes');
             ['filters-panel', 'results-controls'].forEach(id => document.getElementById(id).classList.toggle('hidden', isHelp));
             if (isHelp) {
                 document.getElementById('container').classList.add('hidden');
@@ -616,6 +731,7 @@
                 const matchesType = checkedTypes.has(i.tipo);
                 const matchesFGTS = !soFGTS || i.aceitaFGTS === true;
                 const matchesNew = !soNovos || i.isNew;
+                if (i.id === forcedListId) return true;
                 return matchesStatus && matchesModality && matchesPrice && matchesType && matchesFGTS && matchesNew;
             });
             sortImoveis(filtered, document.getElementById('sort-order').value);
