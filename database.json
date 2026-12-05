@@ -456,10 +456,10 @@
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
-    "preco": 100634.85,
+    "preco": 97839.43,
     "valorAvaliacao": 185000,
-    "valorDesconto": 84365.15,
-    "taxaDesconto": "45.61",
+    "valorDesconto": 87160.57,
+    "taxaDesconto": "47.11",
     "descricao": "Apartamento, 76.03 de área total, 42.69 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8444416698540",
@@ -506,9 +506,16 @@
         "valorAvaliacao": 185000,
         "taxaDesconto": "45.6",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "04/12/2026",
+        "preco": 97839.43,
+        "valorAvaliacao": 185000,
+        "taxaDesconto": "47.11",
+        "modalidade": "Venda Online"
       }
     ],
-    "status": "unavailable"
+    "status": "active"
   },
   {
     "id": "8444420416987",
@@ -1404,7 +1411,7 @@
         "modalidade": "Venda Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787701887528",
@@ -1615,7 +1622,7 @@
         "modalidade": "Venda Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787702521640",
@@ -2176,7 +2183,7 @@
         "modalidade": "Venda Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787705699580",
@@ -2216,8 +2223,7 @@
     "formasPagamento": [
       "Recursos próprios.",
       "Permite utilização de FGTS. Consulte condições e enquadramento.",
-      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta.",
-      "Permite financiamento - CCFGTS. Consulte condições antes de efetuar a proposta."
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "31/10/2026",
@@ -3151,8 +3157,7 @@
     "formasPagamento": [
       "Recursos próprios.",
       "Permite utilização de FGTS. Consulte condições e enquadramento.",
-      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta.",
-      "Permite financiamento - CCFGTS. Consulte condições antes de efetuar a proposta."
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "31/10/2026",
@@ -3406,8 +3411,7 @@
     "formasPagamento": [
       "Recursos próprios.",
       "Permite utilização de FGTS. Consulte condições e enquadramento.",
-      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta.",
-      "Permite financiamento - CCFGTS. Consulte condições antes de efetuar a proposta."
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "31/10/2026",
@@ -3596,8 +3600,7 @@
     "formasPagamento": [
       "Recursos próprios.",
       "Permite utilização de FGTS. Consulte condições e enquadramento.",
-      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta.",
-      "Permite financiamento - CCFGTS. Consulte condições antes de efetuar a proposta."
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "01/11/2026",
@@ -3644,7 +3647,7 @@
     "valorDesconto": 91205.57,
     "taxaDesconto": "45.61",
     "descricao": "Apartamento, 90.14 de área total, 47.44 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710707197",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -3689,6 +3692,13 @@
         "valorAvaliacao": 200000,
         "taxaDesconto": "45.61",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "04/12/2026",
+        "preco": 108794.43,
+        "valorAvaliacao": 200000,
+        "taxaDesconto": "45.61",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -3731,8 +3741,7 @@
     "formasPagamento": [
       "Recursos próprios.",
       "Permite utilização de FGTS. Consulte condições e enquadramento.",
-      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta.",
-      "Permite financiamento - CCFGTS. Consulte condições antes de efetuar a proposta."
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "01/11/2026",
@@ -3903,8 +3912,7 @@
     "formasPagamento": [
       "Recursos próprios.",
       "Permite utilização de FGTS. Consulte condições e enquadramento.",
-      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta.",
-      "Permite financiamento - CCFGTS. Consulte condições antes de efetuar a proposta."
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "31/10/2026",
@@ -4089,8 +4097,7 @@
     "formasPagamento": [
       "Recursos próprios.",
       "Permite utilização de FGTS. Consulte condições e enquadramento.",
-      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta.",
-      "Permite financiamento - CCFGTS. Consulte condições antes de efetuar a proposta."
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "01/11/2026",
@@ -4502,16 +4509,16 @@
     "preco": 99955.89,
     "valorAvaliacao": 179884.43,
     "valorDesconto": 79928.54,
-    "taxaDesconto": "44.43",
+    "taxaDesconto": "44.44",
     "descricao": "Apartamento, 55.66 de área total, 48.96 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712986263",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "",
+    "iptuDivida": "Imóvel participante da Campanha Blue Friday Imóveis CAIXA - Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771298626321.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787712986263.pdf",
     "numeroMatricula": "112219",
     "inscricaoImobiliaria": "5030737400090092",
@@ -4522,8 +4529,13 @@
       "precisao": "endereco",
       "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1550, Apto 304, BL 06 | JARDIM MARIA CELINA | LONDRINA"
     },
-    "formasPagamento": null,
-    "aceitaFGTS": null,
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento.",
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta.",
+      "Permite financiamento - CCFGTS. Consulte condições antes de efetuar a proposta."
+    ],
+    "aceitaFGTS": true,
     "dataDescoberta": "02/11/2026",
     "isNew": false,
     "historicoValores": [
@@ -4629,7 +4641,7 @@
     "valorDesconto": 103615.62,
     "taxaDesconto": "44.10",
     "descricao": "Apartamento, 47.44 de área total, 47.44 de área privativa, 0.00 de área do terreno,  2 qto(s), 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713097829",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -4676,6 +4688,13 @@
         "valorAvaliacao": 235000,
         "taxaDesconto": "44.10",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "04/12/2026",
+        "preco": 131384.38,
+        "valorAvaliacao": 235000,
+        "taxaDesconto": "44.10",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -4820,7 +4839,7 @@
     "valorDesconto": 86069.43000000001,
     "taxaDesconto": "45.61",
     "descricao": "Apartamento, 90.13 de área total, 47.44 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713132810",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -4880,6 +4899,13 @@
         "valorAvaliacao": 188737.2,
         "taxaDesconto": "45.61",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "04/12/2026",
+        "preco": 102667.77,
+        "valorAvaliacao": 188737.2,
+        "taxaDesconto": "45.61",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -5204,13 +5230,13 @@
     "preco": 98963.3,
     "valorAvaliacao": 167000,
     "valorDesconto": 68036.7,
-    "taxaDesconto": "40.74",
+    "taxaDesconto": "40.75",
     "descricao": "Apartamento, 94.83 de área total, 48.96 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713717339",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "Imóvel participante da Campanha Blue Friday Imóveis CAIXA - Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
     "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771371733921.jpg",
@@ -5226,7 +5252,9 @@
     },
     "formasPagamento": [
       "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
+      "Permite utilização de FGTS. Consulte condições e enquadramento.",
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta.",
+      "Permite financiamento - CCFGTS. Consulte condições antes de efetuar a proposta."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "29/08/2026",
@@ -5868,7 +5896,7 @@
     "preco": 91953.05,
     "valorAvaliacao": 159148.98,
     "valorDesconto": 67195.93000000001,
-    "taxaDesconto": "42.22",
+    "taxaDesconto": "42.23",
     "descricao": "Apartamento, 48.61 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787714625772",
@@ -6277,16 +6305,16 @@
     "preco": 100741.08,
     "valorAvaliacao": 170000,
     "valorDesconto": 69258.92,
-    "taxaDesconto": "40.74",
+    "taxaDesconto": "40.75",
     "descricao": "Apartamento, 48.61 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715645785",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "",
+    "iptuDivida": "Imóvel participante da Campanha Blue Friday Imóveis CAIXA - Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "N/A",
     "averbacaoLeiloes": "Em tratamento",
-    "imagemUrl": "",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771564578521.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787715645785.pdf",
     "numeroMatricula": "111317",
     "inscricaoImobiliaria": "7020871104730107",
@@ -6297,8 +6325,13 @@
       "precisao": "endereco",
       "endereco": "RUA APARECIDA FONSECA BARBOSA, N. 57, Apto 303, BL 07 VG 185 | CONJUNTO SEMIRAMIS BARROS BRAGA | LONDRINA"
     },
-    "formasPagamento": null,
-    "aceitaFGTS": null,
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento.",
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta.",
+      "Permite financiamento - CCFGTS. Consulte condições antes de efetuar a proposta."
+    ],
+    "aceitaFGTS": true,
     "dataDescoberta": "31/10/2026",
     "isNew": false,
     "historicoValores": [
@@ -6676,7 +6709,7 @@
     "preco": 99555.89,
     "valorAvaliacao": 168000,
     "valorDesconto": 68444.11,
-    "taxaDesconto": "40.74",
+    "taxaDesconto": "40.75",
     "descricao": "Apartamento, 52.81 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715762030",
@@ -7062,16 +7095,16 @@
     "preco": 98518.85,
     "valorAvaliacao": 175000,
     "valorDesconto": 76481.15,
-    "taxaDesconto": "43.7",
+    "taxaDesconto": "43.71",
     "descricao": "Apartamento, 63.41 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716449327",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "",
+    "iptuDivida": "Imóvel participante da Campanha Blue Friday Imóveis CAIXA - Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771644932721.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716449327.pdf",
     "numeroMatricula": "113566",
     "inscricaoImobiliaria": "7020871104730221",
@@ -7082,8 +7115,13 @@
       "precisao": "endereco",
       "endereco": "RUA APARECIDA FONSECA BARBOSA, N. 57, Apto 401, BL 14 VG 145 | CONJUNTO SEMIRAMIS BARROS BRAGA | LONDRINA"
     },
-    "formasPagamento": null,
-    "aceitaFGTS": null,
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento.",
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta.",
+      "Permite financiamento - CCFGTS. Consulte condições antes de efetuar a proposta."
+    ],
+    "aceitaFGTS": true,
     "dataDescoberta": "31/10/2026",
     "isNew": false,
     "historicoValores": [
@@ -7534,16 +7572,16 @@
     "preco": 79939.69,
     "valorAvaliacao": 138000,
     "valorDesconto": 58060.31,
-    "taxaDesconto": "42.07",
+    "taxaDesconto": "42.08",
     "descricao": "Apartamento, 45.88 de área total, 44.22 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716789039",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "",
+    "iptuDivida": "Imóvel participante da Campanha Blue Friday Imóveis CAIXA - Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
-    "imagemUrl": "",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771678903921.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716789039.pdf",
     "numeroMatricula": "112905",
     "inscricaoImobiliaria": "7030040100580002",
@@ -7554,8 +7592,13 @@
       "precisao": "endereco",
       "endereco": "RUA JOAO VITOR DA SILVA SOBRINHO, N. 155, Apto 02, BLOCO A | CONJUNTO VIVI XAVIER | LONDRINA"
     },
-    "formasPagamento": null,
-    "aceitaFGTS": null,
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento.",
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta.",
+      "Permite financiamento - CCFGTS. Consulte condições antes de efetuar a proposta."
+    ],
+    "aceitaFGTS": true,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
     "historicoValores": [
