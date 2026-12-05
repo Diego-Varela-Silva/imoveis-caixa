@@ -72,9 +72,9 @@
     "valorDesconto": 108805.70999999999,
     "taxaDesconto": "36.27",
     "descricao": "Apartamento, 121.06 de área total, 85.34 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Licitação Aberta",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=1444405709083",
-    "dataFinal": "30/11/2026 10:00:00",
+    "dataFinal": "N/A",
     "processo": "N/A",
     "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=1444405709083#",
@@ -103,9 +103,16 @@
         "valorAvaliacao": 300000,
         "taxaDesconto": "36.27",
         "modalidade": "Licitação Aberta"
+      },
+      {
+        "data": "05/12/2026",
+        "preco": 191194.29,
+        "valorAvaliacao": 300000,
+        "taxaDesconto": "36.27",
+        "modalidade": "Venda Online"
       }
     ],
-    "status": "unavailable"
+    "status": "active"
   },
   {
     "id": "1444422032932",
@@ -459,13 +466,13 @@
     "preco": 97839.43,
     "valorAvaliacao": 185000,
     "valorDesconto": 87160.57,
-    "taxaDesconto": "47.11",
+    "taxaDesconto": "47.12",
     "descricao": "Apartamento, 76.03 de área total, 42.69 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8444416698540",
     "dataFinal": "N/A",
     "processo": "N/A",
-    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "iptuDivida": "Tributos e condomínio: A CAIXA pagará integralmente.",
     "edital": "N/A",
     "averbacaoLeiloes": "Averbado",
     "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F844441669854021.jpg",
@@ -1016,7 +1023,7 @@
     "valorDesconto": 69666.35,
     "taxaDesconto": "42.23",
     "descricao": "Apartamento, 76.73 de área total, 45.43 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8555521292444",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -1111,6 +1118,13 @@
         "valorAvaliacao": 165000,
         "taxaDesconto": "42.23",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "05/12/2026",
+        "preco": 95333.65,
+        "valorAvaliacao": 165000,
+        "taxaDesconto": "42.23",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -2202,7 +2216,7 @@
     "valorDesconto": 69258.92,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 58.18 de área total, 47.70 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787705699580",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -2257,6 +2271,13 @@
         "valorAvaliacao": 170000,
         "taxaDesconto": "40.75",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "05/12/2026",
+        "preco": 100741.08,
+        "valorAvaliacao": 170000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -2542,7 +2563,7 @@
         "modalidade": "Venda Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787708466455",
@@ -2741,7 +2762,7 @@
         "modalidade": "Venda Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787708821557",
@@ -3137,7 +3158,7 @@
     "valorDesconto": 75161.43,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 58.02 de área total, 47.44 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709517843",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -3192,6 +3213,13 @@
         "valorAvaliacao": 190000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "05/12/2026",
+        "preco": 114838.57,
+        "valorAvaliacao": 190000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -3392,7 +3420,7 @@
     "valorDesconto": 75568.23,
     "taxaDesconto": "41.07",
     "descricao": "Apartamento, 0.00 de área total, 43.81 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710218307",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -3447,6 +3475,13 @@
         "valorAvaliacao": 184000,
         "taxaDesconto": "41.07",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "05/12/2026",
+        "preco": 108431.77,
+        "valorAvaliacao": 184000,
+        "taxaDesconto": "41.07",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -3582,7 +3617,7 @@
     "valorDesconto": 73183.5,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 90.58 de área total, 47.71 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710704210",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -3630,6 +3665,13 @@
         "valorAvaliacao": 185000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "05/12/2026",
+        "preco": 111816.5,
+        "valorAvaliacao": 185000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -3724,7 +3766,7 @@
     "valorDesconto": 82139.37,
     "taxaDesconto": "41.07",
     "descricao": "Apartamento, 90.58 de área total, 47.71 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710859876",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -3772,6 +3814,13 @@
         "valorAvaliacao": 200000,
         "taxaDesconto": "41.07",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "05/12/2026",
+        "preco": 117860.63,
+        "valorAvaliacao": 200000,
+        "taxaDesconto": "41.07",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -3896,7 +3945,7 @@
     "valorDesconto": 84309.83,
     "taxaDesconto": "42.59",
     "descricao": "Apartamento, 0.00 de área total, 37.64 de área privativa, 0.00 de área do terreno,  1 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787711654283",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -3951,6 +4000,13 @@
         "valorAvaliacao": 198000,
         "taxaDesconto": "42.59",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "05/12/2026",
+        "preco": 113690.17,
+        "valorAvaliacao": 198000,
+        "taxaDesconto": "42.59",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -4082,7 +4138,7 @@
     "valorDesconto": 73183.5,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 0.00 de área total, 47.44 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712299266",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -4130,6 +4186,13 @@
         "valorAvaliacao": 185000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "05/12/2026",
+        "preco": 111816.5,
+        "valorAvaliacao": 185000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"

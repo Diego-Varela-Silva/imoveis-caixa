@@ -805,8 +805,12 @@ function calcularMudancas(antigo, novo) {
 
 function salvarMudancas(antigo, novo, dataExecucao = new Date()) {
     const mudancas = { dataExecucao: dataExecucao.toISOString(), ...calcularMudancas(antigo, novo) };
-    fs.writeFileSync(MUDANCAS_FILE, JSON.stringify(mudancas, null, 2));
     const total = ['novos', 'removidos', 'indisponiveis', 'voltaram', 'alterados'].reduce((n, k) => n + mudancas[k].length, 0);
+    if (total === 0) {
+        console.log(`Nenhuma mudança nesta execução: ${MUDANCAS_FILE} mantido como estava.`);
+        return;
+    }
+    fs.writeFileSync(MUDANCAS_FILE, JSON.stringify(mudancas, null, 2));
     console.log(`Mudanças desta execução: ${total} (salvas em ${MUDANCAS_FILE})`);
 }
 
