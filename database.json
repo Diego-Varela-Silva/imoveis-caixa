@@ -105,7 +105,7 @@
         "modalidade": "Licitação Aberta"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "1444422032932",
@@ -2223,7 +2223,8 @@
     "formasPagamento": [
       "Recursos próprios.",
       "Permite utilização de FGTS. Consulte condições e enquadramento.",
-      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta.",
+      "Permite financiamento - CCFGTS. Consulte condições antes de efetuar a proposta."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "31/10/2026",
@@ -3157,7 +3158,8 @@
     "formasPagamento": [
       "Recursos próprios.",
       "Permite utilização de FGTS. Consulte condições e enquadramento.",
-      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta.",
+      "Permite financiamento - CCFGTS. Consulte condições antes de efetuar a proposta."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "31/10/2026",
@@ -3411,7 +3413,8 @@
     "formasPagamento": [
       "Recursos próprios.",
       "Permite utilização de FGTS. Consulte condições e enquadramento.",
-      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta.",
+      "Permite financiamento - CCFGTS. Consulte condições antes de efetuar a proposta."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "31/10/2026",
@@ -3600,7 +3603,8 @@
     "formasPagamento": [
       "Recursos próprios.",
       "Permite utilização de FGTS. Consulte condições e enquadramento.",
-      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta.",
+      "Permite financiamento - CCFGTS. Consulte condições antes de efetuar a proposta."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "01/11/2026",
@@ -3741,7 +3745,8 @@
     "formasPagamento": [
       "Recursos próprios.",
       "Permite utilização de FGTS. Consulte condições e enquadramento.",
-      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta.",
+      "Permite financiamento - CCFGTS. Consulte condições antes de efetuar a proposta."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "01/11/2026",
@@ -3912,7 +3917,8 @@
     "formasPagamento": [
       "Recursos próprios.",
       "Permite utilização de FGTS. Consulte condições e enquadramento.",
-      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta.",
+      "Permite financiamento - CCFGTS. Consulte condições antes de efetuar a proposta."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "31/10/2026",
@@ -4097,7 +4103,8 @@
     "formasPagamento": [
       "Recursos próprios.",
       "Permite utilização de FGTS. Consulte condições e enquadramento.",
-      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta."
+      "Permite financiamento - SBPE. Consulte condições antes de efetuar a proposta.",
+      "Permite financiamento - CCFGTS. Consulte condições antes de efetuar a proposta."
     ],
     "aceitaFGTS": true,
     "dataDescoberta": "01/11/2026",
@@ -5091,7 +5098,7 @@
         "modalidade": "Licitação Aberta"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787713408999",
@@ -7902,7 +7909,7 @@
         "modalidade": "Licitação Aberta"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787718074096",
