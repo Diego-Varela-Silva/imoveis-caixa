@@ -886,7 +886,7 @@
     "valorMinimoLeilao1": 221834.66,
     "valorMinimoLeilao2": 228856.5,
     "dataDescoberta": "03/12/2026",
-    "isNew": true,
+    "isNew": false,
     "historicoValores": [
       {
         "data": "03/12/2026",
@@ -8379,7 +8379,7 @@
     "valorMinimoLeilao1": 214451.72,
     "valorMinimoLeilao2": 132579.75,
     "dataDescoberta": "03/12/2026",
-    "isNew": true,
+    "isNew": false,
     "historicoValores": [
       {
         "data": "03/12/2026",
