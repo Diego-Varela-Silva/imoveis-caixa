@@ -1,84 +1,8 @@
 {
-  "dataExecucao": "2026-12-05T16:13:43.541Z",
+  "dataExecucao": "2026-12-08T01:05:16.558Z",
   "novos": [],
   "removidos": [],
   "indisponiveis": [
-    {
-      "id": "8787708426801",
-      "tipo": "Apartamento",
-      "bairro": "CONJUNTO SEMIRAMIS BARROS BRAGA",
-      "endereco": "RUA ELOY MELLO GUIDES, N. 45, Apto 103, BL13, VAGA Nº 257",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787708426801",
-      "preco": 85333.62,
-      "modalidade": "Venda Online",
-      "status": "unavailable"
-    },
-    {
-      "id": "8787708604360",
-      "tipo": "Apartamento",
-      "bairro": "MORADAS DE PORTUGAL",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1055, Apto 204, BL 05",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787708604360",
-      "preco": 111967.59,
-      "modalidade": "Venda Online",
-      "status": "unavailable"
-    }
-  ],
-  "voltaram": [
-    {
-      "id": "1444405709083",
-      "tipo": "Apartamento",
-      "bairro": "DOM BOSCO",
-      "endereco": "RUA PONTA GROSSA, N. 175, Apto 301, BL B 2 PAV",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=1444405709083",
-      "preco": 191194.29,
-      "modalidade": "Venda Online",
-      "status": "active"
-    }
-  ],
-  "alterados": [
-    {
-      "id": "1444405709083",
-      "tipo": "Apartamento",
-      "bairro": "DOM BOSCO",
-      "endereco": "RUA PONTA GROSSA, N. 175, Apto 301, BL B 2 PAV",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=1444405709083",
-      "preco": 191194.29,
-      "modalidade": "Venda Online",
-      "status": "active",
-      "campos": [
-        {
-          "campo": "modalidade",
-          "rotulo": "Modalidade",
-          "antes": "Licitação Aberta",
-          "depois": "Venda Online"
-        },
-        {
-          "campo": "dataFinal",
-          "rotulo": "Data final",
-          "antes": "30/11/2026 10:00:00",
-          "depois": "N/A"
-        }
-      ]
-    },
-    {
-      "id": "8444416698540",
-      "tipo": "Apartamento",
-      "bairro": "JARDIM MARIA LUIZA",
-      "endereco": "RUA OMAR MAZZEI GUIMARAES, N. 74, Apto 101, BL 4",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8444416698540",
-      "preco": 97839.43,
-      "modalidade": "Venda Online",
-      "status": "active",
-      "campos": [
-        {
-          "campo": "taxaDesconto",
-          "rotulo": "Desconto (%)",
-          "antes": "47.11",
-          "depois": "47.12"
-        }
-      ]
-    },
     {
       "id": "8555521292444",
       "tipo": "Apartamento",
@@ -87,141 +11,29 @@
       "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8555521292444",
       "preco": 95333.65,
       "modalidade": "Venda Direta Online",
-      "status": "active",
-      "campos": [
-        {
-          "campo": "modalidade",
-          "rotulo": "Modalidade",
-          "antes": "Venda Online",
-          "depois": "Venda Direta Online"
-        }
-      ]
+      "status": "unavailable"
     },
     {
-      "id": "8787705699580",
-      "tipo": "Apartamento",
-      "bairro": "JARDIM MARIA LUIZA",
-      "endereco": "RUA OMAR MAZZEI GUIMARAES, N. 715, Apto 402, BLOCO 07, VAGA 120",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787705699580",
-      "preco": 100741.08,
-      "modalidade": "Venda Direta Online",
-      "status": "active",
-      "campos": [
-        {
-          "campo": "modalidade",
-          "rotulo": "Modalidade",
-          "antes": "Venda Online",
-          "depois": "Venda Direta Online"
-        }
-      ]
-    },
-    {
-      "id": "8787709517843",
+      "id": "8787710707197",
       "tipo": "Apartamento",
       "bairro": "JARDIM MARIA CELINA",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1055, Apto 404, BLOCO B, VAGA 91",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709517843",
-      "preco": 114838.57,
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 204, BL 08",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710707197",
+      "preco": 108794.43,
       "modalidade": "Venda Direta Online",
-      "status": "active",
-      "campos": [
-        {
-          "campo": "modalidade",
-          "rotulo": "Modalidade",
-          "antes": "Venda Online",
-          "depois": "Venda Direta Online"
-        }
-      ]
+      "status": "unavailable"
     },
     {
-      "id": "8787710218307",
-      "tipo": "Apartamento",
-      "bairro": "CONJUNTO SEMIRAMIS BARROS BRAGA",
-      "endereco": "RUA ELOY MELLO GUIDES, N. 45, Apto 103, BL 05, TERREO, VAGA Nº 214",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710218307",
-      "preco": 108431.77,
-      "modalidade": "Venda Direta Online",
-      "status": "active",
-      "campos": [
-        {
-          "campo": "modalidade",
-          "rotulo": "Modalidade",
-          "antes": "Venda Online",
-          "depois": "Venda Direta Online"
-        }
-      ]
-    },
-    {
-      "id": "8787710704210",
+      "id": "8787713097829",
       "tipo": "Apartamento",
       "bairro": "JARDIM MARIA CELINA",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 103, BL 09",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710704210",
-      "preco": 111816.5,
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 401, TIPO B, BL 12 BOX 113",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713097829",
+      "preco": 131384.38,
       "modalidade": "Venda Direta Online",
-      "status": "active",
-      "campos": [
-        {
-          "campo": "modalidade",
-          "rotulo": "Modalidade",
-          "antes": "Venda Online",
-          "depois": "Venda Direta Online"
-        }
-      ]
-    },
-    {
-      "id": "8787710859876",
-      "tipo": "Apartamento",
-      "bairro": "JARDIM MARIA CELINA",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 402, BL 10, VAGA 365",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710859876",
-      "preco": 117860.63,
-      "modalidade": "Venda Direta Online",
-      "status": "active",
-      "campos": [
-        {
-          "campo": "modalidade",
-          "rotulo": "Modalidade",
-          "antes": "Venda Online",
-          "depois": "Venda Direta Online"
-        }
-      ]
-    },
-    {
-      "id": "8787711654283",
-      "tipo": "Apartamento",
-      "bairro": "JARDIM MARIA CELINA",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1055, Apto 104, BL 11 VAGA Nº 184-PNE",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787711654283",
-      "preco": 113690.17,
-      "modalidade": "Venda Direta Online",
-      "status": "active",
-      "campos": [
-        {
-          "campo": "modalidade",
-          "rotulo": "Modalidade",
-          "antes": "Venda Online",
-          "depois": "Venda Direta Online"
-        }
-      ]
-    },
-    {
-      "id": "8787712299266",
-      "tipo": "Apartamento",
-      "bairro": "JARDIM MARIA CELINA",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 204, BL 11, TIPO B",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712299266",
-      "preco": 111816.5,
-      "modalidade": "Venda Direta Online",
-      "status": "active",
-      "campos": [
-        {
-          "campo": "modalidade",
-          "rotulo": "Modalidade",
-          "antes": "Venda Online",
-          "depois": "Venda Direta Online"
-        }
-      ]
+      "status": "unavailable"
     }
-  ]
+  ],
+  "voltaram": [],
+  "alterados": []
 }
