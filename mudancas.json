@@ -1,17 +1,86 @@
 {
-  "dataExecucao": "2026-12-08T01:05:16.558Z",
+  "dataExecucao": "2026-12-10T00:43:02.038Z",
   "novos": [],
   "removidos": [],
   "indisponiveis": [
+    {
+      "id": "8787703858916",
+      "tipo": "Apartamento",
+      "bairro": "JARDIM MARIA LUIZA",
+      "endereco": "RUA ELPIDIO IGNACIO SIMOES, N. 277, Apto 403, BL 03 TERRAS 0125 QD 19",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787703858916",
+      "preco": 161153.52,
+      "modalidade": "Leilão SFI - Edital Único",
+      "status": "unavailable"
+    },
+    {
+      "id": "8787707386458",
+      "tipo": "Casa",
+      "bairro": "JARDIM MARIA CELINA",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 899, CS 175  QD 05",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787707386458",
+      "preco": 171718.27,
+      "modalidade": "Leilão SFI - Edital Único",
+      "status": "unavailable"
+    },
+    {
+      "id": "8787712299266",
+      "tipo": "Apartamento",
+      "bairro": "JARDIM MARIA CELINA",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 204, BL 11, TIPO B",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712299266",
+      "preco": 111816.5,
+      "modalidade": "Venda Direta Online",
+      "status": "unavailable"
+    },
+    {
+      "id": "8787712826231",
+      "tipo": "Apartamento",
+      "bairro": "LOT ACQUAVILLE III",
+      "endereco": "AVENIDA CAMILLY FERNANDES RODRIGUES, N. 300, Apto 201, BL 10 QD 01 VG 54",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712826231",
+      "preco": 125095.15,
+      "modalidade": "Leilão SFI - Edital Único",
+      "status": "unavailable"
+    }
+  ],
+  "voltaram": [],
+  "alterados": [
     {
       "id": "8555521292444",
       "tipo": "Apartamento",
       "bairro": "CONJUNTO RESIDENCIAL MARAJOARA",
       "endereco": "RUA JOSE FREITAS DOS SANTOS, N. 250, Apto T02, BL 06 QD 04 VG 46",
       "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8555521292444",
-      "preco": 95333.65,
-      "modalidade": "Venda Direta Online",
-      "status": "unavailable"
+      "preco": 92889.2,
+      "modalidade": "Venda Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "taxaDesconto",
+          "rotulo": "Desconto (%)",
+          "antes": "43.7",
+          "depois": "43.71"
+        }
+      ]
+    },
+    {
+      "id": "8787708391366",
+      "tipo": "Apartamento",
+      "bairro": "PIONEIROS",
+      "endereco": "ESTRADA DOS PIONEIROS, N. 1075, Apto 504, BL 03 VG 42",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787708391366",
+      "preco": 290000,
+      "modalidade": "Leilão SFI - Edital Único",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "aceitaFGTS",
+          "rotulo": "Aceita FGTS",
+          "antes": true,
+          "depois": null
+        }
+      ]
     },
     {
       "id": "8787710707197",
@@ -19,9 +88,17 @@
       "bairro": "JARDIM MARIA CELINA",
       "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 204, BL 08",
       "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710707197",
-      "preco": 108794.43,
-      "modalidade": "Venda Direta Online",
-      "status": "unavailable"
+      "preco": 105772.36,
+      "modalidade": "Venda Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "taxaDesconto",
+          "rotulo": "Desconto (%)",
+          "antes": "47.11",
+          "depois": "47.12"
+        }
+      ]
     },
     {
       "id": "8787713097829",
@@ -29,11 +106,23 @@
       "bairro": "JARDIM MARIA CELINA",
       "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 401, TIPO B, BL 12 BOX 113",
       "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713097829",
-      "preco": 131384.38,
-      "modalidade": "Venda Direta Online",
-      "status": "unavailable"
+      "preco": 127833.45,
+      "modalidade": "Venda Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "taxaDesconto",
+          "rotulo": "Desconto (%)",
+          "antes": "45.6",
+          "depois": "45.61"
+        },
+        {
+          "campo": "aceitaFGTS",
+          "rotulo": "Aceita FGTS",
+          "antes": true,
+          "depois": false
+        }
+      ]
     }
-  ],
-  "voltaram": [],
-  "alterados": []
+  ]
 }
