@@ -522,7 +522,7 @@
         "modalidade": "Venda Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8444420416987",
@@ -2456,7 +2456,7 @@
         "modalidade": "Leilão SFI - Edital Único"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787708426801",
@@ -3558,10 +3558,10 @@
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
-    "preco": 182000,
+    "preco": 109200,
     "valorAvaliacao": 182000,
-    "valorDesconto": 0,
-    "taxaDesconto": "0.00",
+    "valorDesconto": 72800,
+    "taxaDesconto": "40.00",
     "descricao": "Apartamento, 90.58 de área total, 47.71 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Leilão SFI - Edital Único",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710689091",
@@ -3598,6 +3598,13 @@
         "preco": 182000,
         "valorAvaliacao": 182000,
         "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      },
+      {
+        "data": "10/12/2026",
+        "preco": 109200,
+        "valorAvaliacao": 182000,
+        "taxaDesconto": "40.00",
         "modalidade": "Leilão SFI - Edital Único"
       }
     ],
@@ -3834,6 +3841,59 @@
       }
     ],
     "status": "active"
+  },
+  {
+    "id": "8787710891451",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "JARDIM MARIA CELINA",
+    "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 955 APTO. 401 BL 06 VAGA 26",
+    "tipo": "Apartamento",
+    "areaTotal": "90.13",
+    "areaPrivativa": "47.44",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 116047.39,
+    "valorAvaliacao": 192000,
+    "valorDesconto": 75952.61,
+    "taxaDesconto": "39.56",
+    "descricao": "Apartamento, 90.13 de área total, 47.44 de área privativa, 0.00 de área do terreno, 2 Quartos, 1 Vaga na Garagem, Wc, Sala, Cozinha.",
+    "modalidade": "Licitação Aberta",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710891451",
+    "dataFinal": "08/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710891451#",
+    "averbacaoLeiloes": "Em tratamento",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771089145121.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787710891451.pdf",
+    "numeroMatricula": "114106",
+    "inscricaoImobiliaria": "5030674408610153",
+    "proprietarios": null,
+    "dataDescoberta": "10/12/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "10/12/2026",
+        "preco": 116047.39,
+        "valorAvaliacao": 192000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Licitação Aberta"
+      }
+    ],
+    "status": "active",
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "geo": {
+      "lat": -23.2630432,
+      "lon": -51.1999746,
+      "precisao": "endereco",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 955 APTO. 401 BL 06 VAGA 26 | JARDIM MARIA CELINA | LONDRINA"
+    }
   },
   {
     "id": "8787711082840",
@@ -4393,10 +4453,10 @@
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
-    "preco": 108794.43,
+    "preco": 126732.6,
     "valorAvaliacao": 225000,
-    "valorDesconto": 116205.57,
-    "taxaDesconto": "51.65",
+    "valorDesconto": 98267.4,
+    "taxaDesconto": "43.68",
     "descricao": "Apartamento, 43.31 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712778865",
@@ -4450,6 +4510,13 @@
         "preco": 108794.43,
         "valorAvaliacao": 225000,
         "taxaDesconto": "51.65",
+        "modalidade": "Venda Online"
+      },
+      {
+        "data": "10/12/2026",
+        "preco": 126732.6,
+        "valorAvaliacao": 225000,
+        "taxaDesconto": "43.68",
         "modalidade": "Venda Online"
       }
     ],
@@ -4640,7 +4707,7 @@
         "modalidade": "Venda Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787713008753",
@@ -4854,7 +4921,7 @@
     "valorDesconto": 80085.89,
     "taxaDesconto": "41.07",
     "descricao": "Apartamento, 0.00 de área total, 47.71 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713115860",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -4902,6 +4969,13 @@
         "valorAvaliacao": 195000,
         "taxaDesconto": "41.07",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "10/12/2026",
+        "preco": 114914.11,
+        "valorAvaliacao": 195000,
+        "taxaDesconto": "41.07",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -5194,7 +5268,7 @@
     "valorDesconto": 76348.19,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 90.58 de área total, 47.71 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713408999",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -5242,6 +5316,13 @@
         "valorAvaliacao": 193000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "10/12/2026",
+        "preco": 116651.81,
+        "valorAvaliacao": 193000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -5387,7 +5468,7 @@
         "modalidade": "Venda Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787713732494",
@@ -5507,7 +5588,7 @@
     "valorDesconto": 86246.34,
     "taxaDesconto": "41.07",
     "descricao": "Apartamento, 51.07 de área total, 42.38 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713765210",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -5562,6 +5643,13 @@
         "valorAvaliacao": 210000,
         "taxaDesconto": "41.07",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "10/12/2026",
+        "preco": 123753.66,
+        "valorAvaliacao": 210000,
+        "taxaDesconto": "41.07",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -5583,7 +5671,7 @@
     "valorDesconto": 86246.34,
     "taxaDesconto": "41.07",
     "descricao": "Apartamento, 51.07 de área total, 42.38 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713918121",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -5638,6 +5726,13 @@
         "valorAvaliacao": 210000,
         "taxaDesconto": "41.07",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "10/12/2026",
+        "preco": 123753.66,
+        "valorAvaliacao": 210000,
+        "taxaDesconto": "41.07",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -5654,10 +5749,10 @@
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
-    "preco": 212000,
+    "preco": 127200,
     "valorAvaliacao": 212000,
-    "valorDesconto": 0,
-    "taxaDesconto": "0.00",
+    "valorDesconto": 84800,
+    "taxaDesconto": "40.00",
     "descricao": "Apartamento, 80.00 de área total, 47.71 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Leilão SFI - Edital Único",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787714017926",
@@ -5694,6 +5789,13 @@
         "preco": 212000,
         "valorAvaliacao": 212000,
         "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      },
+      {
+        "data": "10/12/2026",
+        "preco": 127200,
+        "valorAvaliacao": 212000,
+        "taxaDesconto": "40.00",
         "modalidade": "Leilão SFI - Edital Único"
       }
     ],
@@ -5824,10 +5926,10 @@
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
-    "preco": 204729.94,
+    "preco": 173833.84,
     "valorAvaliacao": 185000,
-    "valorDesconto": -19729.940000000002,
-    "taxaDesconto": "0.00",
+    "valorDesconto": 11166.160000000003,
+    "taxaDesconto": "6.04",
     "descricao": "Apartamento, 76.82 de área total, 44.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Leilão SFI - Edital Único",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787714259296",
@@ -5864,6 +5966,13 @@
         "preco": 204729.94,
         "valorAvaliacao": 185000,
         "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      },
+      {
+        "data": "10/12/2026",
+        "preco": 173833.84,
+        "valorAvaliacao": 185000,
+        "taxaDesconto": "6.04",
         "modalidade": "Leilão SFI - Edital Único"
       }
     ],
@@ -5982,7 +6091,7 @@
     "valorDesconto": 67195.93000000001,
     "taxaDesconto": "42.23",
     "descricao": "Apartamento, 48.61 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787714625772",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -6070,6 +6179,13 @@
         "valorAvaliacao": 159148.98,
         "taxaDesconto": "42.22",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "10/12/2026",
+        "preco": 91953.05,
+        "valorAvaliacao": 159148.98,
+        "taxaDesconto": "42.23",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -6254,7 +6370,7 @@
     "valorDesconto": 85161.44,
     "taxaDesconto": "42.59",
     "descricao": "Apartamento, 44.70 de área total, 40.34 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787714972286",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -6309,6 +6425,13 @@
         "valorAvaliacao": 200000,
         "taxaDesconto": "42.59",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "10/12/2026",
+        "preco": 114838.56,
+        "valorAvaliacao": 200000,
+        "taxaDesconto": "42.59",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -6391,7 +6514,7 @@
     "valorDesconto": 69258.92,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 48.61 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715645785",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -6439,6 +6562,13 @@
         "valorAvaliacao": 170000,
         "taxaDesconto": "40.74",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "10/12/2026",
+        "preco": 100741.08,
+        "valorAvaliacao": 170000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -6460,7 +6590,7 @@
     "valorDesconto": 82281.99,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 42.38 de área total, 42.38 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715675005",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -6515,6 +6645,13 @@
         "valorAvaliacao": 208000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "10/12/2026",
+        "preco": 125718.01,
+        "valorAvaliacao": 208000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -6795,7 +6932,7 @@
     "valorDesconto": 68444.11,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 52.81 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715762030",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -6876,6 +7013,13 @@
         "valorAvaliacao": 168000,
         "taxaDesconto": "40.74",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "10/12/2026",
+        "preco": 99555.89,
+        "valorAvaliacao": 168000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -7181,7 +7325,7 @@
     "valorDesconto": 76481.15,
     "taxaDesconto": "43.71",
     "descricao": "Apartamento, 63.41 de área total, 43.31 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716449327",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -7236,6 +7380,13 @@
         "valorAvaliacao": 175000,
         "taxaDesconto": "43.7",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "10/12/2026",
+        "preco": 98518.85,
+        "valorAvaliacao": 175000,
+        "taxaDesconto": "43.71",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -7296,6 +7447,59 @@
       }
     ],
     "status": "active"
+  },
+  {
+    "id": "8787716525210",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "JARDIM MARIA CELINA",
+    "endereco": "AVENIDA GIOCONDO MATURI,N. 1500 APTO. 401 BL 10 VAGA 313",
+    "tipo": "Apartamento",
+    "areaTotal": "51.07",
+    "areaPrivativa": "42.38",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 103704.06,
+    "valorAvaliacao": 175000,
+    "valorDesconto": 71295.94,
+    "taxaDesconto": "40.74",
+    "descricao": "Apartamento, 51.07 de área total, 42.38 de área privativa, 0.00 de área do terreno, 2 Quartos, 1 Vaga na Garagem, Wc, Sala, Cozinha.",
+    "modalidade": "Licitação Aberta",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716525210",
+    "dataFinal": "08/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716525210#",
+    "averbacaoLeiloes": "Em tratamento",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771652521021.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716525210.pdf",
+    "numeroMatricula": "112416",
+    "inscricaoImobiliaria": "5030763100990321",
+    "proprietarios": null,
+    "dataDescoberta": "10/12/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "10/12/2026",
+        "preco": 103704.06,
+        "valorAvaliacao": 175000,
+        "taxaDesconto": "40.74",
+        "modalidade": "Licitação Aberta"
+      }
+    ],
+    "status": "active",
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "geo": {
+      "lat": -23.266023,
+      "lon": -51.205607,
+      "precisao": "endereco",
+      "endereco": "AVENIDA GIOCONDO MATURI,N. 1500 APTO. 401 BL 10 VAGA 313 | JARDIM MARIA CELINA | LONDRINA"
+    }
   },
   {
     "id": "8787716527069",
@@ -7482,10 +7686,10 @@
     "areaTerreno": "0.00",
     "quartos": "1",
     "garagem": "1",
-    "preco": 240960.2,
+    "preco": 139267.63,
     "valorAvaliacao": 180000,
-    "valorDesconto": -60960.20000000001,
-    "taxaDesconto": "0.00",
+    "valorDesconto": 40732.369999999995,
+    "taxaDesconto": "22.63",
     "descricao": "Apartamento, 79.02 de área total, 34.36 de área privativa, 0.00 de área do terreno,  1 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Leilão SFI - Edital Único",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716649288",
@@ -7522,6 +7726,13 @@
         "preco": 240960.2,
         "valorAvaliacao": 180000,
         "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      },
+      {
+        "data": "10/12/2026",
+        "preco": 139267.63,
+        "valorAvaliacao": 180000,
+        "taxaDesconto": "22.63",
         "modalidade": "Leilão SFI - Edital Único"
       }
     ],
@@ -7658,7 +7869,7 @@
     "valorDesconto": 58060.31,
     "taxaDesconto": "42.08",
     "descricao": "Apartamento, 45.88 de área total, 44.22 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716789039",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -7741,6 +7952,13 @@
         "valorAvaliacao": 138000,
         "taxaDesconto": "42.07",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "10/12/2026",
+        "preco": 79939.69,
+        "valorAvaliacao": 138000,
+        "taxaDesconto": "42.08",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -7762,7 +7980,7 @@
     "valorDesconto": 79117.3,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 82.54 de área total, 42.38 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716835731",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -7810,6 +8028,13 @@
         "valorAvaliacao": 200000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "10/12/2026",
+        "preco": 120882.7,
+        "valorAvaliacao": 200000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -8232,7 +8457,7 @@
     "valorDesconto": 82281.99,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 42.38 de área total, 42.38 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718461316",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -8287,6 +8512,13 @@
         "valorAvaliacao": 208000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "10/12/2026",
+        "preco": 125718.01,
+        "valorAvaliacao": 208000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -8347,6 +8579,59 @@
       }
     ],
     "status": "active"
+  },
+  {
+    "id": "8787718553938",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "CONJUNTO HABITACIONAL ALEXANDRE URB",
+    "endereco": "AVENIDA JAMIL SCAFF,N. 500 APTO. 303 BL 12 VAGA 119",
+    "tipo": "Apartamento",
+    "areaTotal": "71.46",
+    "areaPrivativa": "40.54",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 90746.77,
+    "valorAvaliacao": 155000,
+    "valorDesconto": 64253.229999999996,
+    "taxaDesconto": "41.45",
+    "descricao": "Apartamento, 71.46 de área total, 40.54 de área privativa, 0.00 de área do terreno, 2 Quartos, 1 Vaga na Garagem, Área de Serviço, Wc, Sala, Cozinha.",
+    "modalidade": "Licitação Aberta",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718553938",
+    "dataFinal": "08/01/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718553938#",
+    "averbacaoLeiloes": "Em tratamento",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771855393821.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787718553938.pdf",
+    "numeroMatricula": "56118",
+    "inscricaoImobiliaria": "4060782305870187",
+    "proprietarios": null,
+    "dataDescoberta": "10/12/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "10/12/2026",
+        "preco": 90746.77,
+        "valorAvaliacao": 155000,
+        "taxaDesconto": "41.45",
+        "modalidade": "Licitação Aberta"
+      }
+    ],
+    "status": "active",
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "geo": {
+      "lat": -23.3162778,
+      "lon": -51.1149676,
+      "precisao": "endereco",
+      "endereco": "AVENIDA JAMIL SCAFF,N. 500 APTO. 303 BL 12 VAGA 119 | CONJUNTO HABITACIONAL ALEXANDRE URB | LONDRINA"
+    }
   },
   {
     "id": "8787718567637",
@@ -8479,7 +8764,7 @@
         "modalidade": "Venda Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787719604161",

@@ -1,68 +1,48 @@
 {
-  "dataExecucao": "2026-12-10T00:43:02.038Z",
-  "novos": [],
+  "dataExecucao": "2026-12-11T00:37:15.262Z",
+  "novos": [
+    {
+      "id": "8787710891451",
+      "tipo": "Apartamento",
+      "bairro": "JARDIM MARIA CELINA",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 955 APTO. 401 BL 06 VAGA 26",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710891451",
+      "preco": 116047.39,
+      "modalidade": "Licitação Aberta",
+      "status": "active"
+    },
+    {
+      "id": "8787716525210",
+      "tipo": "Apartamento",
+      "bairro": "JARDIM MARIA CELINA",
+      "endereco": "AVENIDA GIOCONDO MATURI,N. 1500 APTO. 401 BL 10 VAGA 313",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716525210",
+      "preco": 103704.06,
+      "modalidade": "Licitação Aberta",
+      "status": "active"
+    },
+    {
+      "id": "8787718553938",
+      "tipo": "Apartamento",
+      "bairro": "CONJUNTO HABITACIONAL ALEXANDRE URB",
+      "endereco": "AVENIDA JAMIL SCAFF,N. 500 APTO. 303 BL 12 VAGA 119",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718553938",
+      "preco": 90746.77,
+      "modalidade": "Licitação Aberta",
+      "status": "active"
+    }
+  ],
   "removidos": [],
   "indisponiveis": [
     {
-      "id": "8787703858916",
+      "id": "8444416698540",
       "tipo": "Apartamento",
       "bairro": "JARDIM MARIA LUIZA",
-      "endereco": "RUA ELPIDIO IGNACIO SIMOES, N. 277, Apto 403, BL 03 TERRAS 0125 QD 19",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787703858916",
-      "preco": 161153.52,
-      "modalidade": "Leilão SFI - Edital Único",
-      "status": "unavailable"
-    },
-    {
-      "id": "8787707386458",
-      "tipo": "Casa",
-      "bairro": "JARDIM MARIA CELINA",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 899, CS 175  QD 05",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787707386458",
-      "preco": 171718.27,
-      "modalidade": "Leilão SFI - Edital Único",
-      "status": "unavailable"
-    },
-    {
-      "id": "8787712299266",
-      "tipo": "Apartamento",
-      "bairro": "JARDIM MARIA CELINA",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 204, BL 11, TIPO B",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712299266",
-      "preco": 111816.5,
-      "modalidade": "Venda Direta Online",
-      "status": "unavailable"
-    },
-    {
-      "id": "8787712826231",
-      "tipo": "Apartamento",
-      "bairro": "LOT ACQUAVILLE III",
-      "endereco": "AVENIDA CAMILLY FERNANDES RODRIGUES, N. 300, Apto 201, BL 10 QD 01 VG 54",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712826231",
-      "preco": 125095.15,
-      "modalidade": "Leilão SFI - Edital Único",
-      "status": "unavailable"
-    }
-  ],
-  "voltaram": [],
-  "alterados": [
-    {
-      "id": "8555521292444",
-      "tipo": "Apartamento",
-      "bairro": "CONJUNTO RESIDENCIAL MARAJOARA",
-      "endereco": "RUA JOSE FREITAS DOS SANTOS, N. 250, Apto T02, BL 06 QD 04 VG 46",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8555521292444",
-      "preco": 92889.2,
+      "endereco": "RUA OMAR MAZZEI GUIMARAES, N. 74, Apto 101, BL 4",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8444416698540",
+      "preco": 97839.43,
       "modalidade": "Venda Online",
-      "status": "active",
-      "campos": [
-        {
-          "campo": "taxaDesconto",
-          "rotulo": "Desconto (%)",
-          "antes": "43.7",
-          "depois": "43.71"
-        }
-      ]
+      "status": "unavailable"
     },
     {
       "id": "8787708391366",
@@ -72,55 +52,392 @@
       "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787708391366",
       "preco": 290000,
       "modalidade": "Leilão SFI - Edital Único",
-      "status": "active",
-      "campos": [
-        {
-          "campo": "aceitaFGTS",
-          "rotulo": "Aceita FGTS",
-          "antes": true,
-          "depois": null
-        }
-      ]
+      "status": "unavailable"
     },
     {
-      "id": "8787710707197",
+      "id": "8787712986263",
       "tipo": "Apartamento",
       "bairro": "JARDIM MARIA CELINA",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 204, BL 08",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710707197",
-      "preco": 105772.36,
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1550, Apto 304, BL 06",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712986263",
+      "preco": 99955.89,
       "modalidade": "Venda Online",
-      "status": "active",
-      "campos": [
-        {
-          "campo": "taxaDesconto",
-          "rotulo": "Desconto (%)",
-          "antes": "47.11",
-          "depois": "47.12"
-        }
-      ]
+      "status": "unavailable"
     },
     {
-      "id": "8787713097829",
+      "id": "8787713717339",
       "tipo": "Apartamento",
       "bairro": "JARDIM MARIA CELINA",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 401, TIPO B, BL 12 BOX 113",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713097829",
-      "preco": 127833.45,
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1650, Apto 302, BL 03, VAGA DESCOBERTA N 89",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713717339",
+      "preco": 98963.3,
       "modalidade": "Venda Online",
+      "status": "unavailable"
+    },
+    {
+      "id": "8787719532462",
+      "tipo": "Apartamento",
+      "bairro": "JARDIM MARIA CELINA",
+      "endereco": "AVENIDA GIOCONDO MATURI, N. 1500, Apto 702, BL 8",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787719532462",
+      "preco": 117860.63,
+      "modalidade": "Venda Online",
+      "status": "unavailable"
+    }
+  ],
+  "voltaram": [],
+  "alterados": [
+    {
+      "id": "8787710689091",
+      "tipo": "Apartamento",
+      "bairro": "JARDIM MARIA CELINA",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 102,",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710689091",
+      "preco": 109200,
+      "modalidade": "Leilão SFI - Edital Único",
       "status": "active",
       "campos": [
         {
-          "campo": "taxaDesconto",
-          "rotulo": "Desconto (%)",
-          "antes": "45.6",
-          "depois": "45.61"
+          "campo": "preco",
+          "rotulo": "Preço de venda",
+          "antes": 182000,
+          "depois": 109200
         },
         {
-          "campo": "aceitaFGTS",
-          "rotulo": "Aceita FGTS",
-          "antes": true,
-          "depois": false
+          "campo": "taxaDesconto",
+          "rotulo": "Desconto (%)",
+          "antes": "0.00",
+          "depois": "40.00"
+        }
+      ]
+    },
+    {
+      "id": "8787712778865",
+      "tipo": "Apartamento",
+      "bairro": "CONJUNTO HABITACIONAL VIOLIM",
+      "endereco": "RUA ELZIRA BITTENCOURT GUIDES, N. 55, Apto 402, BL 11 TÉRREO VG 177",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712778865",
+      "preco": 126732.6,
+      "modalidade": "Venda Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "preco",
+          "rotulo": "Preço de venda",
+          "antes": 108794.43,
+          "depois": 126732.6
+        },
+        {
+          "campo": "taxaDesconto",
+          "rotulo": "Desconto (%)",
+          "antes": "51.65",
+          "depois": "43.68"
+        }
+      ]
+    },
+    {
+      "id": "8787713115860",
+      "tipo": "Apartamento",
+      "bairro": "JARDIM MARIA CELINA",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 303, BL 04 VG 211",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713115860",
+      "preco": 114914.11,
+      "modalidade": "Venda Direta Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "modalidade",
+          "rotulo": "Modalidade",
+          "antes": "Venda Online",
+          "depois": "Venda Direta Online"
+        }
+      ]
+    },
+    {
+      "id": "8787713408999",
+      "tipo": "Apartamento",
+      "bairro": "JARDIM MARIA CELINA",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 502, BL 05 VG 249",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713408999",
+      "preco": 116651.81,
+      "modalidade": "Venda Direta Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "modalidade",
+          "rotulo": "Modalidade",
+          "antes": "Venda Online",
+          "depois": "Venda Direta Online"
+        }
+      ]
+    },
+    {
+      "id": "8787713765210",
+      "tipo": "Apartamento",
+      "bairro": "JARDIM MARIA CELINA",
+      "endereco": "AVENIDA GIOCONDO MATURI, N. 1500, Apto 503, BL 01, 5º PAVIMENTO, VAGA Nº 18",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713765210",
+      "preco": 123753.66,
+      "modalidade": "Venda Direta Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "modalidade",
+          "rotulo": "Modalidade",
+          "antes": "Venda Online",
+          "depois": "Venda Direta Online"
+        }
+      ]
+    },
+    {
+      "id": "8787713918121",
+      "tipo": "Apartamento",
+      "bairro": "JARDIM MARIA CELINA",
+      "endereco": "AVENIDA GIOCONDO MATURI, N. 1500, Apto 403, BL 09, 4º PAVIMENTO, VAGA Nº288",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713918121",
+      "preco": 123753.66,
+      "modalidade": "Venda Direta Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "modalidade",
+          "rotulo": "Modalidade",
+          "antes": "Venda Online",
+          "depois": "Venda Direta Online"
+        }
+      ]
+    },
+    {
+      "id": "8787714017926",
+      "tipo": "Apartamento",
+      "bairro": "JARDIM MARIA CELINA",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 602, BL 09",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787714017926",
+      "preco": 127200,
+      "modalidade": "Leilão SFI - Edital Único",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "preco",
+          "rotulo": "Preço de venda",
+          "antes": 212000,
+          "depois": 127200
+        },
+        {
+          "campo": "taxaDesconto",
+          "rotulo": "Desconto (%)",
+          "antes": "0.00",
+          "depois": "40.00"
+        }
+      ]
+    },
+    {
+      "id": "8787714259296",
+      "tipo": "Apartamento",
+      "bairro": "COLINAS",
+      "endereco": "RUA OLYMPIO THEODORO, N. 789, Apto 303, BL 13 VAGA 105",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787714259296",
+      "preco": 173833.84,
+      "modalidade": "Leilão SFI - Edital Único",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "preco",
+          "rotulo": "Preço de venda",
+          "antes": 204729.94,
+          "depois": 173833.84
+        },
+        {
+          "campo": "taxaDesconto",
+          "rotulo": "Desconto (%)",
+          "antes": "0.00",
+          "depois": "6.04"
+        }
+      ]
+    },
+    {
+      "id": "8787714625772",
+      "tipo": "Apartamento",
+      "bairro": "JARDIM PEROBA ROSA",
+      "endereco": "RUA ELZIRA BITTENCOURT GUIDES, N. 55, Apto 304, BL 05 PAV 03 QD 05 VG 168",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787714625772",
+      "preco": 91953.05,
+      "modalidade": "Venda Direta Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "modalidade",
+          "rotulo": "Modalidade",
+          "antes": "Venda Online",
+          "depois": "Venda Direta Online"
+        }
+      ]
+    },
+    {
+      "id": "8787714972286",
+      "tipo": "Apartamento",
+      "bairro": "CONJUNTO HABITACIONAL JAMILE DEQUECH",
+      "endereco": "RUA BARTHOLOMEU LOPES, N. 585, Apto 403, 403",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787714972286",
+      "preco": 114838.56,
+      "modalidade": "Venda Direta Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "modalidade",
+          "rotulo": "Modalidade",
+          "antes": "Venda Online",
+          "depois": "Venda Direta Online"
+        }
+      ]
+    },
+    {
+      "id": "8787715645785",
+      "tipo": "Apartamento",
+      "bairro": "CONJUNTO SEMIRAMIS BARROS BRAGA",
+      "endereco": "RUA APARECIDA FONSECA BARBOSA, N. 57, Apto 303, BL 07 VG 185",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715645785",
+      "preco": 100741.08,
+      "modalidade": "Venda Direta Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "modalidade",
+          "rotulo": "Modalidade",
+          "antes": "Venda Online",
+          "depois": "Venda Direta Online"
+        }
+      ]
+    },
+    {
+      "id": "8787715675005",
+      "tipo": "Apartamento",
+      "bairro": "JARDIM MARIA CELINA",
+      "endereco": "AVENIDA GIOCONDO MATURI, N. 1500, Apto 301, TIPO 01 PV 03 BL 10 VG 309",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715675005",
+      "preco": 125718.01,
+      "modalidade": "Venda Direta Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "modalidade",
+          "rotulo": "Modalidade",
+          "antes": "Venda Online",
+          "depois": "Venda Direta Online"
+        }
+      ]
+    },
+    {
+      "id": "8787715762030",
+      "tipo": "Apartamento",
+      "bairro": "CONJUNTO HABITACIONAL VIOLIM",
+      "endereco": "RUA ELZIRA BITTENCOURT GUIDES, N. 55, Apto 101, TERREO BL 03 VG 147",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715762030",
+      "preco": 99555.89,
+      "modalidade": "Venda Direta Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "modalidade",
+          "rotulo": "Modalidade",
+          "antes": "Venda Online",
+          "depois": "Venda Direta Online"
+        }
+      ]
+    },
+    {
+      "id": "8787716449327",
+      "tipo": "Apartamento",
+      "bairro": "CONJUNTO SEMIRAMIS BARROS BRAGA",
+      "endereco": "RUA APARECIDA FONSECA BARBOSA, N. 57, Apto 401, BL 14 VG 145",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716449327",
+      "preco": 98518.85,
+      "modalidade": "Venda Direta Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "modalidade",
+          "rotulo": "Modalidade",
+          "antes": "Venda Online",
+          "depois": "Venda Direta Online"
+        }
+      ]
+    },
+    {
+      "id": "8787716649288",
+      "tipo": "Apartamento",
+      "bairro": "CONJUNTO HABITACIONAL ALEXANDRE URBANAS",
+      "endereco": "AVENIDA JAMIL SCAFF, N. 500, Apto 104, BL 14 VAGA 198",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716649288",
+      "preco": 139267.63,
+      "modalidade": "Leilão SFI - Edital Único",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "preco",
+          "rotulo": "Preço de venda",
+          "antes": 240960.2,
+          "depois": 139267.63
+        },
+        {
+          "campo": "taxaDesconto",
+          "rotulo": "Desconto (%)",
+          "antes": "0.00",
+          "depois": "22.63"
+        }
+      ]
+    },
+    {
+      "id": "8787716789039",
+      "tipo": "Apartamento",
+      "bairro": "CONJUNTO VIVI XAVIER",
+      "endereco": "RUA JOAO VITOR DA SILVA SOBRINHO, N. 155, Apto 02, BLOCO A",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716789039",
+      "preco": 79939.69,
+      "modalidade": "Venda Direta Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "modalidade",
+          "rotulo": "Modalidade",
+          "antes": "Venda Online",
+          "depois": "Venda Direta Online"
+        }
+      ]
+    },
+    {
+      "id": "8787716835731",
+      "tipo": "Apartamento",
+      "bairro": "JARDIM MARIA CELINA",
+      "endereco": "AVENIDA GIOCONDO MATURI, N. 1500, Apto 401, PAV 4 BL 02",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716835731",
+      "preco": 120882.7,
+      "modalidade": "Venda Direta Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "modalidade",
+          "rotulo": "Modalidade",
+          "antes": "Venda Online",
+          "depois": "Venda Direta Online"
+        }
+      ]
+    },
+    {
+      "id": "8787718461316",
+      "tipo": "Apartamento",
+      "bairro": "JARDIM MARIA CELINA",
+      "endereco": "AVENIDA GIOCONDO MATURI, N. 1500, Apto 102, BL 09",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718461316",
+      "preco": 125718.01,
+      "modalidade": "Venda Direta Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "modalidade",
+          "rotulo": "Modalidade",
+          "antes": "Venda Online",
+          "depois": "Venda Direta Online"
         }
       ]
     }
