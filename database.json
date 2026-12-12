@@ -27,7 +27,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/10301528.pdf",
     "numeroMatricula": "125780",
     "inscricaoImobiliaria": "5020003200900000",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2996856,
       "lon": -51.2071602,
@@ -72,7 +71,7 @@
     "valorDesconto": 108805.70999999999,
     "taxaDesconto": "36.27",
     "descricao": "Apartamento, 121.06 de área total, 85.34 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=1444405709083",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -83,7 +82,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/1444405709083.pdf",
     "numeroMatricula": "43311",
     "inscricaoImobiliaria": "3020006402370021",
-    "proprietarios": null,
     "geo": {
       "lat": -23.6113575,
       "lon": -51.1894916,
@@ -110,6 +108,13 @@
         "valorAvaliacao": 300000,
         "taxaDesconto": "36.27",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "12/12/2026",
+        "preco": 191194.29,
+        "valorAvaliacao": 300000,
+        "taxaDesconto": "36.27",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -142,7 +147,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/1444422032932.pdf",
     "numeroMatricula": "55298",
     "inscricaoImobiliaria": "06050549305850001",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3936469,
       "lon": -51.1166261,
@@ -198,7 +202,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/1444424070769.pdf",
     "numeroMatricula": "7608",
     "inscricaoImobiliaria": "01010019201150025",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3114805,
       "lon": -51.1567468,
@@ -254,7 +257,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/1444425619985.pdf",
     "numeroMatricula": "103082",
     "inscricaoImobiliaria": "5030634105840103",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2668999,
       "lon": -51.1932655,
@@ -311,7 +313,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8128400021471.pdf",
     "numeroMatricula": "63502",
     "inscricaoImobiliaria": "4020052610110001",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2955554,
       "lon": -51.1494375,
@@ -364,7 +365,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8444404561471.pdf",
     "numeroMatricula": "88396",
     "inscricaoImobiliaria": "6010007405400001",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3228685,
       "lon": -51.2169711,
@@ -421,7 +421,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8444413727280.pdf",
     "numeroMatricula": "93162",
     "inscricaoImobiliaria": "07020777100270001",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3044524,
       "lon": -51.1695824,
@@ -479,7 +478,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8444416698540.pdf",
     "numeroMatricula": "95054",
     "inscricaoImobiliaria": "05030699203150049",
-    "proprietarios": null,
     "geo": {
       "lat": -23.278949,
       "lon": -51.1862716,
@@ -552,7 +550,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8444420416987.pdf",
     "numeroMatricula": "97282",
     "inscricaoImobiliaria": "07030034604540054",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2503826,
       "lon": -51.1740427,
@@ -610,7 +607,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8444420835211.pdf",
     "numeroMatricula": "70012",
     "inscricaoImobiliaria": "05030579202630184",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2765822,
       "lon": -51.1899297,
@@ -667,7 +663,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8444425187862.pdf",
     "numeroMatricula": "70026",
     "inscricaoImobiliaria": "5030579202630198",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2765822,
       "lon": -51.1899297,
@@ -724,7 +719,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8444426118562.pdf",
     "numeroMatricula": "107574",
     "inscricaoImobiliaria": "7020776101390001",
-    "proprietarios": null,
     "geo": {
       "lat": -23.278906,
       "lon": -51.1455037,
@@ -787,7 +781,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8444427548668.pdf",
     "numeroMatricula": "80937",
     "inscricaoImobiliaria": "13010036100850001",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2157401,
       "lon": -51.1776278,
@@ -869,7 +862,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8444431608297.pdf",
     "numeroMatricula": "112611",
     "inscricaoImobiliaria": "05030616301310001",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2661402,
       "lon": -51.1970585,
@@ -926,7 +918,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8444435739558.pdf",
     "numeroMatricula": "102263",
     "inscricaoImobiliaria": "5030652105580110",
-    "proprietarios": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
     "status": "unavailable",
@@ -981,7 +972,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8555500719627.pdf",
     "numeroMatricula": "47370",
     "inscricaoImobiliaria": "06040055100860014",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3472042,
       "lon": -51.1466657,
@@ -1034,7 +1024,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8555521292444.pdf",
     "numeroMatricula": "85429",
     "inscricaoImobiliaria": "05030681303130082",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2738179,
       "lon": -51.1846613,
@@ -1133,7 +1122,7 @@
         "modalidade": "Venda Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8555521817695",
@@ -1163,7 +1152,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8555521817695.pdf",
     "numeroMatricula": "46964",
     "inscricaoImobiliaria": "4060388305300335",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3285443,
       "lon": -51.1162783,
@@ -1219,7 +1207,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8555522730364.pdf",
     "numeroMatricula": "86431",
     "inscricaoImobiliaria": "7020707405870093",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2747976,
       "lon": -51.1558891,
@@ -1276,7 +1263,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8555524073301.pdf",
     "numeroMatricula": "87469",
     "inscricaoImobiliaria": "7020835303460001",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2512127,
       "lon": -51.1579864,
@@ -1315,6 +1301,62 @@
     "status": "active"
   },
   {
+    "id": "8555525826419",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "JARDIM JOQUEI CLUB",
+    "endereco": "AVENIDA JOCKEI CLUB, N. 448, Apto 105, BL 14 VAGA 183",
+    "tipo": "Apartamento",
+    "areaTotal": "0.00",
+    "areaPrivativa": "46.77",
+    "areaTerreno": "0.00",
+    "quartos": "0",
+    "garagem": "1",
+    "preco": 170000,
+    "valorAvaliacao": 170000,
+    "valorDesconto": 0,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 0.00 de área total, 46.77 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8555525826419",
+    "dataFinal": "01/02/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8555525826419#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F855552582641921.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8555525826419.pdf",
+    "numeroMatricula": "90710",
+    "inscricaoImobiliaria": "000",
+    "geo": {
+      "lat": -23.2964962,
+      "lon": -51.2094935,
+      "precisao": "endereco",
+      "endereco": "AVENIDA JOCKEI CLUB, N. 448, Apto 105, BL 14 VAGA 183 | JARDIM JOQUEI CLUB | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "01/02/2027 10:00:00",
+    "dataLeilao2": "04/02/2027 10:00:00",
+    "valorMinimoLeilao1": 170000,
+    "valorMinimoLeilao2": 102000,
+    "dataDescoberta": "12/12/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "12/12/2026",
+        "preco": 170000,
+        "valorAvaliacao": 170000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
     "id": "8787701089346",
     "uf": "PR",
     "cidade": "LONDRINA",
@@ -1342,7 +1384,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787701089346.pdf",
     "numeroMatricula": "99821",
     "inscricaoImobiliaria": "7020890505180267",
-    "proprietarios": null,
     "dataDescoberta": "08/10/2026",
     "isNew": false,
     "status": "unavailable",
@@ -1390,7 +1431,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787701195014.pdf",
     "numeroMatricula": "95161",
     "inscricaoImobiliaria": "5030699203150156",
-    "proprietarios": null,
     "geo": {
       "lat": -23.278949,
       "lon": -51.1862716,
@@ -1461,7 +1501,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787701887528.pdf",
     "numeroMatricula": "97249",
     "inscricaoImobiliaria": "07030034604540021",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2503826,
       "lon": -51.1740427,
@@ -1528,7 +1567,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787702082353.pdf",
     "numeroMatricula": "100011",
     "inscricaoImobiliaria": "07020890505180457",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2799039,
       "lon": -51.147129,
@@ -1594,7 +1632,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787702327356.pdf",
     "numeroMatricula": "101047",
     "inscricaoImobiliaria": "5030759106130106",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2790515,
       "lon": -51.1974425,
@@ -1672,7 +1709,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787702521640.pdf",
     "numeroMatricula": "99941",
     "inscricaoImobiliaria": "7020890505180387",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2783952,
       "lon": -51.1404355,
@@ -1728,7 +1764,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787703132036.pdf",
     "numeroMatricula": "18111",
     "inscricaoImobiliaria": "4050198101610030",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3115864,
       "lon": -51.1292673,
@@ -1785,7 +1820,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787703858916.pdf",
     "numeroMatricula": "102530",
     "inscricaoImobiliaria": "5030713303390047",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2734358,
       "lon": -51.1868185,
@@ -1850,7 +1884,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787703955733.pdf",
     "numeroMatricula": "99977",
     "inscricaoImobiliaria": "7020890505180423",
-    "proprietarios": null,
     "dataDescoberta": "03/09/2026",
     "isNew": false,
     "status": "unavailable",
@@ -1898,7 +1931,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787704071383.pdf",
     "numeroMatricula": "120776",
     "inscricaoImobiliaria": "06010536306480314",
-    "proprietarios": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
     "status": "unavailable",
@@ -1946,7 +1978,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787704398692.pdf",
     "numeroMatricula": "102570",
     "inscricaoImobiliaria": "5030713303390087",
-    "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
     "status": "unavailable",
@@ -1982,6 +2013,62 @@
     }
   },
   {
+    "id": "8787704466736",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "ESPERANCA",
+    "endereco": "RUA JOAO WEFFORT, N. 258, Apto 404, BL 07 VAGA 80",
+    "tipo": "Apartamento",
+    "areaTotal": "85.06",
+    "areaPrivativa": "41.14",
+    "areaTerreno": "0.00",
+    "quartos": "0",
+    "garagem": "1",
+    "preco": 182000,
+    "valorAvaliacao": 182000,
+    "valorDesconto": 0,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 85.06 de área total, 41.14 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787704466736",
+    "dataFinal": "01/02/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787704466736#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878770446673621.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787704466736.pdf",
+    "numeroMatricula": "122111",
+    "inscricaoImobiliaria": "6040233201010112",
+    "geo": {
+      "lat": -23.3538106,
+      "lon": -51.1529509,
+      "precisao": "endereco",
+      "endereco": "RUA JOAO WEFFORT, N. 258, Apto 404, BL 07 VAGA 80 | ESPERANCA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "01/02/2027 10:00:00",
+    "dataLeilao2": "04/02/2027 10:00:00",
+    "valorMinimoLeilao1": 182000,
+    "valorMinimoLeilao2": 229912.8,
+    "dataDescoberta": "12/12/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "12/12/2026",
+        "preco": 182000,
+        "valorAvaliacao": 182000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
     "id": "8787704475875",
     "uf": "PR",
     "cidade": "LONDRINA",
@@ -2009,7 +2096,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787704475875.pdf",
     "numeroMatricula": "123589",
     "inscricaoImobiliaria": "6010536102640272",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3333373,
       "lon": -51.2169,
@@ -2061,7 +2147,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787704736105.pdf",
     "numeroMatricula": "102485",
     "inscricaoImobiliaria": "5030713303390002",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2734358,
       "lon": -51.1868185,
@@ -2118,7 +2203,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787704965554.pdf",
     "numeroMatricula": "123425",
     "inscricaoImobiliaria": "0",
-    "proprietarios": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
     "status": "unavailable",
@@ -2166,7 +2250,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787705622251.pdf",
     "numeroMatricula": "105965",
     "inscricaoImobiliaria": "7020890508610284",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2813397,
       "lon": -51.1450153,
@@ -2206,6 +2289,62 @@
     "status": "unavailable"
   },
   {
+    "id": "8787705628560",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "CONJUNTO HABITACIONAL JOSE GARCIA MOLINA",
+    "endereco": "RUA ELPIDIO IGNACIO SIMOES, N. 277, Apto 104, BL 05 VG 87",
+    "tipo": "Apartamento",
+    "areaTotal": "114.58",
+    "areaPrivativa": "47.70",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 160000,
+    "valorAvaliacao": 160000,
+    "valorDesconto": 0,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 114.58 de área total, 47.70 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787705628560",
+    "dataFinal": "11/02/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787705628560#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878770562856021.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787705628560.pdf",
+    "numeroMatricula": "102551",
+    "inscricaoImobiliaria": "05030713303390068",
+    "geo": {
+      "lat": -23.2734358,
+      "lon": -51.1868185,
+      "precisao": "cep",
+      "cep": "86080-540",
+      "endereco": "RUA ELPIDIO IGNACIO SIMOES, N. 277, Apto 104, BL 05 VG 87 | CONJUNTO HABITACIONAL JOSE GARCIA MOLINA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Exclusivamente à vista (somente recursos próprios)."
+    ],
+    "aceitaFGTS": false,
+    "dataLeilao1": "11/02/2027 10:00:00",
+    "dataLeilao2": "18/02/2027 10:00:00",
+    "valorMinimoLeilao1": 160000,
+    "valorMinimoLeilao2": 139517.94,
+    "dataDescoberta": "12/12/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "12/12/2026",
+        "preco": 160000,
+        "valorAvaliacao": 160000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
     "id": "8787705699580",
     "uf": "PR",
     "cidade": "LONDRINA",
@@ -2233,7 +2372,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787705699580.pdf",
     "numeroMatricula": "101358",
     "inscricaoImobiliaria": "5030711304450110",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2740214,
       "lon": -51.1873576,
@@ -2316,7 +2454,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787707386458.pdf",
     "numeroMatricula": "107275",
     "inscricaoImobiliaria": "5030674501750001",
-    "proprietarios": null,
     "geo": {
       "lat": -23.263563,
       "lon": -51.1991566,
@@ -2380,7 +2517,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787708334770.pdf",
     "numeroMatricula": "123470",
     "inscricaoImobiliaria": "06010536102640153",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3333373,
       "lon": -51.2169,
@@ -2432,7 +2568,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787708391366.pdf",
     "numeroMatricula": "19350",
     "inscricaoImobiliaria": "4050210406160164",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3112402,
       "lon": -51.1244481,
@@ -2486,7 +2621,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787708426801.pdf",
     "numeroMatricula": "110795",
     "inscricaoImobiliaria": "7020873104460195",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2672619,
       "lon": -51.1455618,
@@ -2596,7 +2730,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787708466455.pdf",
     "numeroMatricula": "109830",
     "inscricaoImobiliaria": "5030737400080145",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2625207,
       "lon": -51.2052597,
@@ -2653,7 +2786,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787708468490.pdf",
     "numeroMatricula": "106017",
     "inscricaoImobiliaria": "07020890508610336",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2799079,
       "lon": -51.1427718,
@@ -2719,7 +2851,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787708604360.pdf",
     "numeroMatricula": "111663",
     "inscricaoImobiliaria": "5030674307610120",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2630335,
       "lon": -51.2012548,
@@ -2795,7 +2926,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787708821557.pdf",
     "numeroMatricula": "109785",
     "inscricaoImobiliaria": "5030737400080100",
-    "proprietarios": null,
     "dataDescoberta": "08/10/2026",
     "isNew": false,
     "status": "unavailable",
@@ -2843,7 +2973,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787708897804.pdf",
     "numeroMatricula": "111616",
     "inscricaoImobiliaria": "5030674307610073",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2630335,
       "lon": -51.2012548,
@@ -2900,7 +3029,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787708903413.pdf",
     "numeroMatricula": "19463",
     "inscricaoImobiliaria": "4050209407400021",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3065663,
       "lon": -51.1084421,
@@ -2957,7 +3085,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787709139830.pdf",
     "numeroMatricula": "109881",
     "inscricaoImobiliaria": "5030737400080196",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2625207,
       "lon": -51.2052597,
@@ -3009,12 +3136,11 @@
     "processo": "N/A",
     "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709207143#",
-    "averbacaoLeiloes": "Em tratamento",
+    "averbacaoLeiloes": "Averbado",
     "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878770920714321.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787709207143.pdf",
     "numeroMatricula": "106207",
     "inscricaoImobiliaria": "07020890508610526",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2799039,
       "lon": -51.147129,
@@ -3067,7 +3193,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787709498261.pdf",
     "numeroMatricula": "111719",
     "inscricaoImobiliaria": "05030674307610176",
-    "proprietarios": null,
     "dataDescoberta": "27/08/2026",
     "isNew": false,
     "status": "unavailable",
@@ -3115,7 +3240,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787709512485.pdf",
     "numeroMatricula": "109840",
     "inscricaoImobiliaria": "5030737400080155",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2625207,
       "lon": -51.2052597,
@@ -3172,7 +3296,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787709517843.pdf",
     "numeroMatricula": "111839",
     "inscricaoImobiliaria": "503067307610296",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2630335,
       "lon": -51.2012548,
@@ -3255,7 +3378,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787709520887.pdf",
     "numeroMatricula": "111824",
     "inscricaoImobiliaria": "05030674307610281",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2630335,
       "lon": -51.2012548,
@@ -3312,7 +3434,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787709616450.pdf",
     "numeroMatricula": "109918",
     "inscricaoImobiliaria": "5030737400080233",
-    "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
     "status": "unavailable",
@@ -3367,7 +3488,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787710171122.pdf",
     "numeroMatricula": "108356",
     "inscricaoImobiliaria": "7011045402270004",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2782481,
       "lon": -51.1961676,
@@ -3434,7 +3554,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787710218307.pdf",
     "numeroMatricula": "110667",
     "inscricaoImobiliaria": "7020873104460067",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2672619,
       "lon": -51.1455618,
@@ -3517,7 +3636,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787710672067.pdf",
     "numeroMatricula": "109805",
     "inscricaoImobiliaria": "05030737400080120",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2625207,
       "lon": -51.2052597,
@@ -3574,7 +3692,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787710689091.pdf",
     "numeroMatricula": "114011",
     "inscricaoImobiliaria": "5030674408610058",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2630432,
       "lon": -51.1999746,
@@ -3638,7 +3755,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787710704210.pdf",
     "numeroMatricula": "114180",
     "inscricaoImobiliaria": "05030674408610227",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2630432,
       "lon": -51.1999746,
@@ -3714,7 +3830,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787710707197.pdf",
     "numeroMatricula": "114157",
     "inscricaoImobiliaria": "50306744088610204",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2630432,
       "lon": -51.1999746,
@@ -3764,7 +3879,7 @@
         "modalidade": "Venda Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787710859876",
@@ -3794,7 +3909,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787710859876.pdf",
     "numeroMatricula": "114219",
     "inscricaoImobiliaria": "05030674408610266",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2630432,
       "lon": -51.1999746,
@@ -3847,7 +3961,7 @@
     "uf": "PR",
     "cidade": "LONDRINA",
     "bairro": "JARDIM MARIA CELINA",
-    "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 955 APTO. 401 BL 06 VAGA 26",
+    "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 401, BL 06 VAGA 26",
     "tipo": "Apartamento",
     "areaTotal": "90.13",
     "areaPrivativa": "47.44",
@@ -3858,7 +3972,7 @@
     "valorAvaliacao": 192000,
     "valorDesconto": 75952.61,
     "taxaDesconto": "39.56",
-    "descricao": "Apartamento, 90.13 de área total, 47.44 de área privativa, 0.00 de área do terreno, 2 Quartos, 1 Vaga na Garagem, Wc, Sala, Cozinha.",
+    "descricao": "Apartamento, 90.13 de área total, 47.44 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Licitação Aberta",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787710891451",
     "dataFinal": "08/01/2027 10:00:00",
@@ -3870,7 +3984,17 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787710891451.pdf",
     "numeroMatricula": "114106",
     "inscricaoImobiliaria": "5030674408610153",
-    "proprietarios": null,
+    "geo": {
+      "lat": -23.2630432,
+      "lon": -51.1999746,
+      "precisao": "endereco",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 401, BL 06 VAGA 26 | JARDIM MARIA CELINA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
     "dataDescoberta": "10/12/2026",
     "isNew": true,
     "historicoValores": [
@@ -3882,18 +4006,7 @@
         "modalidade": "Licitação Aberta"
       }
     ],
-    "status": "active",
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
-    "geo": {
-      "lat": -23.2630432,
-      "lon": -51.1999746,
-      "precisao": "endereco",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM,N. 955 APTO. 401 BL 06 VAGA 26 | JARDIM MARIA CELINA | LONDRINA"
-    }
+    "status": "active"
   },
   {
     "id": "8787711082840",
@@ -3923,7 +4036,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787711082840.pdf",
     "numeroMatricula": "22501",
     "inscricaoImobiliaria": "4050210102370143",
-    "proprietarios": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
     "status": "unavailable",
@@ -3971,7 +4083,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787711232621.pdf",
     "numeroMatricula": "112354",
     "inscricaoImobiliaria": "5030737400090227",
-    "proprietarios": null,
     "dataDescoberta": "03/09/2026",
     "isNew": false,
     "status": "unavailable",
@@ -4026,7 +4137,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787711654283.pdf",
     "numeroMatricula": "111",
     "inscricaoImobiliaria": "05030674307610284",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2630335,
       "lon": -51.2012548,
@@ -4104,12 +4214,11 @@
     "processo": "N/A",
     "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787711717048#",
-    "averbacaoLeiloes": "Em tratamento",
+    "averbacaoLeiloes": "Averbado",
     "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771171704821.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787711717048.pdf",
     "numeroMatricula": "111819",
     "inscricaoImobiliaria": "05030674307610276",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2630335,
       "lon": -51.2012548,
@@ -4162,7 +4271,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787711746927.pdf",
     "numeroMatricula": "112337",
     "inscricaoImobiliaria": "05030737400090210",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2625171,
       "lon": -51.2059272,
@@ -4219,7 +4327,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787712299266.pdf",
     "numeroMatricula": "115262",
     "inscricaoImobiliaria": "5030674408610288",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2630432,
       "lon": -51.1999746,
@@ -4268,6 +4375,62 @@
     "status": "unavailable"
   },
   {
+    "id": "8787712611227",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "MORADAS DE PORTUGAL",
+    "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 104,  BL 11 VG 114",
+    "tipo": "Apartamento",
+    "areaTotal": "74.92",
+    "areaPrivativa": "37.64",
+    "areaTerreno": "0.00",
+    "quartos": "0",
+    "garagem": "1",
+    "preco": 155000,
+    "valorAvaliacao": 155000,
+    "valorDesconto": 0,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 74.92 de área total, 37.64 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712611227",
+    "dataFinal": "11/02/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712611227#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771261122721.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787712611227.pdf",
+    "numeroMatricula": "115258",
+    "inscricaoImobiliaria": "05030674408610284",
+    "geo": {
+      "lat": -23.2630432,
+      "lon": -51.1999746,
+      "precisao": "endereco",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 104,  BL 11 VG 114 | MORADAS DE PORTUGAL | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "11/02/2027 10:00:00",
+    "dataLeilao2": "18/02/2027 10:00:00",
+    "valorMinimoLeilao1": 155000,
+    "valorMinimoLeilao2": 114802.75,
+    "dataDescoberta": "12/12/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "12/12/2026",
+        "preco": 155000,
+        "valorAvaliacao": 155000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
     "id": "8787712624060",
     "uf": "PR",
     "cidade": "LONDRINA",
@@ -4295,7 +4458,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787712624060.pdf",
     "numeroMatricula": "113945",
     "inscricaoImobiliaria": "702087210460202",
-    "proprietarios": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
     "status": "unavailable",
@@ -4350,7 +4512,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787712627344.pdf",
     "numeroMatricula": "21509",
     "inscricaoImobiliaria": "4050209103170088",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3054,
       "lon": -51.10655,
@@ -4408,7 +4569,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787712671459.pdf",
     "numeroMatricula": "114041",
     "inscricaoImobiliaria": "05030674408610088",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2630432,
       "lon": -51.1999746,
@@ -4469,7 +4629,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787712778865.pdf",
     "numeroMatricula": "113917",
     "inscricaoImobiliaria": "07020872104600174",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2658375,
       "lon": -51.1450477,
@@ -4550,7 +4709,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787712826231.pdf",
     "numeroMatricula": "23120",
     "inscricaoImobiliaria": "04050221100920001",
-    "proprietarios": null,
     "geo": {
       "lat": -23.32579,
       "lon": -51.11916,
@@ -4615,7 +4773,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787712985518.pdf",
     "numeroMatricula": "108427",
     "inscricaoImobiliaria": "07011045402270075",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2827927,
       "lon": -51.1870583,
@@ -4668,7 +4825,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787712986263.pdf",
     "numeroMatricula": "112219",
     "inscricaoImobiliaria": "5030737400090092",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2625171,
       "lon": -51.2059272,
@@ -4737,7 +4893,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713008753.pdf",
     "numeroMatricula": "115330",
     "inscricaoImobiliaria": "05030674408610356",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2630432,
       "lon": -51.1999746,
@@ -4798,7 +4953,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713097829.pdf",
     "numeroMatricula": "115295",
     "inscricaoImobiliaria": "05030674408610321",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2630432,
       "lon": -51.1999746,
@@ -4848,7 +5002,7 @@
         "modalidade": "Venda Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787713115070",
@@ -4878,7 +5032,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713115070.pdf",
     "numeroMatricula": "107282",
     "inscricaoImobiliaria": "05030674501820001",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2630513,
       "lon": -51.1993672,
@@ -4932,7 +5085,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713115860.pdf",
     "numeroMatricula": "114048",
     "inscricaoImobiliaria": "05030674408610095",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2630432,
       "lon": -51.1999746,
@@ -4978,7 +5130,7 @@
         "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787713132810",
@@ -5008,7 +5160,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713132810.pdf",
     "numeroMatricula": "114045",
     "inscricaoImobiliaria": "5030674408610092",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2630432,
       "lon": -51.1999746,
@@ -5096,7 +5247,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713152501.pdf",
     "numeroMatricula": "114209",
     "inscricaoImobiliaria": "05030674408610256",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2630432,
       "lon": -51.1999746,
@@ -5177,7 +5327,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713188344.pdf",
     "numeroMatricula": "105305",
     "inscricaoImobiliaria": "7020958201210001",
-    "proprietarios": null,
     "dataDescoberta": "03/09/2026",
     "isNew": false,
     "status": "unavailable",
@@ -5225,7 +5374,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713307793.pdf",
     "numeroMatricula": "104864",
     "inscricaoImobiliaria": "7020948302360001",
-    "proprietarios": null,
     "geo": {
       "lat": -23.26471,
       "lon": -51.14829,
@@ -5279,7 +5427,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713408999.pdf",
     "numeroMatricula": "114083",
     "inscricaoImobiliaria": "5030674408610130",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2630432,
       "lon": -51.1999746,
@@ -5325,7 +5472,7 @@
         "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787713665118",
@@ -5355,7 +5502,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713665118.pdf",
     "numeroMatricula": "129396",
     "inscricaoImobiliaria": "06050605306790001",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3801036,
       "lon": -51.1389871,
@@ -5408,7 +5554,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713717339.pdf",
     "numeroMatricula": "115805",
     "inscricaoImobiliaria": "5030737500100042",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2626625,
       "lon": -51.2065167,
@@ -5498,7 +5643,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713732494.pdf",
     "numeroMatricula": "113899",
     "inscricaoImobiliaria": "07020872104600156",
-    "proprietarios": null,
     "dataDescoberta": "27/08/2026",
     "isNew": false,
     "status": "unavailable",
@@ -5533,7 +5677,7 @@
     "preco": 99555.89,
     "valorAvaliacao": 168000,
     "valorDesconto": 68444.11,
-    "taxaDesconto": "40.75",
+    "taxaDesconto": "40.74",
     "descricao": "Apartamento, 55.66 de área total, 48.96 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Licitação Aberta",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713747068",
@@ -5546,7 +5690,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713747068.pdf",
     "numeroMatricula": "112",
     "inscricaoImobiliaria": "5030737400090038",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2625171,
       "lon": -51.2059272,
@@ -5599,7 +5742,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713765210.pdf",
     "numeroMatricula": "108714",
     "inscricaoImobiliaria": "5030763100990019",
-    "proprietarios": null,
     "geo": {
       "lat": -23.266023,
       "lon": -51.205607,
@@ -5652,7 +5794,7 @@
         "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787713918121",
@@ -5682,7 +5824,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787713918121.pdf",
     "numeroMatricula": "109483",
     "inscricaoImobiliaria": "05030763100980127",
-    "proprietarios": null,
     "geo": {
       "lat": -23.266023,
       "lon": -51.205607,
@@ -5735,7 +5876,7 @@
         "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787714017926",
@@ -5765,7 +5906,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787714017926.pdf",
     "numeroMatricula": "114199",
     "inscricaoImobiliaria": "5030674408610246",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2630432,
       "lon": -51.1999746,
@@ -5829,7 +5969,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787714114050.pdf",
     "numeroMatricula": "137120",
     "inscricaoImobiliaria": "6010540202230103",
-    "proprietarios": null,
     "geo": {
       "lat": -23.328346,
       "lon": -51.2252736,
@@ -5885,7 +6024,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787714127810.pdf",
     "numeroMatricula": "129416",
     "inscricaoImobiliaria": "6050605206780080",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3801036,
       "lon": -51.1389871,
@@ -5942,7 +6080,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787714259296.pdf",
     "numeroMatricula": "130548",
     "inscricaoImobiliaria": "6010537203260207",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3333373,
       "lon": -51.2169,
@@ -6006,7 +6143,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787714412540.pdf",
     "numeroMatricula": "109523",
     "inscricaoImobiliaria": "5030672103980361",
-    "proprietarios": null,
     "dataDescoberta": "29/08/2026",
     "isNew": false,
     "status": "unavailable",
@@ -6054,7 +6190,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787714437020.pdf",
     "numeroMatricula": "115334",
     "inscricaoImobiliaria": "5030674408610360",
-    "proprietarios": null,
     "dataDescoberta": "08/10/2026",
     "isNew": false,
     "status": "unavailable",
@@ -6102,7 +6237,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787714625772.pdf",
     "numeroMatricula": "113819",
     "inscricaoImobiliaria": "07020872104600076",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2658375,
       "lon": -51.1450477,
@@ -6188,7 +6322,7 @@
         "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787714664549",
@@ -6218,7 +6352,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787714664549.pdf",
     "numeroMatricula": "113765",
     "inscricaoImobiliaria": "7020872104600022",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2658375,
       "lon": -51.1450477,
@@ -6306,7 +6439,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787714664620.pdf",
     "numeroMatricula": "113759",
     "inscricaoImobiliaria": "07020872104600016",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2658375,
       "lon": -51.1450477,
@@ -6381,7 +6513,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787714972286.pdf",
     "numeroMatricula": "130160",
     "inscricaoImobiliaria": "6050605206780159",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3801036,
       "lon": -51.1389871,
@@ -6434,7 +6565,7 @@
         "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787715184893",
@@ -6464,7 +6595,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787715184893.pdf",
     "numeroMatricula": "130215",
     "inscricaoImobiliaria": "6050605206780044",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3801036,
       "lon": -51.1389871,
@@ -6525,7 +6655,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787715645785.pdf",
     "numeroMatricula": "111317",
     "inscricaoImobiliaria": "7020871104730107",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2643346,
       "lon": -51.145038,
@@ -6571,7 +6700,7 @@
         "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787715675005",
@@ -6601,7 +6730,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787715675005.pdf",
     "numeroMatricula": "111104",
     "inscricaoImobiliaria": "05030763100990317",
-    "proprietarios": null,
     "geo": {
       "lat": -23.266023,
       "lon": -51.205607,
@@ -6654,7 +6782,7 @@
         "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787715675722",
@@ -6684,7 +6812,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787715675722.pdf",
     "numeroMatricula": "111356",
     "inscricaoImobiliaria": "7020871104730085",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2643346,
       "lon": -51.145038,
@@ -6765,7 +6892,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787715680033.pdf",
     "numeroMatricula": "111412",
     "inscricaoImobiliaria": "5030673204520072",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2638106,
       "lon": -51.2017405,
@@ -6829,7 +6955,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787715745372.pdf",
     "numeroMatricula": "54761",
     "inscricaoImobiliaria": "4060782305870414",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3162778,
       "lon": -51.1149676,
@@ -6870,10 +6995,10 @@
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
-    "preco": 222388.02,
+    "preco": 148772.48,
     "valorAvaliacao": 180000,
-    "valorDesconto": -42388.01999999999,
-    "taxaDesconto": "0.00",
+    "valorDesconto": 31227.51999999999,
+    "taxaDesconto": "17.35",
     "descricao": "Apartamento, 45.76 de área total, 40.54 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Leilão SFI - Edital Único",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715761149",
@@ -6886,7 +7011,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787715761149.pdf",
     "numeroMatricula": "54877",
     "inscricaoImobiliaria": "4060782305870210",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3162778,
       "lon": -51.1149676,
@@ -6910,6 +7034,13 @@
         "preco": 222388.02,
         "valorAvaliacao": 180000,
         "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      },
+      {
+        "data": "12/12/2026",
+        "preco": 148772.48,
+        "valorAvaliacao": 180000,
+        "taxaDesconto": "17.35",
         "modalidade": "Leilão SFI - Edital Único"
       }
     ],
@@ -6943,7 +7074,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787715762030.pdf",
     "numeroMatricula": "113776",
     "inscricaoImobiliaria": "7020872104600033",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2658375,
       "lon": -51.1450477,
@@ -7022,7 +7152,7 @@
         "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787715893487",
@@ -7052,7 +7182,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787715893487.pdf",
     "numeroMatricula": "116030",
     "inscricaoImobiliaria": "5030737500100267",
-    "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
     "status": "unavailable",
@@ -7114,7 +7243,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787715930269.pdf",
     "numeroMatricula": "54933",
     "inscricaoImobiliaria": "4060782305870080",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3162778,
       "lon": -51.1149676,
@@ -7171,7 +7299,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787715974118.pdf",
     "numeroMatricula": "54961",
     "inscricaoImobiliaria": "4060782305870043",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3162778,
       "lon": -51.1149676,
@@ -7228,7 +7355,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716390853.pdf",
     "numeroMatricula": "112487",
     "inscricaoImobiliaria": "05030673204520196",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2638106,
       "lon": -51.2017405,
@@ -7249,6 +7375,62 @@
         "valorAvaliacao": 220000,
         "taxaDesconto": "39.56",
         "modalidade": "Licitação Aberta"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "8787716406849",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "CONJUNTO HABITACIONAL ALEXANDRE URBANAS",
+    "endereco": "AV JAMIL SCAFF, N. 500, Apto 202, BL 06 1 ANDAR",
+    "tipo": "Apartamento",
+    "areaTotal": "71.46",
+    "areaPrivativa": "40.54",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 216263.73,
+    "valorAvaliacao": 190000,
+    "valorDesconto": -26263.73000000001,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 71.46 de área total, 40.54 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716406849",
+    "dataFinal": "02/02/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716406849#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771640684921.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716406849.pdf",
+    "numeroMatricula": "55128",
+    "inscricaoImobiliaria": "4060782305870086",
+    "geo": {
+      "lat": -23.3162778,
+      "lon": -51.1149676,
+      "precisao": "endereco",
+      "endereco": "AV JAMIL SCAFF, N. 500, Apto 202, BL 06 1 ANDAR | CONJUNTO HABITACIONAL ALEXANDRE URBANAS | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "02/02/2027 10:00:00",
+    "dataLeilao2": "12/02/2027 10:00:00",
+    "valorMinimoLeilao1": 216263.73,
+    "valorMinimoLeilao2": 174888.2,
+    "dataDescoberta": "12/12/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "12/12/2026",
+        "preco": 216263.73,
+        "valorAvaliacao": 190000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
       }
     ],
     "status": "active"
@@ -7281,7 +7463,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716449297.pdf",
     "numeroMatricula": "112532",
     "inscricaoImobiliaria": "07020871104730059",
-    "proprietarios": null,
     "dataDescoberta": "23/08/2026",
     "isNew": false,
     "status": "unavailable",
@@ -7336,7 +7517,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716449327.pdf",
     "numeroMatricula": "113566",
     "inscricaoImobiliaria": "7020871104730221",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2643346,
       "lon": -51.145038,
@@ -7389,7 +7569,7 @@
         "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787716478521",
@@ -7419,7 +7599,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716478521.pdf",
     "numeroMatricula": "55103",
     "inscricaoImobiliaria": "0000",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3162778,
       "lon": -51.1149676,
@@ -7453,7 +7632,7 @@
     "uf": "PR",
     "cidade": "LONDRINA",
     "bairro": "JARDIM MARIA CELINA",
-    "endereco": "AVENIDA GIOCONDO MATURI,N. 1500 APTO. 401 BL 10 VAGA 313",
+    "endereco": "AVENIDA GIOCONDO MATURI, N. 1500, Apto 401, BL 10 VAGA 313",
     "tipo": "Apartamento",
     "areaTotal": "51.07",
     "areaPrivativa": "42.38",
@@ -7463,8 +7642,8 @@
     "preco": 103704.06,
     "valorAvaliacao": 175000,
     "valorDesconto": 71295.94,
-    "taxaDesconto": "40.74",
-    "descricao": "Apartamento, 51.07 de área total, 42.38 de área privativa, 0.00 de área do terreno, 2 Quartos, 1 Vaga na Garagem, Wc, Sala, Cozinha.",
+    "taxaDesconto": "40.75",
+    "descricao": "Apartamento, 51.07 de área total, 42.38 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Licitação Aberta",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716525210",
     "dataFinal": "08/01/2027 10:00:00",
@@ -7476,7 +7655,17 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716525210.pdf",
     "numeroMatricula": "112416",
     "inscricaoImobiliaria": "5030763100990321",
-    "proprietarios": null,
+    "geo": {
+      "lat": -23.266023,
+      "lon": -51.205607,
+      "precisao": "endereco",
+      "endereco": "AVENIDA GIOCONDO MATURI, N. 1500, Apto 401, BL 10 VAGA 313 | JARDIM MARIA CELINA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
     "dataDescoberta": "10/12/2026",
     "isNew": true,
     "historicoValores": [
@@ -7488,18 +7677,7 @@
         "modalidade": "Licitação Aberta"
       }
     ],
-    "status": "active",
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
-    "geo": {
-      "lat": -23.266023,
-      "lon": -51.205607,
-      "precisao": "endereco",
-      "endereco": "AVENIDA GIOCONDO MATURI,N. 1500 APTO. 401 BL 10 VAGA 313 | JARDIM MARIA CELINA | LONDRINA"
-    }
+    "status": "active"
   },
   {
     "id": "8787716527069",
@@ -7529,7 +7707,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716527069.pdf",
     "numeroMatricula": "112456",
     "inscricaoImobiliaria": "5030673204520137",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2638106,
       "lon": -51.2017405,
@@ -7585,7 +7762,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716564169.pdf",
     "numeroMatricula": "112463",
     "inscricaoImobiliaria": "5030673204520147",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2638106,
       "lon": -51.2017405,
@@ -7649,7 +7825,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716578283.pdf",
     "numeroMatricula": "131681",
     "inscricaoImobiliaria": "6050605206780063",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3801036,
       "lon": -51.1389871,
@@ -7702,7 +7877,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716649288.pdf",
     "numeroMatricula": "55140",
     "inscricaoImobiliaria": "4060782305870212",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3162778,
       "lon": -51.1149676,
@@ -7766,7 +7940,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716699781.pdf",
     "numeroMatricula": "112577",
     "inscricaoImobiliaria": "05030673204520174",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2638106,
       "lon": -51.2017405,
@@ -7823,7 +7996,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716737845.pdf",
     "numeroMatricula": "112576",
     "inscricaoImobiliaria": "05030673204520181",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2638106,
       "lon": -51.2017405,
@@ -7880,7 +8052,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716789039.pdf",
     "numeroMatricula": "112905",
     "inscricaoImobiliaria": "7030040100580002",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2496857,
       "lon": -51.1761765,
@@ -7961,7 +8132,7 @@
         "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787716835731",
@@ -7991,7 +8162,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716835731.pdf",
     "numeroMatricula": "112642",
     "inscricaoImobiliaria": "05030763100990209",
-    "proprietarios": null,
     "geo": {
       "lat": -23.266023,
       "lon": -51.205607,
@@ -8037,7 +8207,7 @@
         "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787716960510",
@@ -8067,7 +8237,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787716960510.pdf",
     "numeroMatricula": "118651",
     "inscricaoImobiliaria": "7020913507460088",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2753302,
       "lon": -51.1540026,
@@ -8131,7 +8300,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787717591445.pdf",
     "numeroMatricula": "21839",
     "inscricaoImobiliaria": "04050194105320001",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3089864,
       "lon": -51.1007797,
@@ -8188,7 +8356,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787718037549.pdf",
     "numeroMatricula": "134551",
     "inscricaoImobiliaria": "6050605203420226",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3801036,
       "lon": -51.1389871,
@@ -8241,7 +8408,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787718074096.pdf",
     "numeroMatricula": "114748",
     "inscricaoImobiliaria": "7020871104730096",
-    "proprietarios": null,
     "geo": {
       "lat": -23.2643346,
       "lon": -51.145038,
@@ -8298,7 +8464,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787718131472.pdf",
     "numeroMatricula": "134960",
     "inscricaoImobiliaria": "6050605206780162",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3801036,
       "lon": -51.1389871,
@@ -8350,12 +8515,11 @@
     "processo": "N/A",
     "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718219604#",
-    "averbacaoLeiloes": "Em tratamento",
+    "averbacaoLeiloes": "Averbado",
     "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771821960421.jpg",
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787718219604.pdf",
     "numeroMatricula": "114359",
     "inscricaoImobiliaria": "05030763100990221",
-    "proprietarios": null,
     "geo": {
       "lat": -23.266023,
       "lon": -51.205607,
@@ -8408,7 +8572,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787718426391.pdf",
     "numeroMatricula": "135095",
     "inscricaoImobiliaria": "06050605203420146",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3801036,
       "lon": -51.1389871,
@@ -8468,7 +8631,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787718461316.pdf",
     "numeroMatricula": "114433",
     "inscricaoImobiliaria": "05030763100990114",
-    "proprietarios": null,
     "geo": {
       "lat": -23.266023,
       "lon": -51.205607,
@@ -8551,7 +8713,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787718551064.pdf",
     "numeroMatricula": "56140",
     "inscricaoImobiliaria": "4060782305870240",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3124243,
       "lon": -51.1183785,
@@ -8584,8 +8745,8 @@
     "id": "8787718553938",
     "uf": "PR",
     "cidade": "LONDRINA",
-    "bairro": "CONJUNTO HABITACIONAL ALEXANDRE URB",
-    "endereco": "AVENIDA JAMIL SCAFF,N. 500 APTO. 303 BL 12 VAGA 119",
+    "bairro": "CONJUNTO HABITACIONAL ALEXANDRE URBANAS",
+    "endereco": "AVENIDA JAMIL SCAFF, N. 500, Apto 303, BL 12 VAGA 119",
     "tipo": "Apartamento",
     "areaTotal": "71.46",
     "areaPrivativa": "40.54",
@@ -8595,8 +8756,8 @@
     "preco": 90746.77,
     "valorAvaliacao": 155000,
     "valorDesconto": 64253.229999999996,
-    "taxaDesconto": "41.45",
-    "descricao": "Apartamento, 71.46 de área total, 40.54 de área privativa, 0.00 de área do terreno, 2 Quartos, 1 Vaga na Garagem, Área de Serviço, Wc, Sala, Cozinha.",
+    "taxaDesconto": "41.46",
+    "descricao": "Apartamento, 71.46 de área total, 40.54 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Licitação Aberta",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718553938",
     "dataFinal": "08/01/2027 10:00:00",
@@ -8608,7 +8769,17 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787718553938.pdf",
     "numeroMatricula": "56118",
     "inscricaoImobiliaria": "4060782305870187",
-    "proprietarios": null,
+    "geo": {
+      "lat": -23.3162778,
+      "lon": -51.1149676,
+      "precisao": "endereco",
+      "endereco": "AVENIDA JAMIL SCAFF, N. 500, Apto 303, BL 12 VAGA 119 | CONJUNTO HABITACIONAL ALEXANDRE URBANAS | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
     "dataDescoberta": "10/12/2026",
     "isNew": true,
     "historicoValores": [
@@ -8620,18 +8791,7 @@
         "modalidade": "Licitação Aberta"
       }
     ],
-    "status": "active",
-    "formasPagamento": [
-      "Recursos próprios.",
-      "Permite utilização de FGTS. Consulte condições e enquadramento."
-    ],
-    "aceitaFGTS": true,
-    "geo": {
-      "lat": -23.3162778,
-      "lon": -51.1149676,
-      "precisao": "endereco",
-      "endereco": "AVENIDA JAMIL SCAFF,N. 500 APTO. 303 BL 12 VAGA 119 | CONJUNTO HABITACIONAL ALEXANDRE URB | LONDRINA"
-    }
+    "status": "active"
   },
   {
     "id": "8787718567637",
@@ -8661,7 +8821,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787718567637.pdf",
     "numeroMatricula": "56128",
     "inscricaoImobiliaria": "4060782305870171",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3162778,
       "lon": -51.1149676,
@@ -8682,6 +8841,62 @@
     "historicoValores": [
       {
         "data": "03/12/2026",
+        "preco": 214451.72,
+        "valorAvaliacao": 205000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "8787718573130",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "CONJUNTO HABITACIONAL ALEXANDRE URBANAS",
+    "endereco": "AVENIDA JAMIL SCAFF, N. 500, Apto 403, BL 21 VAGA 458 QD 01 LT 01",
+    "tipo": "Apartamento",
+    "areaTotal": "71.46",
+    "areaPrivativa": "40.54",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 214451.72,
+    "valorAvaliacao": 205000,
+    "valorDesconto": -9451.720000000001,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 71.46 de área total, 40.54 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718573130",
+    "dataFinal": "01/02/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718573130#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771857313021.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787718573130.pdf",
+    "numeroMatricula": "56169",
+    "inscricaoImobiliaria": "4060782305870335",
+    "geo": {
+      "lat": -23.3162778,
+      "lon": -51.1149676,
+      "precisao": "endereco",
+      "endereco": "AVENIDA JAMIL SCAFF, N. 500, Apto 403, BL 21 VAGA 458 QD 01 LT 01 | CONJUNTO HABITACIONAL ALEXANDRE URBANAS | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "01/02/2027 10:00:00",
+    "dataLeilao2": "04/02/2027 10:00:00",
+    "valorMinimoLeilao1": 214451.72,
+    "valorMinimoLeilao2": 186619.81,
+    "dataDescoberta": "12/12/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "12/12/2026",
         "preco": 214451.72,
         "valorAvaliacao": 205000,
         "taxaDesconto": "0.00",
@@ -8718,7 +8933,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787719532462.pdf",
     "numeroMatricula": "115517",
     "inscricaoImobiliaria": "5030763100990306",
-    "proprietarios": null,
     "geo": {
       "lat": -23.266023,
       "lon": -51.205607,
@@ -8794,7 +9008,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787719604161.pdf",
     "numeroMatricula": "56559",
     "inscricaoImobiliaria": "4060782305870471",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3162778,
       "lon": -51.1149676,
@@ -8817,6 +9030,62 @@
         "data": "31/10/2026",
         "preco": 240000,
         "valorAvaliacao": 161678.43,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "8787719728995",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "CALIFORNIA",
+    "endereco": "RUA LAZARO ZAMENHOF, N. 777, Apto 47, QD 03 TORRE 01 LT 02 VAGA 234",
+    "tipo": "Apartamento",
+    "areaTotal": "85.50",
+    "areaPrivativa": "46.70",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 281796,
+    "valorAvaliacao": 281796,
+    "valorDesconto": 0,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 85.50 de área total, 46.70 de área privativa, 0.00 de área do terreno,  2 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787719728995",
+    "dataFinal": "01/02/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787719728995#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771972899521.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787719728995.pdf",
+    "numeroMatricula": "56748",
+    "inscricaoImobiliaria": "4070228707150037",
+    "geo": {
+      "lat": -23.3364445,
+      "lon": -51.1350551,
+      "precisao": "endereco",
+      "endereco": "RUA LAZARO ZAMENHOF, N. 777, Apto 47, QD 03 TORRE 01 LT 02 VAGA 234 | CALIFORNIA | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "01/02/2027 10:00:00",
+    "dataLeilao2": "04/02/2027 10:00:00",
+    "valorMinimoLeilao1": 281796,
+    "valorMinimoLeilao2": 215246.65,
+    "dataDescoberta": "12/12/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "12/12/2026",
+        "preco": 281796,
+        "valorAvaliacao": 281796,
         "taxaDesconto": "0.00",
         "modalidade": "Leilão SFI - Edital Único"
       }
@@ -8851,7 +9120,6 @@
     "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787722962871.pdf",
     "numeroMatricula": "57852",
     "inscricaoImobiliaria": "0000",
-    "proprietarios": null,
     "geo": {
       "lat": -23.3295437,
       "lon": -51.1074225,

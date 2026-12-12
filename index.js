@@ -4,9 +4,6 @@ const iconv = require('iconv-lite');
 const puppeteer = require('puppeteer');
 const fs = require('fs');
 const path = require('path');
-const pdfParse = require('pdf-parse');
-const tesseract = require('node-tesseract-ocr');
-const { execSync } = require('child_process');
 
 const CSV_URL = 'https://venda-imoveis.caixa.gov.br/listaweb/Lista_imoveis_PR.csv';
 const TARGET_CITY = 'LONDRINA';
@@ -33,7 +30,6 @@ function isNovo(dataDescoberta) {
     const dias = Math.round((hoje - descoberta) / 86400000);
     return dias >= 0 && dias <= DIAS_NOVO;
 }
-const SKIP_OCR = process.argv.includes('--skip-ocr');
 const GEOCODE_ONLY = process.argv.includes('--geocode-only');
 // Por padrão a janela do Chrome fica minimizada e só aparece quando o anti-bot pede verificação
 const SHOW_BROWSER = process.argv.includes('--show-browser');
@@ -55,89 +51,6 @@ function loadDatabase() {
         }
     }
     return [];
-}
-
-async function extractOwnerInfoFromPDF(url, id) {
-    try {
-        console.log(`   Processando Matrícula: ${id}.pdf`);
-        const response = await axios.get(url, { responseType: 'arraybuffer', timeout: 30000 });
-        const buffer = Buffer.from(response.data);
-        
-        let extractedText = '';
-        
-        // 1. Tenta extração de texto direto (PDF pesquisável)
-        const pdfData = await pdfParse(buffer).catch(() => null);
-        if (pdfData && pdfData.text && pdfData.text.trim().length > 500) {
-            extractedText = pdfData.text;
-            console.log('      Texto direto extraído.');
-        } 
-        
-        // 2. OCR via Tesseract (Binary)
-        if (extractedText.length < 2000) {
-            console.log('      Iniciando OCR via Tesseract...');
-            const tmpPdf = path.join(__dirname, `tmp_${id}.pdf`);
-            const tmpImgBase = path.join(__dirname, `tmp_${id}_img`);
-            fs.writeFileSync(tmpPdf, buffer);
-            
-            try {
-                // Usa 'pdftoppm' (do poppler) para converter PDF para imagem de alta qualidade
-                // -png: formato png, -r 300: 300 DPI, -singlefile (opcional, mas aqui queremos as primeiras páginas)
-                // Vamos pegar as primeiras 2 páginas.
-                execSync(`pdftoppm -png -r 300 -f 1 -l 2 "${tmpPdf}" "${tmpImgBase}"`);
-                
-                const files = fs.readdirSync(__dirname).filter(f => f.startsWith(`tmp_${id}_img`) && f.endsWith('.png'));
-                
-                for (const file of files) {
-                    const filePath = path.join(__dirname, file);
-                    const text = await tesseract.recognize(filePath, {
-                        lang: 'por',
-                        oem: 1,
-                        psm: 3,
-                    });
-                    extractedText += '\n' + text;
-                    fs.unlinkSync(filePath);
-                }
-                console.log(`      OCR concluído (${files.length} páginas).`);
-            } catch (e) {
-                console.log(`      Erro no OCR/Conversão: ${e.message}`);
-            } finally {
-                if (fs.existsSync(tmpPdf)) fs.unlinkSync(tmpPdf);
-            }
-        }
-
-        if (!extractedText) return null;
-
-        const owners = [];
-        // Normaliza o texto removendo quebras de linha e excesso de espaços para o regex
-        const normalizedText = extractedText.replace(/\s+/g, ' ');
-
-        // Regex mais agressivo: permite espaços, pontos opcionais e traços entre os números
-        const docRegex = /(\d{3}[\s.]?\d{3}[\s.]?\d{3}[\s.-]?\d{2}|\d{2}[\s.]?\d{3}[\s.]?\d{3}[\s./]?\d{4}[\s.-]?\d{2})/g;
-        let match;
-        const seenDocs = new Set();
-
-        while ((match = docRegex.exec(normalizedText)) !== null) {
-            let doc = match[1].trim();
-            const cleanDoc = doc.replace(/[\s.-]/g, '');
-            
-            if (seenDocs.has(cleanDoc) || cleanDoc === '00000000000' || cleanDoc.length < 11) continue;
-            seenDocs.add(cleanDoc);
-
-            const startIndex = Math.max(0, match.index - 350);
-            const context = normalizedText.substring(startIndex, match.index);
-            const cleanContext = context.trim();
-            
-            owners.push({
-                documento: doc,
-                contexto: cleanContext.slice(-300)
-            });
-        }
-        
-        return owners.length > 0 ? owners : null;
-    } catch (error) {
-        console.log(`      Erro na matrícula: ${error.message}`);
-        return null;
-    }
 }
 
 // Vale a pena tentar de novo: timeout, falha de rede, 429 (limite de requisições) ou erro 5xx do servidor
@@ -218,7 +131,7 @@ async function downloadAndFilterCSV() {
                         dataFinal: existing && !semDataFinal(modality) ? existing.dataFinal : 'N/A', processo: existing ? existing.processo : 'N/A', iptuDivida: existing ? existing.iptuDivida : 'N/A',
                         edital: existing ? existing.edital : 'N/A', averbacaoLeiloes: existing ? existing.averbacaoLeiloes : 'N/A',
                         imagemUrl: existing ? existing.imagemUrl : '', matriculaUrl: matriculaUrl, numeroMatricula: existing ? existing.numeroMatricula : 'N/A',
-                        inscricaoImobiliaria: existing ? existing.inscricaoImobiliaria : 'N/A', proprietarios: existing ? existing.proprietarios : null,
+                        inscricaoImobiliaria: existing ? existing.inscricaoImobiliaria : 'N/A',
                         geo: existing ? existing.geo : undefined,
                         formasPagamento: existing ? existing.formasPagamento : undefined, aceitaFGTS: existing ? existing.aceitaFGTS : undefined,
                         dataLeilao1: existing ? existing.dataLeilao1 : undefined, dataLeilao2: existing ? existing.dataLeilao2 : undefined,
@@ -400,7 +313,7 @@ function extractLeiloesSFI(pageText) {
 function needsScrape(imovel) {
     const isRelativeTimer = imovel.dataFinal.includes('d ') || imovel.dataFinal.includes('h ') || imovel.dataFinal.includes('\n') || imovel.dataFinal.includes('DIAS');
     const faltaDataFinal = !semDataFinal(imovel.modalidade) && (imovel.dataFinal === 'N/A' || isRelativeTimer);
-    return faltaDataFinal || !isFotoUrl(imovel.imagemUrl) || imovel.numeroMatricula === 'N/A' || !imovel.proprietarios
+    return faltaDataFinal || !isFotoUrl(imovel.imagemUrl) || imovel.numeroMatricula === 'N/A'
         || (imovel.modalidade.includes('Leilão SFI') && !imovel.dataLeilao1)
         || imovel.aceitaFGTS === undefined;
 }
@@ -481,11 +394,6 @@ async function scrapeDetails(browser, imoveis, { force = false } = {}) {
     if (mMatch) imovel.numeroMatricula = mMatch[1];
     const iMatch = searchIn.match(/Inscrição imobiliária:\s*([\d.]+)/i) || searchIn.match(/Inscrição:\s*([\d.]+)/i);
     if (iMatch) imovel.inscricaoImobiliaria = iMatch[1];
-
-    // OCR e Matrícula - Só executa se NÃO houver o flag --skip-ocr
-    if (!SKIP_OCR && imovel.matriculaUrl && imovel.matriculaUrl !== 'N/A') {
-        imovel.proprietarios = await extractOwnerInfoFromPDF(imovel.matriculaUrl, imovel.id);
-    }
 } catch (error) { console.error(`Error ${imovel.id}: ${error.message}`); }
     });
 }
@@ -594,7 +502,7 @@ function imovelDoSite(id, pageText, today) {
         modalidade, link: `${SITE_URL}/detalhe-imovel.asp?hdnimovel=${id}`,
         dataFinal: 'N/A', processo: 'N/A', iptuDivida: 'N/A', edital: 'N/A', averbacaoLeiloes: 'N/A', imagemUrl: '',
         matriculaUrl: `https://venda-imoveis.caixa.gov.br/editais/matricula/${TARGET_UF}/${id}.pdf`,
-        numeroMatricula: 'N/A', inscricaoImobiliaria: 'N/A', proprietarios: null,
+        numeroMatricula: 'N/A', inscricaoImobiliaria: 'N/A',
         ...leiloes,
         dataDescoberta: today, isNew: true,
         historicoValores: registrarHistorico({ ...valores, modalidade }, null, today),
@@ -794,8 +702,12 @@ function calcularMudancas(antigo, novo) {
         if (statusAntes !== statusDepois) {
             (statusDepois === 'active' ? mudancas.voltaram : mudancas.indisponiveis).push(resumoImovel(imovel));
         }
+        const mudou = (campo) => JSON.stringify(anterior[campo] ?? null) !== JSON.stringify(imovel[campo] ?? null);
+        // O desconto é derivado de preço e avaliação; o CSV e a página de detalhe arredondam diferente
+        // (ex: 41.45 vs 41.46), então só conta como mudança se preço ou avaliação também mudaram
+        const descontoDerivado = !mudou('preco') && !mudou('valorAvaliacao');
         const campos = CAMPOS_MUDANCA
-            .filter(([campo]) => JSON.stringify(anterior[campo] ?? null) !== JSON.stringify(imovel[campo] ?? null))
+            .filter(([campo]) => mudou(campo) && !(campo === 'taxaDesconto' && descontoDerivado))
             .map(([campo, rotulo]) => ({ campo, rotulo, antes: anterior[campo] ?? null, depois: imovel[campo] ?? null }));
         if (campos.length > 0) mudancas.alterados.push({ ...resumoImovel(imovel), campos });
     }
