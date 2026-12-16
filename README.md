@@ -63,5 +63,5 @@ Depois, acesse: **[http://localhost:8080](http://localhost:8080)**
 - `database.json`: Banco de dados local e histórico de todos os imóveis encontrados.
 
 ## ⚠️ Observações Técnicas
-- A extração de lances depende da estabilidade do portal da Caixa.
+- A extração de lances depende da estabilidade do portal da Caixa Econômica Federal.
 - Imóveis de "Venda Online" e "Venda Direta Online" ficam sem data final (`N/A`).
