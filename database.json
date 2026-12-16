@@ -237,7 +237,7 @@
     "endereco": "AVENIDA GIOCONDO MATURI, N. 1455, Apto 103, BL 07",
     "tipo": "Apartamento",
     "areaTotal": "48.52",
-    "areaPrivativa": "4321.47",
+    "areaPrivativa": "48.52",
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
@@ -283,7 +283,9 @@
         "modalidade": "Leilão SFI - Edital Único"
       }
     ],
-    "status": "active"
+    "status": "active",
+    "areaPrivativaFonte": "4321.47",
+    "areaSuspeita": true
   },
   {
     "id": "8128400021471",
@@ -8576,7 +8578,7 @@
     "endereco": "RUA BARTHOLOMEU LOPES, N. 585, Apto 102, BL K TERREO",
     "tipo": "Apartamento",
     "areaTotal": "71.65",
-    "areaPrivativa": "4034.33",
+    "areaPrivativa": "71.65",
     "areaTerreno": "0.00",
     "quartos": "2",
     "garagem": "1",
@@ -8622,7 +8624,9 @@
         "modalidade": "Leilão SFI - Edital Único"
       }
     ],
-    "status": "active"
+    "status": "active",
+    "areaPrivativaFonte": "4034.33",
+    "areaSuspeita": true
   },
   {
     "id": "8787718219604",

@@ -123,7 +123,7 @@ async function downloadAndFilterCSV() {
                     const garagemMatch = desc.match(/(\d+)\s*vaga\(s\)/i);
                     const existing = db.find(item => item.id === id);
                     const matriculaUrl = `https://venda-imoveis.caixa.gov.br/editais/matricula/${getVal('UF').trim()}/${id}.pdf`;
-                    results.push({
+                    results.push(validarAreas({
                         id: id, uf: getVal('UF').trim(), cidade: city, bairro: getVal('Bairro').trim(), endereco: getVal('Endere').trim(),
                         tipo: type, areaTotal: areaTotalMatch ? areaTotalMatch[1] : '0.00', areaPrivativa: areaPrivMatch ? areaPrivMatch[1] : '0.00',
                         areaTerreno: areaTerrenoMatch ? areaTerrenoMatch[1] : '0.00', quartos: quartosMatch ? quartosMatch[1] : '0', garagem: garagemMatch ? garagemMatch[1] : '0',
@@ -139,7 +139,7 @@ async function downloadAndFilterCSV() {
                         dataDescoberta: existing ? existing.dataDescoberta : today, isNew: isNovo(existing ? existing.dataDescoberta : today),
                         historicoValores: registrarHistorico({ preco: price, valorAvaliacao: valAval, taxaDesconto: discountTax, modalidade: modality }, existing && existing.historicoValores, today),
                         status: 'active'
-                    });
+                    }));
                 }
             })
             .on('end', () => resolve(results))
@@ -494,7 +494,7 @@ function imovelDoSite(id, pageText, today) {
     const garagem = campo('Garagem').match(/\d+/)?.[0] || '0';
     const descricaoPagina = campo('Descri\\S+o').replace(/\s*\.\s*\.?$/, '');
 
-    return {
+    return validarAreas({
         id, uf: TARGET_UF, cidade: TARGET_CITY, bairro, endereco: partes.join(',').trim(),
         tipo, areaTotal, areaPrivativa, areaTerreno, quartos, garagem,
         ...valores,
@@ -507,7 +507,7 @@ function imovelDoSite(id, pageText, today) {
         dataDescoberta: today, isNew: true,
         historicoValores: registrarHistorico({ ...valores, modalidade }, null, today),
         status: 'active',
-    };
+    });
 }
 
 // Abre a página de cada imóvel achado só na busca do site e monta o registro
@@ -674,6 +674,20 @@ async function geocodeImoveis(imoveis) {
     }
 }
 
+// A fonte da Caixa às vezes traz a área privativa maior que a total (ex: 4321.47 privativa com 48.52 total),
+// o que é impossível. Nesses casos marca o imóvel como areaSuspeita, guarda o valor original em
+// areaPrivativaFonte e usa a área total no lugar da privativa.
+function validarAreas(imovel) {
+    const num = (v) => parseFloat(String(v || '0').replace(',', '.')) || 0;
+    const total = num(imovel.areaTotal);
+    const privativa = num(imovel.areaPrivativaFonte ?? imovel.areaPrivativa);
+    const { areaSuspeita, areaPrivativaFonte, ...resto } = imovel;
+    if (total > 0 && privativa > total) {
+        return { ...resto, areaPrivativa: imovel.areaTotal, areaPrivativaFonte: areaPrivativaFonte ?? imovel.areaPrivativa, areaSuspeita: true };
+    }
+    return resto;
+}
+
 // Campos comparados entre o banco anterior e o novo para montar a aba "Mudanças"
 const CAMPOS_MUDANCA = [
     ['preco', 'Preço de venda'],
@@ -783,4 +797,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { calcularMudancas, salvarMudancas, launchBrowser, scrapeDetails, checkAvailabilityOnSite, buscarIdsNoSite, imovelDoSite };
+module.exports = { calcularMudancas, salvarMudancas, launchBrowser, scrapeDetails, checkAvailabilityOnSite, buscarIdsNoSite, imovelDoSite, validarAreas };

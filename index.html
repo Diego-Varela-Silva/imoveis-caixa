@@ -1034,6 +1034,11 @@
                                 <p class="text-[10px] text-gray-500 uppercase font-bold">Privativa</p>
                                 <p class="text-sm font-semibold">${imovel.areaPrivativa} m²</p>
                             </div>
+                            ${imovel.areaSuspeita ? `
+                            <div class="col-span-2 text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-2 py-1" title="A Caixa informa área privativa maior que a total, o que é impossível. Confira na matrícula.">
+                                ⚠ Área suspeita: a Caixa informa ${escapeHtml(String(imovel.areaPrivativaFonte))} m² privativos (maior que a total). Usando a área total.
+                            </div>
+                            ` : ''}
                             ${parseFloat(imovel.areaTerreno || 0) > 0 ? `
                             <div>
                                 <p class="text-[10px] text-gray-500 uppercase font-bold">Terreno</p>
