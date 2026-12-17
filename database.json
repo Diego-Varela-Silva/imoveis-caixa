@@ -1367,7 +1367,7 @@
     "valorMinimoLeilao1": 170000,
     "valorMinimoLeilao2": 102000,
     "dataDescoberta": "12/12/2026",
-    "isNew": true,
+    "isNew": false,
     "historicoValores": [
       {
         "data": "12/12/2026",
@@ -2079,7 +2079,7 @@
     "valorMinimoLeilao1": 182000,
     "valorMinimoLeilao2": 229912.8,
     "dataDescoberta": "12/12/2026",
-    "isNew": true,
+    "isNew": false,
     "historicoValores": [
       {
         "data": "12/12/2026",
@@ -2362,7 +2362,7 @@
     "valorMinimoLeilao1": 160000,
     "valorMinimoLeilao2": 139517.94,
     "dataDescoberta": "12/12/2026",
-    "isNew": true,
+    "isNew": false,
     "historicoValores": [
       {
         "data": "12/12/2026",
@@ -4510,7 +4510,7 @@
     "valorMinimoLeilao1": 155000,
     "valorMinimoLeilao2": 114802.75,
     "dataDescoberta": "12/12/2026",
-    "isNew": true,
+    "isNew": false,
     "historicoValores": [
       {
         "data": "12/12/2026",
@@ -4911,7 +4911,7 @@
     "preco": 101268.61,
     "valorAvaliacao": 179884.43,
     "valorDesconto": 78615.81999999999,
-    "taxaDesconto": "43.7",
+    "taxaDesconto": "43.71",
     "descricao": "Apartamento, 55.66 de área total, 48.96 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712986263",
@@ -5654,7 +5654,7 @@
     "preco": 98963.3,
     "valorAvaliacao": 167000,
     "valorDesconto": 68036.7,
-    "taxaDesconto": "40.74",
+    "taxaDesconto": "40.75",
     "descricao": "Apartamento, 94.83 de área total, 48.96 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713717339",
@@ -7171,7 +7171,7 @@
         "modalidade": "Leilão SFI - Edital Único"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787715762030",
@@ -7557,7 +7557,7 @@
     "valorMinimoLeilao1": 216263.73,
     "valorMinimoLeilao2": 174888.2,
     "dataDescoberta": "12/12/2026",
-    "isNew": true,
+    "isNew": false,
     "historicoValores": [
       {
         "data": "12/12/2026",
@@ -9029,7 +9029,7 @@
     "valorMinimoLeilao1": 214451.72,
     "valorMinimoLeilao2": 186619.81,
     "dataDescoberta": "12/12/2026",
-    "isNew": true,
+    "isNew": false,
     "historicoValores": [
       {
         "data": "12/12/2026",
@@ -9279,7 +9279,7 @@
     "valorMinimoLeilao1": 281796,
     "valorMinimoLeilao2": 215246.65,
     "dataDescoberta": "12/12/2026",
-    "isNew": true,
+    "isNew": false,
     "historicoValores": [
       {
         "data": "12/12/2026",
