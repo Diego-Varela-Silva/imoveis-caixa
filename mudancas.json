@@ -1,19 +1,143 @@
 {
-  "dataExecucao": "2026-12-17T01:55:11.562Z",
+  "dataExecucao": "2026-12-18T03:26:10.104Z",
   "novos": [],
   "removidos": [],
   "indisponiveis": [
     {
-      "id": "8787715761149",
+      "id": "8787702082353",
       "tipo": "Apartamento",
-      "bairro": "CONJUNTO HABITACIONAL ALEXANDRE URBANAS",
-      "endereco": "AVENIDA JAMIL SCAFF, N. 500, Apto 102, BL 14 TERREO VG 196",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787715761149",
-      "preco": 148772.48,
-      "modalidade": "Leilão SFI - Edital Único",
+      "bairro": "BOUL PORTAL DO NORTE",
+      "endereco": "AVENIDA PREFEITO MILTON RIBEIRO MENEZES, N. 715, Apto 201, TORRE 08 VG 457 LT 12B QD 8",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787702082353",
+      "preco": 114838.57,
+      "modalidade": "Venda Direta Online",
+      "status": "unavailable"
+    },
+    {
+      "id": "8787708334770",
+      "tipo": "Apartamento",
+      "bairro": "COLINAS",
+      "endereco": "RUA OLYMPIO THEODORO, N. 1055, Apto 301, PAV 03 BL 10 VG 282",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787708334770",
+      "preco": 101858.33,
+      "modalidade": "Licitação Aberta",
       "status": "unavailable"
     }
   ],
-  "voltaram": [],
-  "alterados": []
+  "voltaram": [
+    {
+      "id": "8787711654283",
+      "tipo": "Apartamento",
+      "bairro": "JARDIM MARIA CELINA",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1055, Apto 104, BL 11 VAGA Nº 184-PNE",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787711654283",
+      "preco": 110698.32,
+      "modalidade": "Venda Online",
+      "status": "active"
+    }
+  ],
+  "alterados": [
+    {
+      "id": "8787709207143",
+      "tipo": "Apartamento",
+      "bairro": "BOUL PORTAL DO NORTE",
+      "endereco": "AVENIDA PREFEITO MILTON RIBEIRO MENEZES, N. 635, Apto 206, PAV 01 T 09 VG 526",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709207143",
+      "preco": 106667.03,
+      "modalidade": "Venda Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "modalidade",
+          "rotulo": "Modalidade",
+          "antes": "Licitação Aberta",
+          "depois": "Venda Online"
+        },
+        {
+          "campo": "dataFinal",
+          "rotulo": "Data final",
+          "antes": "14/12/2026 10:00:00",
+          "depois": "N/A"
+        }
+      ]
+    },
+    {
+      "id": "8787711654283",
+      "tipo": "Apartamento",
+      "bairro": "JARDIM MARIA CELINA",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1055, Apto 104, BL 11 VAGA Nº 184-PNE",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787711654283",
+      "preco": 110698.32,
+      "modalidade": "Venda Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "preco",
+          "rotulo": "Preço de venda",
+          "antes": 113690.17,
+          "depois": 110698.32
+        },
+        {
+          "campo": "taxaDesconto",
+          "rotulo": "Desconto (%)",
+          "antes": "42.59",
+          "depois": "44.10"
+        },
+        {
+          "campo": "modalidade",
+          "rotulo": "Modalidade",
+          "antes": "Venda Direta Online",
+          "depois": "Venda Online"
+        }
+      ]
+    },
+    {
+      "id": "8787711717048",
+      "tipo": "Apartamento",
+      "bairro": "JARDIM MARIA CELINA",
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1055, Apto 604, TIPO B  BL 10 VG 75",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787711717048",
+      "preco": 103704.06,
+      "modalidade": "Venda Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "modalidade",
+          "rotulo": "Modalidade",
+          "antes": "Licitação Aberta",
+          "depois": "Venda Online"
+        },
+        {
+          "campo": "dataFinal",
+          "rotulo": "Data final",
+          "antes": "14/12/2026 10:00:00",
+          "depois": "N/A"
+        }
+      ]
+    },
+    {
+      "id": "8787718219604",
+      "tipo": "Apartamento",
+      "bairro": "MORADAS DE PORTUGAL",
+      "endereco": "AVENIDA GIOCONDO MATURI, N. 1500, Apto 701, TIPO 01 PAV 07 BL 02 VG 47",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718219604",
+      "preco": 117860.63,
+      "modalidade": "Venda Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "modalidade",
+          "rotulo": "Modalidade",
+          "antes": "Licitação Aberta",
+          "depois": "Venda Online"
+        },
+        {
+          "campo": "dataFinal",
+          "rotulo": "Data final",
+          "antes": "14/12/2026 10:00:00",
+          "depois": "N/A"
+        }
+      ]
+    }
+  ]
 }

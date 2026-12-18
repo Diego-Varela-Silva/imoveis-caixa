@@ -1625,7 +1625,7 @@
         "modalidade": "Venda Direta Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787702327356",
@@ -2568,7 +2568,7 @@
         "modalidade": "Licitação Aberta"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787708391366",
@@ -3160,9 +3160,9 @@
     "valorDesconto": 73332.97,
     "taxaDesconto": "40.74",
     "descricao": "Apartamento, 43.13 de área total, 43.13 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Licitação Aberta",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709207143",
-    "dataFinal": "14/12/2026 10:00:00",
+    "dataFinal": "N/A",
     "processo": "N/A",
     "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709207143#",
@@ -3191,6 +3191,13 @@
         "valorAvaliacao": 180000,
         "taxaDesconto": "40.75",
         "modalidade": "Licitação Aberta"
+      },
+      {
+        "data": "18/12/2026",
+        "preco": 106667.03,
+        "valorAvaliacao": 180000,
+        "taxaDesconto": "40.74",
+        "modalidade": "Venda Online"
       }
     ],
     "status": "active"
@@ -4206,12 +4213,12 @@
     "areaTerreno": "0.00",
     "quartos": "1",
     "garagem": "1",
-    "preco": 113690.17,
+    "preco": 110698.32,
     "valorAvaliacao": 198000,
-    "valorDesconto": 84309.83,
-    "taxaDesconto": "42.59",
+    "valorDesconto": 87301.68,
+    "taxaDesconto": "44.10",
     "descricao": "Apartamento, 0.00 de área total, 37.64 de área privativa, 0.00 de área do terreno,  1 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Direta Online",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787711654283",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -4272,9 +4279,16 @@
         "valorAvaliacao": 198000,
         "taxaDesconto": "42.59",
         "modalidade": "Venda Direta Online"
+      },
+      {
+        "data": "18/12/2026",
+        "preco": 110698.32,
+        "valorAvaliacao": 198000,
+        "taxaDesconto": "44.10",
+        "modalidade": "Venda Online"
       }
     ],
-    "status": "unavailable"
+    "status": "active"
   },
   {
     "id": "8787711717048",
@@ -4293,9 +4307,9 @@
     "valorDesconto": 71295.94,
     "taxaDesconto": "40.74",
     "descricao": "Apartamento, 90.09 de área total, 47.44 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Licitação Aberta",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787711717048",
-    "dataFinal": "14/12/2026 10:00:00",
+    "dataFinal": "N/A",
     "processo": "N/A",
     "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787711717048#",
@@ -4324,6 +4338,13 @@
         "valorAvaliacao": 175000,
         "taxaDesconto": "40.75",
         "modalidade": "Licitação Aberta"
+      },
+      {
+        "data": "18/12/2026",
+        "preco": 103704.06,
+        "valorAvaliacao": 175000,
+        "taxaDesconto": "40.74",
+        "modalidade": "Venda Online"
       }
     ],
     "status": "active"
@@ -8645,9 +8666,9 @@
     "valorDesconto": 77139.37,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 51.07 de área total, 42.38 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Licitação Aberta",
+    "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718219604",
-    "dataFinal": "14/12/2026 10:00:00",
+    "dataFinal": "N/A",
     "processo": "N/A",
     "iptuDivida": "Condomínio: Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação. | Tributos: Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação.",
     "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718219604#",
@@ -8676,6 +8697,13 @@
         "valorAvaliacao": 195000,
         "taxaDesconto": "39.56",
         "modalidade": "Licitação Aberta"
+      },
+      {
+        "data": "18/12/2026",
+        "preco": 117860.63,
+        "valorAvaliacao": 195000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Online"
       }
     ],
     "status": "active"
