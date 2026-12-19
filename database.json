@@ -400,7 +400,7 @@
         "modalidade": "Leilão SFI - Edital Único"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8444413727280",
@@ -593,7 +593,7 @@
         "modalidade": "Leilão SFI - Edital Único"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8444420835211",
@@ -1256,7 +1256,7 @@
         "modalidade": "Leilão SFI - Edital Único"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8555524073301",
@@ -2147,7 +2147,7 @@
         "modalidade": "Venda Online"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787704736105",
@@ -3158,7 +3158,7 @@
     "preco": 106667.03,
     "valorAvaliacao": 180000,
     "valorDesconto": 73332.97,
-    "taxaDesconto": "40.74",
+    "taxaDesconto": "40.75",
     "descricao": "Apartamento, 43.13 de área total, 43.13 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709207143",
@@ -3540,7 +3540,7 @@
     "valorMinimoLeilao1": 211457.92,
     "valorMinimoLeilao2": 242740.84,
     "dataDescoberta": "15/12/2026",
-    "isNew": true,
+    "isNew": false,
     "historicoValores": [
       {
         "data": "15/12/2026",
@@ -4305,7 +4305,7 @@
     "preco": 103704.06,
     "valorAvaliacao": 175000,
     "valorDesconto": 71295.94,
-    "taxaDesconto": "40.74",
+    "taxaDesconto": "40.75",
     "descricao": "Apartamento, 90.09 de área total, 47.44 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787711717048",
@@ -4422,7 +4422,7 @@
     "valorDesconto": 73183.5,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 0.00 de área total, 47.44 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712299266",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -4483,6 +4483,13 @@
         "valorAvaliacao": 185000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "19/12/2026",
+        "preco": 111816.5,
+        "valorAvaliacao": 185000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -5813,7 +5820,7 @@
     "valorDesconto": 68444.11,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 55.66 de área total, 48.96 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713747068",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -5851,6 +5858,13 @@
         "valorAvaliacao": 168000,
         "taxaDesconto": "40.75",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "19/12/2026",
+        "preco": 99555.89,
+        "valorAvaliacao": 168000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -6142,7 +6156,7 @@
         "modalidade": "Leilão SFI - Edital Único"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787714127810",
@@ -9205,7 +9219,7 @@
         "modalidade": "Leilão SFI - Edital Único"
       }
     ],
-    "status": "active"
+    "status": "unavailable"
   },
   {
     "id": "8787719669506",
@@ -9251,7 +9265,7 @@
     "valorMinimoLeilao1": 260000,
     "valorMinimoLeilao2": 200961.87,
     "dataDescoberta": "15/12/2026",
-    "isNew": true,
+    "isNew": false,
     "historicoValores": [
       {
         "data": "15/12/2026",
