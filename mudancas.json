@@ -1,107 +1,17 @@
 {
-  "dataExecucao": "2026-12-22T14:53:05.670Z",
+  "dataExecucao": "2026-12-23T01:27:26.451Z",
   "novos": [],
   "removidos": [],
   "indisponiveis": [],
   "voltaram": [],
   "alterados": [
     {
-      "id": "8555524073301",
-      "tipo": "Casa",
-      "bairro": "HEIMTAL",
-      "endereco": "RUA ATILIO PRUDENTE DE MELLO, N. 53, CS 346, M50B - PASSEIO, QD E, VG 346",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8555524073301",
-      "preco": 132970.97,
-      "modalidade": "Venda Online",
-      "status": "active",
-      "campos": [
-        {
-          "campo": "modalidade",
-          "rotulo": "Modalidade",
-          "antes": "Venda Direta Online",
-          "depois": "Venda Online"
-        }
-      ]
-    },
-    {
-      "id": "8787708468490",
-      "tipo": "Apartamento",
-      "bairro": "CONJUNTO HABITACIONAL DOUTOR FARID LIBOS",
-      "endereco": "AVENIDA PREFEITO MILTON RIBEIRO MENEZES, N. 635, Apto 208, TORRE 06 LT 12A QD 8 VG 336",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787708468490",
-      "preco": 114838.57,
-      "modalidade": "Venda Online",
-      "status": "active",
-      "campos": [
-        {
-          "campo": "modalidade",
-          "rotulo": "Modalidade",
-          "antes": "Venda Direta Online",
-          "depois": "Venda Online"
-        }
-      ]
-    },
-    {
-      "id": "8787712986263",
+      "id": "8787711654283",
       "tipo": "Apartamento",
       "bairro": "JARDIM MARIA CELINA",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1550, Apto 304, BL 06",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712986263",
-      "preco": 101268.61,
-      "modalidade": "Venda Direta Online",
-      "status": "active",
-      "campos": [
-        {
-          "campo": "modalidade",
-          "rotulo": "Modalidade",
-          "antes": "Venda Online",
-          "depois": "Venda Direta Online"
-        }
-      ]
-    },
-    {
-      "id": "8787713665118",
-      "tipo": "Apartamento",
-      "bairro": "CONJUNTO HABITACIONAL JAMILE DEQUECH",
-      "endereco": "RUA BARTHOLOMEU LOPES, N. 585, Apto AP 40, BL B",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713665118",
-      "preco": 119069.46,
-      "modalidade": "Venda Direta Online",
-      "status": "active",
-      "campos": [
-        {
-          "campo": "modalidade",
-          "rotulo": "Modalidade",
-          "antes": "Venda Online",
-          "depois": "Venda Direta Online"
-        }
-      ]
-    },
-    {
-      "id": "8787713717339",
-      "tipo": "Apartamento",
-      "bairro": "JARDIM MARIA CELINA",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1650, Apto 302, BL 03, VAGA DESCOBERTA N 89",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713717339",
-      "preco": 98963.3,
-      "modalidade": "Venda Direta Online",
-      "status": "active",
-      "campos": [
-        {
-          "campo": "modalidade",
-          "rotulo": "Modalidade",
-          "antes": "Venda Online",
-          "depois": "Venda Direta Online"
-        }
-      ]
-    },
-    {
-      "id": "8787716390853",
-      "tipo": "Apartamento",
-      "bairro": "PEROBINHA",
-      "endereco": "RUA YONEKO SHIME, N. 333, Apto AP 70, BL 7",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787716390853",
-      "preco": 132970.97,
+      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1055, Apto 104, BL 11 VAGA Nº 184-PNE",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787711654283",
+      "preco": 110698.32,
       "modalidade": "Venda Direta Online",
       "status": "active",
       "campos": [
