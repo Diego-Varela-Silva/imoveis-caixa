@@ -1275,7 +1275,7 @@
     "valorDesconto": 87029.03,
     "taxaDesconto": "39.56",
     "descricao": "Casa, 120.12 de área total, 51.46 de área privativa, 113.70 de área do terreno,  3 qto(s), a.serv, WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8555524073301",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -1326,6 +1326,13 @@
         "valorAvaliacao": 220000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "26/12/2026",
+        "preco": 132970.97,
+        "valorAvaliacao": 220000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -2812,7 +2819,7 @@
     "valorDesconto": 75161.43,
     "taxaDesconto": "39.56",
     "descricao": "Apartamento, 77.17 de área total, 46.65 de área privativa, 0.00 de área do terreno, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787708468490",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -2863,6 +2870,13 @@
         "valorAvaliacao": 190000,
         "taxaDesconto": "39.56",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "26/12/2026",
+        "preco": 114838.57,
+        "valorAvaliacao": 190000,
+        "taxaDesconto": "39.56",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"
@@ -3172,7 +3186,7 @@
     "preco": 106667.03,
     "valorAvaliacao": 180000,
     "valorDesconto": 73332.97,
-    "taxaDesconto": "40.75",
+    "taxaDesconto": "40.74",
     "descricao": "Apartamento, 43.13 de área total, 43.13 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709207143",
@@ -3214,7 +3228,7 @@
         "modalidade": "Venda Online"
       }
     ],
-    "status": "unavailable"
+    "status": "active"
   },
   {
     "id": "8787709498261",

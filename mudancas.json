@@ -1,8 +1,9 @@
 {
-  "dataExecucao": "2026-12-24T14:57:09.479Z",
+  "dataExecucao": "2026-12-27T02:45:39.359Z",
   "novos": [],
   "removidos": [],
-  "indisponiveis": [
+  "indisponiveis": [],
+  "voltaram": [
     {
       "id": "8787709207143",
       "tipo": "Apartamento",
@@ -11,28 +12,17 @@
       "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709207143",
       "preco": 106667.03,
       "modalidade": "Venda Online",
-      "status": "unavailable"
-    },
-    {
-      "id": "8787712299266",
-      "tipo": "Apartamento",
-      "bairro": "JARDIM MARIA CELINA",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 955, Apto 204, BL 11, TIPO B",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787712299266",
-      "preco": 111816.5,
-      "modalidade": "Venda Direta Online",
-      "status": "unavailable"
+      "status": "active"
     }
   ],
-  "voltaram": [],
   "alterados": [
     {
-      "id": "8787711717048",
-      "tipo": "Apartamento",
-      "bairro": "JARDIM MARIA CELINA",
-      "endereco": "AVENIDA ROSALVO MARQUES BONFIM, N. 1055, Apto 604, TIPO B  BL 10 VG 75",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787711717048",
-      "preco": 103704.06,
+      "id": "8555524073301",
+      "tipo": "Casa",
+      "bairro": "HEIMTAL",
+      "endereco": "RUA ATILIO PRUDENTE DE MELLO, N. 53, CS 346, M50B - PASSEIO, QD E, VG 346",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8555524073301",
+      "preco": 132970.97,
       "modalidade": "Venda Direta Online",
       "status": "active",
       "campos": [
@@ -45,12 +35,12 @@
       ]
     },
     {
-      "id": "8787718219604",
+      "id": "8787708468490",
       "tipo": "Apartamento",
-      "bairro": "MORADAS DE PORTUGAL",
-      "endereco": "AVENIDA GIOCONDO MATURI, N. 1500, Apto 701, TIPO 01 PAV 07 BL 02 VG 47",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787718219604",
-      "preco": 117860.63,
+      "bairro": "CONJUNTO HABITACIONAL DOUTOR FARID LIBOS",
+      "endereco": "AVENIDA PREFEITO MILTON RIBEIRO MENEZES, N. 635, Apto 208, TORRE 06 LT 12A QD 8 VG 336",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787708468490",
+      "preco": 114838.57,
       "modalidade": "Venda Direta Online",
       "status": "active",
       "campos": [
