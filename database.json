@@ -3186,7 +3186,7 @@
     "preco": 106667.03,
     "valorAvaliacao": 180000,
     "valorDesconto": 73332.97,
-    "taxaDesconto": "40.74",
+    "taxaDesconto": "40.75",
     "descricao": "Apartamento, 43.13 de área total, 43.13 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
     "modalidade": "Venda Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709207143",
@@ -9154,6 +9154,62 @@
         "data": "12/12/2026",
         "preco": 214451.72,
         "valorAvaliacao": 205000,
+        "taxaDesconto": "0.00",
+        "modalidade": "Leilão SFI - Edital Único"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "8787719308082",
+    "uf": "PR",
+    "cidade": "LONDRINA",
+    "bairro": "CONJUNTO HABITACIONAL JAMILE DEQUECH",
+    "endereco": "RUA BARTHOLOMEU LOPES, N. 625, Apto 102-A, BL A  TERREO  TIPO 03 GARDEN  VG 02",
+    "tipo": "Apartamento",
+    "areaTotal": "89.08",
+    "areaPrivativa": "52.42",
+    "areaTerreno": "0.00",
+    "quartos": "2",
+    "garagem": "1",
+    "preco": 240054.81,
+    "valorAvaliacao": 158000,
+    "valorDesconto": -82054.81,
+    "taxaDesconto": "0.00",
+    "descricao": "Apartamento, 89.08 de área total, 52.42 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
+    "modalidade": "Leilão SFI - Edital Único",
+    "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787719308082",
+    "dataFinal": "16/02/2027 10:00:00",
+    "processo": "N/A",
+    "iptuDivida": "Condomínio: Sob responsabilidade do comprador.",
+    "edital": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787719308082#",
+    "averbacaoLeiloes": "Não se aplica",
+    "imagemUrl": "https://venda-imoveis.caixa.gov.br/fotos/F878771930808221.jpg",
+    "matriculaUrl": "https://venda-imoveis.caixa.gov.br/editais/matricula/PR/8787719308082.pdf",
+    "numeroMatricula": "136625",
+    "inscricaoImobiliaria": "06050605203430001",
+    "geo": {
+      "lat": -23.3801036,
+      "lon": -51.1389871,
+      "precisao": "endereco",
+      "endereco": "RUA BARTHOLOMEU LOPES, N. 625, Apto 102-A, BL A  TERREO  TIPO 03 GARDEN  VG 02 | CONJUNTO HABITACIONAL JAMILE DEQUECH | LONDRINA"
+    },
+    "formasPagamento": [
+      "Recursos próprios.",
+      "Permite utilização de FGTS. Consulte condições e enquadramento."
+    ],
+    "aceitaFGTS": true,
+    "dataLeilao1": "16/02/2027 10:00:00",
+    "dataLeilao2": "22/02/2027 10:00:00",
+    "valorMinimoLeilao1": 240054.81,
+    "valorMinimoLeilao2": 221554.23,
+    "dataDescoberta": "29/12/2026",
+    "isNew": true,
+    "historicoValores": [
+      {
+        "data": "29/12/2026",
+        "preco": 240054.81,
+        "valorAvaliacao": 158000,
         "taxaDesconto": "0.00",
         "modalidade": "Leilão SFI - Edital Único"
       }

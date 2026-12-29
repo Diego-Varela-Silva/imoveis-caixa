@@ -1,56 +1,19 @@
 {
-  "dataExecucao": "2026-12-27T02:45:39.359Z",
-  "novos": [],
-  "removidos": [],
-  "indisponiveis": [],
-  "voltaram": [
+  "dataExecucao": "2026-12-29T13:26:47.441Z",
+  "novos": [
     {
-      "id": "8787709207143",
+      "id": "8787719308082",
       "tipo": "Apartamento",
-      "bairro": "BOUL PORTAL DO NORTE",
-      "endereco": "AVENIDA PREFEITO MILTON RIBEIRO MENEZES, N. 635, Apto 206, PAV 01 T 09 VG 526",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709207143",
-      "preco": 106667.03,
-      "modalidade": "Venda Online",
+      "bairro": "CONJUNTO HABITACIONAL JAMILE DEQUECH",
+      "endereco": "RUA BARTHOLOMEU LOPES, N. 625, Apto 102-A, BL A  TERREO  TIPO 03 GARDEN  VG 02",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787719308082",
+      "preco": 240054.81,
+      "modalidade": "Leilão SFI - Edital Único",
       "status": "active"
     }
   ],
-  "alterados": [
-    {
-      "id": "8555524073301",
-      "tipo": "Casa",
-      "bairro": "HEIMTAL",
-      "endereco": "RUA ATILIO PRUDENTE DE MELLO, N. 53, CS 346, M50B - PASSEIO, QD E, VG 346",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8555524073301",
-      "preco": 132970.97,
-      "modalidade": "Venda Direta Online",
-      "status": "active",
-      "campos": [
-        {
-          "campo": "modalidade",
-          "rotulo": "Modalidade",
-          "antes": "Venda Online",
-          "depois": "Venda Direta Online"
-        }
-      ]
-    },
-    {
-      "id": "8787708468490",
-      "tipo": "Apartamento",
-      "bairro": "CONJUNTO HABITACIONAL DOUTOR FARID LIBOS",
-      "endereco": "AVENIDA PREFEITO MILTON RIBEIRO MENEZES, N. 635, Apto 208, TORRE 06 LT 12A QD 8 VG 336",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787708468490",
-      "preco": 114838.57,
-      "modalidade": "Venda Direta Online",
-      "status": "active",
-      "campos": [
-        {
-          "campo": "modalidade",
-          "rotulo": "Modalidade",
-          "antes": "Venda Online",
-          "depois": "Venda Direta Online"
-        }
-      ]
-    }
-  ]
+  "removidos": [],
+  "indisponiveis": [],
+  "voltaram": [],
+  "alterados": []
 }
