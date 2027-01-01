@@ -3188,7 +3188,7 @@
     "valorDesconto": 73332.97,
     "taxaDesconto": "40.75",
     "descricao": "Apartamento, 43.13 de área total, 43.13 de área privativa, 0.00 de área do terreno,  2 qto(s), WC, 1 sala(s), cozinha, 1 vaga(s) de garagem.",
-    "modalidade": "Venda Online",
+    "modalidade": "Venda Direta Online",
     "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709207143",
     "dataFinal": "N/A",
     "processo": "N/A",
@@ -3226,6 +3226,13 @@
         "valorAvaliacao": 180000,
         "taxaDesconto": "40.74",
         "modalidade": "Venda Online"
+      },
+      {
+        "data": "01/01/2027",
+        "preco": 106667.03,
+        "valorAvaliacao": 180000,
+        "taxaDesconto": "40.75",
+        "modalidade": "Venda Direta Online"
       }
     ],
     "status": "active"

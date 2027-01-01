@@ -1,19 +1,27 @@
 {
-  "dataExecucao": "2026-12-29T13:26:47.441Z",
-  "novos": [
-    {
-      "id": "8787719308082",
-      "tipo": "Apartamento",
-      "bairro": "CONJUNTO HABITACIONAL JAMILE DEQUECH",
-      "endereco": "RUA BARTHOLOMEU LOPES, N. 625, Apto 102-A, BL A  TERREO  TIPO 03 GARDEN  VG 02",
-      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787719308082",
-      "preco": 240054.81,
-      "modalidade": "Leilão SFI - Edital Único",
-      "status": "active"
-    }
-  ],
+  "dataExecucao": "2027-01-01T22:44:30.225Z",
+  "novos": [],
   "removidos": [],
   "indisponiveis": [],
   "voltaram": [],
-  "alterados": []
+  "alterados": [
+    {
+      "id": "8787709207143",
+      "tipo": "Apartamento",
+      "bairro": "BOUL PORTAL DO NORTE",
+      "endereco": "AVENIDA PREFEITO MILTON RIBEIRO MENEZES, N. 635, Apto 206, PAV 01 T 09 VG 526",
+      "link": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787709207143",
+      "preco": 106667.03,
+      "modalidade": "Venda Direta Online",
+      "status": "active",
+      "campos": [
+        {
+          "campo": "modalidade",
+          "rotulo": "Modalidade",
+          "antes": "Venda Online",
+          "depois": "Venda Direta Online"
+        }
+      ]
+    }
+  ]
 }
