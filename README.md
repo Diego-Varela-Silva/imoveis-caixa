@@ -1,3 +1,5 @@
+URL: https://diego-varela-silva.github.io/imoveis-caixa/
+
 # 🏢 Pesquisador de Imóveis Caixa - Londrina
 
 Este projeto é uma ferramenta de automação para busca, filtragem e análise de imóveis de leilão/venda da Caixa Econômica Federal localizados em Londrina - PR.
